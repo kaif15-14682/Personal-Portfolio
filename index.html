@@ -31,9 +31,9 @@
 <link rel="preload" as="script" href="assets/js/lenis.min.js">
 <style>
 /* Geist, Geist Mono and Instrument Serif (SIL Open Font License, see assets/fonts), latin subset. One variable file
-   covers every weight of each. The serif's italic is in the headline, so it is preloaded; its upright face is only
-   in two small labels further down, so the browser fetches it when they first show */
-@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+   covers every weight of each. The serif's italic is in the headline, so it is preloaded. Its upright face is only in
+   two small labels far down the page (the grade scores and the eligibility line), so the page script loads it once the
+   fonts the first screen needs are in (see "Upright serif" at the end of the script) */
 @font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -70,8 +70,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 #glow{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 .no-gl body{background:radial-gradient(70% 55% at 72% 34%,rgb(var(--accent-rgb)/.12),transparent 62%),var(--bg)}
-
-/* The glossy tile: the intro screen, the hub in the diagrams and the scene transition all use it */
 
 /* Intro */
 .intro{position:fixed;inset:0;z-index:60;background:var(--bg)}
@@ -402,7 +400,6 @@ em .ch:last-child{padding-right:.06em}
 /* The last label sits flush right, so it never pokes past the screen edge */
 .cnn__layer--dense .cnn__label{left:auto;right:-2px;text-align:right}
 
-/* Dashboards */
 /* Dashboards: a case study in three steps over one board */
 .case{margin-top:48px}
 .case__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -526,6 +523,8 @@ em .ch:last-child{padding-right:.06em}
 .contact__row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
 .email{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:4px 4px 4px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--card-2);max-width:100%}
 .email span{font:500 14px/1.3 var(--mono);user-select:all;overflow-wrap:anywhere}
+/* The address is a mailto link that looks exactly like the plain text it replaced */
+.email a{text-decoration:none}
 .email button{height:38px;padding:0 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);font:600 13.5px/1 var(--display);cursor:pointer;white-space:nowrap}
 .copy-status{font:500 12px/1 var(--mono);color:var(--accent);min-width:7em}
 
@@ -534,7 +533,7 @@ em .ch:last-child{padding-right:.06em}
 
 .qv[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 
-/* Scroll stories kept from the current site, redrawn in this look */
+/* Pinned scroll stories: the full-screen stage, the two-column grid and the numbered steps */
 .pinstage{height:100vh;height:100svh;display:flex;align-items:center;padding-top:var(--nav)}
 .story-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%}
 .story-copy{min-width:0}
@@ -633,8 +632,6 @@ em .ch:last-child{padding-right:.06em}
 @media (max-width:1100px){.nav__links{display:none}.nav__end{margin-left:auto}}
 
 @media (max-width:1020px){
-  .nav__links{display:none}
-  .nav__end{margin-left:auto}
   .hero__grid,.tune__grid{grid-template-columns:minmax(0,1fr)}
   .flow-wrap{justify-self:center}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -678,7 +675,6 @@ em .ch:last-child{padding-right:.06em}
   .skills-aside .soft{grid-column:1 / -1}
 }
 @media (max-width:640px){
-  .clock{display:none}
   .flow{aspect-ratio:.95}
   .in1{--x:17%;--y:12%}.in2{--x:50%;--y:12%}.in3{--x:83%;--y:12%}
   .out1{--x:17%;--y:88%}.out2{--x:50%;--y:88%}.out3{--x:83%;--y:88%}
@@ -916,7 +912,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <p class="card__links"><a href="#stroke"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>How it works<span class="sr">: stroke risk prediction</span></a><a href="https://github.com/kaif15-14682/Machine-Learning-project-for-AI" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the stroke risk model on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
-        <article class="card" data-cat="web"><div class="card__in">
+        <article class="card" data-cat="web" id="p-flutter"><div class="card__in">
           <div class="card__viz viz-phones" aria-hidden="true">
             <div class="ph"><span class="ph__k">Dhaka</span><b class="ph__big">31°</b><span class="ph__k">Hazy sun</span><span class="ph__row"><i></i><i></i><i></i></span></div>
             <div class="ph"><span class="ph__k">Q 3 of 10</span><span class="ph__timer"><i></i></span><span class="ph__opt"></span><span class="ph__opt is-ok"></span><span class="ph__opt"></span><span class="ph__opt"></span></div>
@@ -1346,7 +1342,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
       <h2 class="contact__h" id="contact-title" data-split>Looking for a developer who understands <em>healthcare data?</em></h2>
       <p class="contact__sub" data-up>Let's build something. I'm open to talking about new work, and I reply to every email.</p>
       <div class="contact__row" data-up>
-        <div class="email"><span id="emailText">sheikhkaif977@gmail.com</span><button type="button" id="copyEmail">Copy email</button></div>
+        <div class="email"><span id="emailText"><a href="mailto:sheikhkaif977@gmail.com">sheikhkaif977@gmail.com</a></span><button type="button" id="copyEmail">Copy email</button></div>
         <a class="btn btn--ghost" href="https://github.com/kaif15-14682" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn--ghost" href="https://www.linkedin.com/in/sheikh-kaif" target="_blank" rel="noopener">LinkedIn</a>
         <span class="copy-status" id="copyStatus" role="status"></span>
@@ -1858,7 +1854,7 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
       .fromTo(U.uFlash, { value: 1 }, { value: 2.3, duration: 0.18, ease: "power2.out" }, dur * 0.5)
       .to(U.uFlash, { value: 1, duration: 0.9, ease: "power2.inOut" }, dur * 0.5 + 0.18);
   };
-  // Experience option 12: the strands become the timeline's spine, a narrow vertical ribbon at the line's x, pinched at the reading line
+  // Experience: the strands become the timeline's spine, a narrow vertical ribbon at the line's x, pinched at the reading line
   const EXP0 = copyState(STATES.exp);
   const spine = (xScreen) => {
     if (xScreen == null) STATES.exp = copyState(EXP0);
@@ -2050,26 +2046,24 @@ void main() {
   });
   return {
     set: (p) => { target = clamp(p); dirty = true; },
-    setColor: (c) => { C.value.set(c); dirty = true; },
   };
 });
 // The pillars are built once their section is about two screens away, so their WebGL context and shaders stay out of
-// page load. Until then this stand-in keeps the latest scroll progress and colour. The list for screen readers is there from the start.
+// page load. Until then this stand-in keeps the latest scroll progress. The list for screen readers is there from the start.
 const Pillars = (() => {
   const tune = $("#tune");
   if (!tune || !$("#pillars")) return null;
   $("#tuneList").innerHTML = STEPS.map((s, i) => `<li>${i ? `Step ${i}, ${s.label}` : "Baseline"}: ${s.acc.toFixed(2)}%</li>`).join("");
-  let real = null, progress = MOTION ? 0 : 1, color = null;
+  let real = null, progress = MOTION ? 0 : 1;
   const idle = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 600 }) : (fn) => setTimeout(fn, 50);
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    idle(() => { real = makePillars(); if (!real) return; if (color) real.setColor(color); real.set(progress); });
+    idle(() => { real = makePillars(); if (real) real.set(progress); });
   }, { rootMargin: "200% 0px" });
   io.observe(tune);
   return {
     set: (p) => { progress = p; if (real) real.set(p); },
-    setColor: (c) => { color = c; if (real) real.setColor(c); },
   };
 })();
 
@@ -2380,7 +2374,10 @@ safe("filters", () => {
     btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     const show = match(b.dataset.f);
     cards.forEach((c) => { c.hidden = !show.includes(c); });
-    if (MOTION) G.fromTo(show, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out", overwrite: true });
+    // Only cards that have made their scroll entrance fade back in. The rest keep waiting for it: faded in here, they
+    // would blink out and play it again when scrolled to
+    const back = show.filter((c) => c.style.visibility !== "hidden");
+    if (MOTION && back.length) G.fromTo(back, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out", overwrite: true });
     // The section's height changed, so everything pinned below it has moved
     if (ST) ST.refresh();
   });
@@ -3099,13 +3096,8 @@ const Stroke = safe("stroke", () => {
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const perm = [...Array(REAL).keys()];
   for (let i = perm.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
-  let ACC = [205, 250, 60], FG = [241, 245, 234], BAD = [255, 110, 98], MUT = [161, 168, 151];
-  const hex = (h, fb) => { const v = [1, 3, 5].map((i) => parseInt(h.trim().slice(i, i + 2), 16)); return v.some(isNaN) ? fb : v; };
-  const readColors = () => {
-    const cs = getComputedStyle(root), a = cs.getPropertyValue("--accent-rgb").trim().split(/\s+/).map(Number);
-    if (a.length === 3 && !a.some(isNaN)) ACC = a;
-    FG = hex(cs.getPropertyValue("--fg"), FG); BAD = hex(cs.getPropertyValue("--bad"), BAD); MUT = hex(cs.getPropertyValue("--muted"), MUT);
-  };
+  // The site's colours as RGB (--accent-rgb, --fg, --bad and --muted), written out so starting the page needs no style read
+  const ACC = [92, 245, 192], FG = [238, 250, 245], BAD = [255, 110, 98], MUT = [156, 177, 168];
   let W = 0, H = 0, pos = [], rad = [], labels = [];
   const layout = () => {
     const box = canvas.parentElement.getBoundingClientRect();
@@ -3180,19 +3172,18 @@ const Stroke = safe("stroke", () => {
     acc.textContent = k >= 3 ? "94.2%" : "–";
     rec.textContent = k >= 3 ? "0 of 74" : "–";
   };
-  readColors(); layout(); draw(); sync();
+  layout(); draw(); sync();
   new ResizeObserver(() => { layout(); draw(); }).observe(canvas.parentElement);
   if (document.fonts) document.fonts.ready.then(draw);
   return {
-    setColor() { readColors(); draw(); },
     build() {
       $("#stroke").classList.add("is-live");
       const prog = { u: 0 };
-      const tw = G.to(prog, {
-        u: 4, ease: "none",
-        onUpdate: () => { u = prog.u; draw(); sync(); },
+      // On a timeline, so ScrollTrigger measures this pin once, with the others in the refresh after the scroll setup.
+      // On a bare tween it would measure the whole page the moment the tween is made, then again in that refresh
+      const tw = G.timeline({
         scrollTrigger: { trigger: "#stroke", start: "top top", end: () => `+=${Math.round(innerHeight * 2.0)}`, pin: true, scrub: 0.5, invalidateOnRefresh: true },
-      });
+      }).to(prog, { u: 4, ease: "none", onUpdate: () => { u = prog.u; draw(); sync(); } });
       return tw.scrollTrigger;
     },
   };
@@ -3202,7 +3193,7 @@ const Stroke = safe("stroke", () => {
 safe("skills", () => {
   const svg = $("#skillsSvg");
   if (!svg) return;
-  const P = [["School system", "#stack"], ["Dashboards", "#dash"], ["ProstadeNet", "#net"], ["Flutter apps", "#work"], ["Stroke ML", "#stroke"], ["Rampart", "#p-rampart"], ["DocPro Health (RCM)", "#claim"]];
+  const P = [["School system", "#stack"], ["Dashboards", "#dash"], ["ProstadeNet", "#net"], ["Flutter apps", "#p-flutter"], ["Stroke ML", "#stroke"], ["Rampart", "#p-rampart"], ["DocPro Health (RCM)", "#claim"]];
   const S = [
     ["SQL & MySQL", [0, 1, 5]], ["PHP & Laravel", [0]], ["Retool", [1]], ["HTML, CSS & Tailwind", [0]],
     ["Python", [2, 4]], ["TensorFlow & Keras", [2]], ["OpenCV", [2]], ["scikit-learn & pandas", [4]],
@@ -3224,7 +3215,8 @@ safe("skills", () => {
     const g = svgEl("g", { class: "pn", tabindex: 0, role: "link", "aria-label": `${name}: go to it on the page` }, svg);
     svgEl("circle", { cx: 476, cy: py(j), r: 7.5 }, g);
     svgEl("text", { x: 492, y: py(j) + 4.5 }, g).textContent = name;
-    const go = () => scrollToTarget($(href));
+    // A project filter may have hidden the card; show every project again first, so the jump has somewhere to land
+    const go = () => { const t = $(href); if (t.hidden) $('#workFilters [data-f="all"]').click(); scrollToTarget(t); };
     g.addEventListener("click", go);
     g.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
     return g;
@@ -3342,9 +3334,10 @@ safe("scroll", () => {
   const netST = Net && Net.build();
   if (Glow && netST) Glow.pins.net = netST;
 
-  // Thesis: pinned while the pillars rise
+  // Thesis: pinned while the pillars rise. An empty timeline carries the trigger, so ScrollTrigger measures it once, with
+  // the rest in the refresh below; a bare ScrollTrigger.create measures the whole page the moment it is made
   const tune = $("#tune");
-  const tuneST = ST.create({ trigger: tune, start: "top top", end: () => `+=${Math.round(innerHeight * 1.3)}`, pin: true, scrub: true, invalidateOnRefresh: true, onUpdate: (s) => Pillars && Pillars.set(s.progress) });
+  const tuneST = G.timeline({ scrollTrigger: { trigger: tune, start: "top top", end: () => `+=${Math.round(innerHeight * 1.3)}`, pin: true, scrub: true, invalidateOnRefresh: true, onUpdate: (s) => Pillars && Pillars.set(s.progress) } }).scrollTrigger;
   if (Glow) Glow.pins.tune = tuneST;
 
   // Stroke dots and the school system's layers, pinned in page order between the thesis and the claim cycle
@@ -3460,11 +3453,21 @@ safe("details", () => {
 
 runIntro();
 // Fonts change line lengths, so the pins are measured again once they are in, unless they were already in when the
-// scroll scenes were measured just above (they usually are now that they come from this site). ScrollTrigger refreshes
-// on load by itself.
+// scroll scenes were measured just above (they usually are now that they come from this site). Without ScrollTrigger,
+// the glow measures again on load.
 const settle = () => { if (ST) ST.refresh(); else if (Glow) Glow.measure(); };
 if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(settle);
 if (!ST) addEventListener("load", settle);
+// Upright serif: only the grade scores and the eligibility line use it, both far down the page. It loads once the fonts
+// the first screen needs are in, so it never competes with them (registered after settle, so settle runs first)
+if (window.FontFace && document.fonts) document.fonts.ready.then(() => {
+  const face = new FontFace("Instrument Serif", 'url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")', {
+    style: "normal", weight: "400", display: "swap",
+    unicodeRange: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+  });
+  document.fonts.add(face);
+  face.load().catch(() => {});
+});
 </script>
 </body>
 </html>
