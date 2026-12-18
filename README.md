@@ -9,11 +9,11 @@ Personal portfolio of Sheikh Kaif, a CSE graduate who builds the systems behind 
 ## What's inside
 
 - **Hero:** a live diagram of the work in three lanes: claim rows become a Retool dashboard, tissue slides become a ProstadeNet grade, and a day of patient visits becomes paid claims. The lanes take turns. Hovering a card shows what it does (phones show it under the diagram), and clicking it jumps to the part of the page where that work runs in full. A ribbon of light runs through the whole page.
-- **Projects:** operations dashboards, the ProstadeNet thesis, a Laravel school management system, Rampart (a Bash tool that guards a data inbox), stroke risk prediction, Flutter apps and the Yui & Kai planner (a shared planner for two people on shift work). Each card has a live visual, a short description and links to how it works and to the code, and the list can be filtered by kind of work. Competitions from 2021 to 2025 close the list.
-- **Experience:** five roles on a timeline. The light becomes the timeline's line, and each role charges in as you reach it.
+- **Projects:** operations dashboards, the ProstadeNet thesis, a Laravel school management system, Rampart (a Bash tool that guards a data inbox), stroke risk prediction, Flutter apps and the Yui & Kai planner (a shared planner for two people on shift work). Each card has a live visual, a short description and links to how it works and to the code, and the list can be filtered by kind of work.
+- **Experience:** five roles on a timeline. The light becomes the timeline's line, and each role charges in as you reach it. Education and competitions (2021 to 2024) close the section.
 - **Skills:** each skill, and where it was used.
 - **ProstadeNet:** a tissue slide on its way to a grade, with feature maps computed in your browser, a sample tile of any grade from 0 to 5 to try, and the ten tuning steps that got there.
-- **Dashboards:** a case study in three steps on sample data. The page generates 12 weeks of sample claims in your browser; a dashboard and two SQL queries find why first-pass acceptance dropped, and the last step shows the board after the fix. Every number on it is counted from those rows.
+- **Dashboards:** a case study in three steps, built on a simulated claims set so no real patient or payer data is shown. The page generates 12 weeks of claims in your browser; a dashboard and two SQL queries find why first-pass acceptance dropped, and the last step shows the board after the fix. Every number on it is counted from those rows.
 - **Stroke risk prediction:** why 94% accuracy wasn't enough.
 - **Numbers from the projects, the Laravel system from the screen down to the database, and one medical claim from the front desk to paid.**
 - **Contact.**
