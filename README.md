@@ -4,7 +4,7 @@ Personal portfolio of Sheikh Kaif, a CSE graduate who builds the systems behind 
 
 **Live site:** https://kaif15-14682.github.io/Personal-Portfolio/
 
-![Portfolio home page](assets/preview.png)
+![Portfolio home page](assets/preview.jpg)
 
 ## What's inside
 

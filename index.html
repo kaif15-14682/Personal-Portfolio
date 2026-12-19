@@ -14,7 +14,7 @@
 <meta property="og:title" content="Sheikh Kaif – Healthcare Data Developer">
 <meta property="og:description" content="Healthcare data developer in Dhaka. Laravel and SQL backends, Retool dashboards, machine learning research and revenue cycle training at DocPro Health.">
 <meta property="og:url" content="https://kaif15-14682.github.io/Personal-Portfolio/">
-<meta property="og:image" content="https://kaif15-14682.github.io/Personal-Portfolio/assets/og.png">
+<meta property="og:image" content="https://kaif15-14682.github.io/Personal-Portfolio/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sheikh Kaif: I build the systems behind healthcare data.">
@@ -22,7 +22,7 @@
 <!-- Lets search engines show the name, role and profiles; nothing on the page changes -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Sheikh Kaif","url":"https://kaif15-14682.github.io/Personal-Portfolio/",
-"image":"https://kaif15-14682.github.io/Personal-Portfolio/assets/og.png","jobTitle":"Healthcare Data Developer",
+"image":"https://kaif15-14682.github.io/Personal-Portfolio/assets/og.jpg","jobTitle":"Healthcare Data Developer",
 "address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},
 "alumniOf":{"@type":"CollegeOrUniversity","name":"Daffodil International University"},
 "knowsAbout":["SQL","Laravel","Retool","Machine learning","Revenue cycle management"],
@@ -540,7 +540,7 @@ em .ch:last-child{padding-right:.06em}
 .foot{position:relative;z-index:1;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent)}
 .foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--faint)}
 
-.qv[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.qv[aria-pressed="true"],.qv.is-on{border-color:var(--accent);color:var(--accent)}
 
 /* Pinned scroll stories: the full-screen stage, the two-column grid and the numbered steps */
 .pinstage{height:100vh;height:100svh;display:flex;align-items:center;padding-top:var(--nav)}
@@ -798,7 +798,7 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
     </nav>
     <div class="nav__end">
       <span class="clock"><i class="dot"></i>Dhaka <b id="clock">--:--</b></span>
-      <button type="button" class="btn btn--ghost btn--sm qv" id="autoBtn" aria-pressed="false" title="Play the page as a guided tour. Scroll or press any key to stop.">Autoplay</button>
+      <button type="button" class="btn btn--ghost btn--sm qv" id="autoBtn" title="Play the page as a guided tour. Scroll or press any key to stop.">Autoplay</button>
       <button type="button" class="btn btn--ghost btn--sm qv" id="quickBtn" aria-pressed="false" title="Show everything at once, without the scroll stories">Quick view</button>
       <a class="btn btn--accent btn--sm" href="https://drive.google.com/uc?export=download&amp;id=10_yZmKJ44Qr7IpavV5R5bS4j3SObh1Yh" target="_blank" rel="noopener"><span class="hide-sm">Download </span>CV</a>
     </div>
@@ -1470,8 +1470,30 @@ const split = (h) => {
     });
   };
   walk(h);
+  if (fontsIn) kern(h);
   return $$(".ch", h);
 };
+// A letter in its own box loses the font's kerning with its neighbour, so split headings set about 2% wider than the
+// same words as plain text. Each letter gets that kerning back as a margin, measured per letter pair on a canvas in the
+// word's own font. It is measured once the fonts are in; until then nothing is drawn with them.
+let fontsIn = !document.fonts || document.fonts.status === "loaded";
+const kernCtx = document.createElement("canvas").getContext("2d"), kerns = new Map();
+const kern = (h) => {
+  if (!kernCtx) return;
+  $$(".w", h).forEach((w) => {
+    const cs = getComputedStyle(w), size = parseFloat(cs.fontSize), font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+    const chs = $$(".ch", w);
+    kernCtx.font = font;
+    for (let i = 0; i < chs.length - 1; i++) {
+      const pair = chs[i].textContent + chs[i + 1].textContent, key = font + pair;
+      if (!kerns.has(key)) kerns.set(key, kernCtx.measureText(pair).width - kernCtx.measureText(pair[0]).width - kernCtx.measureText(pair[1]).width);
+      const k = kerns.get(key);
+      chs[i].style.marginRight = Math.abs(k) > 0.01 ? `${(k / size).toFixed(4)}em` : "";
+    }
+  });
+};
+// Registered before the end-of-script settle, so the margins are in when the scroll scenes are measured again
+if (!fontsIn) document.fonts.ready.then(() => { fontsIn = true; $$("[data-split-done]").forEach(kern); });
 const charsIn = (chars, delay = 0) => G.fromTo(chars,
   { autoAlpha: 0, yPercent: 55, rotationX: -55, transformPerspective: 600, filter: "blur(8px)" },
   { autoAlpha: 1, yPercent: 0, rotationX: 0, filter: "blur(0px)", duration: 0.95, ease: "power3.out", stagger: 0.016, delay, clearProps: "filter,transform" });
@@ -2217,7 +2239,8 @@ const Flow = safe("flow", () => {
 });
 
 /* ---------- Intro: a line of light runs in from the left, lights the hub as it passes, and runs out the other side ---------- */
-const h1Chars = split($("#hero-title"));
+// Only split when the letters animate: still, the headline stays plain text with the font's own spacing
+const h1Chars = MOTION ? split($("#hero-title")) : [];
 const heroBits = () => [$("#nav"), $(".hero .pill"), ...$$(".hero .lede, .hero .cta, .hero .hero__stack"), $(".flow__cols"), $("#flowCap")];
 const sideOf = (s) => Flow.nodes.filter((n) => n.dataset.side === s);
 const heroHide = () => {
@@ -2239,7 +2262,6 @@ const heroIn = (instant) => {
   const tl = G.timeline();
   tl.add(charsIn(h1Chars), 0.05)
     .fromTo($(".hero .pill"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0)
-    .fromTo($$(".hero .lede, .hero .cta, .hero .hero__stack"), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0.35)
     .fromTo(sideOf("in"), { autoAlpha: 0, scale: 0.86, z: -60 }, { autoAlpha: 1, scale: 1, z: 28, duration: 0.8, ease: "power3.out", stagger: 0.07 }, 0.05)
     .set($("#flowSvg"), { autoAlpha: 1 }, 0.2)
     .fromTo(ins, { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.05 }, 0.2)
@@ -2293,7 +2315,10 @@ const runIntro = () => {
     introTL = G.timeline({ onComplete: finish });
     introTL.to(box, { autoAlpha: 0, duration: 0.35, ease: "power1.out" }, 0);
     if (Glow) introTL.add(Glow.flow(1.6), 0);
-    introTL.add(heroIn(), 0.35).add(unlock, 1.25);
+    introTL.add(heroIn(), 0.35).add(unlock, 1.25)
+      // The intro line and the call to action rise while the cover fades, ahead of the diagram: they are what a visitor
+      // reads first, and the line is the largest text on the first screen
+      .fromTo($$(".hero .lede, .hero .cta, .hero .hero__stack"), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0.15);
   };
   ["pointerdown", "wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, skip, { capture: true, passive: true }));
   const fontsIn = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]) : Promise.resolve();
@@ -3298,10 +3323,7 @@ const XP = safe("xp", () => {
 
 /* ---------- Scroll scenes and reveals ---------- */
 safe("scroll", () => {
-  if (!MOTION) {
-    $$("[data-split]").forEach((h) => { if (h.id !== "hero-title") split(h); });
-    return;
-  }
+  if (!MOTION) return;   // headings stay plain text: nothing assembles, so there is nothing to split
   // One-time reveals run on IntersectionObservers, not ScrollTriggers: about 70 fewer triggers to measure on every
   // refresh, and nothing to check while scrolling. Elements that come into view together arrive together, as ST.batch did.
   const onEnter = (els, bottom, fn) => {
@@ -3472,8 +3494,12 @@ safe("autoplay", () => {
   const READ = () => VH / 6;    // reading pace, px per second
   const PIN = () => VH / 3.5;   // pace through a scroll story, px per second
   const HOLD = { skills: 4, numbers: 4, contact: 0 };
-  let plan = [], seg = 0, t = 0, playing = false;
-  const go = (v) => { if (lenis) lenis.scrollTo(v, { immediate: true, force: true }); else window.scrollTo({ top: v, behavior: "instant" }); };
+  let plan = [], seg = 0, t = 0, playing = false, lastY = null, changedAt = 0;
+  // Resizes and changes in the page's height move the scroll position on their own (scroll anchoring)
+  const changed = () => { changedAt = performance.now(); };
+  const ro = window.ResizeObserver ? new ResizeObserver(changed) : null;
+  addEventListener("resize", changed);
+  const go = (v) => { lastY = v; if (lenis) lenis.scrollTo(v, { immediate: true, force: true }); else window.scrollTo({ top: v, behavior: "instant" }); };
   const absTop = (el) => el.getBoundingClientRect().top + window.scrollY;
   const clickStep = (i) => () => { const s = $(`#case .case__steps [data-s="${i}"]`); if (s) s.click(); };
 
@@ -3501,19 +3527,19 @@ safe("autoplay", () => {
       if (MOTION) { if (to > cur + 2) { out.push({ from: cur, to, dur: (to - cur) / speed, lin: true }); cur = to; } return; }
       while (to > cur + 2) { const from = cur; jump(Math.min(to, cur + VH * 0.85)); hold((cur - from) / speed); }
     };
-    if (inside) read(last);
-    else {
-      move(top);
-      hold(HOLD[sec.id] ?? 1.5);
-      if (sec.id === "dash") {
-        // Stop with the step buttons and their story just under the top bar, step through, then read on, measured again
-        read(absTop($("#case")) - $("#nav").offsetHeight - 16);
-        hold(4); hold(6, clickStep(1)); hold(6, clickStep(2));
-        out.push({ next: i, inside: true });
-        return out;
-      }
-      read(last);
+    if (!inside) { move(top); hold(HOLD[sec.id] ?? 1.5); }
+    // Case study: stop with its step buttons and story just under the top bar and step through it, then read on, measured
+    // again. A tour resumed or re-measured part way through picks up at the step the case is on.
+    const on = sec.id === "dash" && inside !== "after" && $('#case .case__steps [aria-pressed="true"]'), s = on ? +on.dataset.s : 2;
+    const at = s < 2 ? Math.min(absTop($("#case")) - $("#nav").offsetHeight - 16, last) : 0;
+    if (s < 2 && at > cur - VH * 0.6) {
+      if (at > cur) read(at); else move(at);
+      if (s === 0) { hold(4); hold(6, clickStep(1)); } else hold(2);
+      hold(6, clickStep(2));
+      out.push({ next: i, inside: "after" });
+      return out;
     }
+    read(last);
     out.push({ next: i + 1, inside: false });
     return out;
   };
@@ -3525,6 +3551,9 @@ safe("autoplay", () => {
   };
 
   const tick = (dt) => {
+    // The page moved without the tour, as a scrollbar drag does in browsers that send no pointer event for it: the
+    // visitor has taken over. A resize or a change in the page's height can move it too, so those are let through.
+    if (lastY !== null && Math.abs(SY - lastY) > 2 && performance.now() - changedAt > 300) { stop(); return; }
     const s = plan[seg];
     if (!s) { stop(); return; }
     if (s.next !== undefined) { plan = build(s.next, s.inside); seg = 0; t = 0; return; }
@@ -3542,18 +3571,22 @@ safe("autoplay", () => {
   const userStop = (e) => { if (e.type !== "wheel" && e.target instanceof Element && e.target.closest("#autoBtn")) return; stop(); };
   const EV = ["wheel", "touchstart", "pointerdown", "keydown"];
   const start = () => {
-    if (window.scrollY >= document.documentElement.scrollHeight - VH - 4) go(0);   // at the end: start again from the top
+    // At the end, start again from the top; anywhere else, settle a smooth scroll that may still be running
+    go(window.scrollY >= document.documentElement.scrollHeight - VH - 4 ? 0 : window.scrollY);
     plan = route(window.scrollY); seg = 0; t = 0; playing = true;
     loops.add(tick);
     EV.forEach((ev) => addEventListener(ev, userStop, { capture: true, passive: true }));
-    b.setAttribute("aria-pressed", "true"); b.textContent = "Pause";
+    if (ro) ro.observe(document.body);
+    // The label says what a press does next; a "pressed" state would read "Pause, pressed" to a screen reader
+    b.classList.add("is-on"); b.textContent = "Pause";
   };
   function stop() {
     if (!playing) return;
     playing = false;
     loops.delete(tick);
     EV.forEach((ev) => removeEventListener(ev, userStop, true));
-    b.setAttribute("aria-pressed", "false"); b.textContent = "Autoplay";
+    if (ro) ro.disconnect();
+    b.classList.remove("is-on"); b.textContent = "Autoplay";
   }
   b.addEventListener("click", () => (playing ? stop() : start()));
   // A resize re-measures the pins; the tour picks up again from where the page is now
