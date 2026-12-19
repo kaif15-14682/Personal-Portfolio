@@ -798,6 +798,7 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
     </nav>
     <div class="nav__end">
       <span class="clock"><i class="dot"></i>Dhaka <b id="clock">--:--</b></span>
+      <button type="button" class="btn btn--ghost btn--sm qv" id="autoBtn" aria-pressed="false" title="Play the page as a guided tour. Scroll or press any key to stop.">Autoplay</button>
       <button type="button" class="btn btn--ghost btn--sm qv" id="quickBtn" aria-pressed="false" title="Show everything at once, without the scroll stories">Quick view</button>
       <a class="btn btn--accent btn--sm" href="https://drive.google.com/uc?export=download&amp;id=10_yZmKJ44Qr7IpavV5R5bS4j3SObh1Yh" target="_blank" rel="noopener"><span class="hide-sm">Download </span>CV</a>
     </div>
@@ -947,8 +948,9 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
           <div class="card__body">
             <p class="card__tag">Web app · 2026</p>
             <p class="card__stat">5 – 7 pm</p>
-            <p class="card__label">the evening both are free, found from a day shift and a night shift that runs past midnight. It installs as an app, works offline and syncs when back online.</p>
+            <p class="card__label">the evening both are free</p>
             <h3 class="card__title">Yui &amp; Kai planner <span>JavaScript · PWA</span></h3>
+            <p class="card__desc">Compares a day shift with a night shift that runs past midnight and finds the hours both are free. It installs as an app, works offline and syncs when back online.</p>
             <p class="card__links"><a href="https://github.com/kaif15-14682/Yui-and-Kai-Planner-App" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the Yui &amp; Kai planner on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
@@ -961,7 +963,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
       <header class="sec-head">
         <p class="eyebrow" data-up>Experience</p>
         <h2 class="h2" id="xp-title" data-split>Where I've done <em>the work.</em></h2>
-        <p class="sec-sub" data-up>Each role links to a working piece of the same work further down this page.</p>
+        <p class="sec-sub" data-up>The first three roles each link to a working demo of that work further down the page.</p>
       </header>
       <div class="tl">
         <div class="tl__year" aria-hidden="true"><b id="tlYear">2026</b><span id="tlLabel">RCM training at DocPro Health</span></div>
@@ -974,9 +976,9 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <p class="tl__org">DocPro Health Inc</p>
               <ul class="tl__pts">
                 <li>Training across the full revenue cycle, from patient intake to the final payment on a claim.</li>
-                <li>Verifying demographics and eligibility, coding procedures and diagnoses in <b>CPT</b> and <b>ICD-10-CM</b>, posting payments, and working AR and denials through to resolution.</li>
+                <li>Verifying demographics and eligibility, coding procedures and diagnoses in <b>CPT</b> and <b>ICD-10-CM</b>, posting payments, and working A/R and denials through to resolution.</li>
               </ul>
-              <ul class="tl__tags"><li>Demographics &amp; eligibility</li><li>CPT &amp; ICD-10-CM</li><li>Claims &amp; payment posting</li><li>AR &amp; denials</li></ul>
+              <ul class="tl__tags"><li>Demographics &amp; eligibility</li><li>CPT &amp; ICD-10-CM</li><li>Claims &amp; payment posting</li><li>A/R &amp; denials</li></ul>
               <a class="tl__more" href="#claim"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Follow one claim from front desk to paid</a>
             </li>
             <li class="tl__item" data-year="2026" data-label="Workflow automation in Retool">
@@ -985,7 +987,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <p class="tl__org">Freelance · Retool and SQL</p>
               <ul class="tl__pts">
                 <li>Built and deployed interactive dashboards and automated operational workflows in Retool, on top of SQL.</li>
-                <li>Streamlined data visualisation and process tracking for reporting and task management.</li>
+                <li>Streamlined data visualization and process tracking for reporting and task management.</li>
               </ul>
               <ul class="tl__tags"><li>Retool</li><li>SQL</li><li>Automated workflows</li></ul>
               <a class="tl__more" href="#dash"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Step through a dashboard case study</a>
@@ -996,7 +998,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <p class="tl__org">Daffodil International University · BSc thesis</p>
               <ul class="tl__pts">
                 <li>Built ProstadeNet, a CNN that grades prostate cancer tissue into six ISUP grades: <b data-count="99.83" data-suf="%">99.83%</b> test accuracy and a <b data-count="99.69" data-suf="%">99.69%</b> F1-score.</li>
-                <li>Grew the dataset from <b data-count="10616">10,616</b> to <b data-count="53080">53,080</b> images, tuned it with an ablation study and 5-fold cross-validation, and outperformed all five pretrained models it was benchmarked against.</li>
+                <li>Expanded the dataset from <b data-count="10616">10,616</b> to <b data-count="53080">53,080</b> images through augmentation. Tuned the model with an ablation study and 5-fold cross-validation, and it outperformed all five pretrained models it was benchmarked against.</li>
               </ul>
               <ul class="tl__tags"><li>TensorFlow</li><li>Python</li><li>OpenCV</li><li>Model benchmarking</li></ul>
               <a class="tl__more" href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Watch it grade a tissue slide</a>
@@ -1006,8 +1008,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <h3 class="tl__role">Sales Development Representative</h3>
               <p class="tl__org">Santuary Limited</p>
               <ul class="tl__pts">
-                <li>Spoke with a high volume of new prospects by phone, quickly spotting who had a genuine need and turning a first “no” into a conversation worth having.</li>
-                <li>Passed qualified leads to the sales team with notes on what each client wanted, so their follow-up started where my call ended. Met my outreach targets consistently in a fast-paced team that ran on feedback.</li>
+                <li>Made high-volume outbound calls to new prospects, qualified each lead by need and handled early objections.</li>
+                <li>Passed qualified leads to the sales team with notes on what each client wanted, so their follow-up started where my call ended. Met outreach targets consistently.</li>
               </ul>
               <ul class="tl__tags"><li>Outbound prospecting</li><li>Lead qualification</li><li>Objection handling</li></ul>
             </li>
@@ -1017,7 +1019,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <p class="tl__org">Caretutors</p>
               <ul class="tl__pts">
                 <li>Worked with students and their families on study plans, subject choices and exam strategy, then taught the plan one to one.</li>
-                <li>Six years of making hard technical ideas simple, which is most of the job when I explain data to people who don't work with it.</li>
+                <li>Six years of explaining technical subjects in plain terms, a skill I now use when presenting data to non-technical teams.</li>
               </ul>
               <ul class="tl__tags"><li>Study planning</li><li>Exam strategy</li><li>One-to-one teaching</li></ul>
             </li>
@@ -1036,7 +1038,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
           <article class="edu__card" data-xp>
             <p class="card__tag">Competitions</p>
             <ul class="awards">
-              <li><b>HULT Prize</b><span>Business competition, 2023</span></li>
+              <li><b>Hult Prize</b><span>Business competition, 2023</span></li>
               <li><b>Takeoff Programming Contest</b><span>Competed in 2021, 2023 and 2024</span></li>
             </ul>
           </article>
@@ -1078,7 +1080,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <tr><th scope="row">Bash &amp; Linux</th><td>Rampart</td></tr>
             <tr><th scope="row">Git &amp; GitHub</th><td>School system, Flutter apps, Stroke ML, Rampart</td></tr>
             <tr><th scope="row">CPT &amp; ICD-10-CM coding</th><td>DocPro Health (RCM)</td></tr>
-            <tr><th scope="row">Claims, AR &amp; denials</th><td>DocPro Health (RCM)</td></tr>
+            <tr><th scope="row">Claims, A/R &amp; denials</th><td>DocPro Health (RCM)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1291,7 +1293,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <li><b>Eligibility</b><span>Coverage checked before the visit</span></li>
             <li><b>Coding</b><span>CPT lines linked to ICD-10-CM diagnoses</span></li>
             <li><b>Submission</b><span>Claim sent through the clearinghouse</span></li>
-            <li><b>Denial and AR</b><span>Wrong link found, fixed and resubmitted</span></li>
+            <li><b>Denial and A/R</b><span>Wrong link found, fixed and resubmitted</span></li>
             <li><b>Payment posting</b><span>Remit posted, balance moved to the patient</span></li>
           </ol>
           <div class="duo" data-up>
@@ -1349,7 +1351,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
     <div class="wrap">
       <p class="eyebrow" data-up>Contact</p>
       <h2 class="contact__h" id="contact-title" data-split>Looking for a developer who understands <em>healthcare data?</em></h2>
-      <p class="contact__sub" data-up>Let's build something. I'm open to talking about new work, and I reply to every email.</p>
+      <p class="contact__sub" data-up>Email is the best way to reach me, and I reply to every message.</p>
       <div class="contact__row" data-up>
         <div class="email"><span id="emailText"><a href="mailto:sheikhkaif977@gmail.com">sheikhkaif977@gmail.com</a></span><button type="button" id="copyEmail">Copy email</button></div>
         <a class="btn btn--ghost" href="https://github.com/kaif15-14682" target="_blank" rel="noopener">GitHub</a>
@@ -2956,7 +2958,7 @@ const Case = safe("case", () => {
     if (after && MOTION && !instant) G.fromTo(wfItems, { x: -8 }, { x: 0, duration: 0.4, stagger: 0.12, ease: "power2.out", overwrite: true });
     wfN.textContent = after ? num(CAUGHT) : "0";
     wfL.textContent = after ? "claims held in weeks 7 – 12 until their auth number was in" : "claims held so far";
-    heatKey.textContent = after ? "Same colour scale as weeks 5 – 6, so a cooler cell really is fewer denials." : sel ? "Pick another cell to compare." : "Darker means more denials. Pick a cell to see its claims.";
+    heatKey.textContent = after ? "Same color scale as weeks 5 – 6, so a cooler cell really is fewer denials." : sel ? "Pick another cell to compare." : "Darker means more denials. Pick a cell to see its claims.";
     // The query panel and the story
     const blue = v.g[BLUE][AUTH], blueB = B.g[BLUE][AUTH];
     if (sel) {
@@ -3207,7 +3209,7 @@ safe("skills", () => {
     ["SQL & MySQL", [0, 1, 5]], ["PHP & Laravel", [0]], ["Retool", [1]], ["HTML, CSS & Tailwind", [0]],
     ["Python", [2, 4]], ["TensorFlow & Keras", [2]], ["OpenCV", [2]], ["scikit-learn & pandas", [4]],
     ["Flutter & Dart", [3]], ["REST APIs", [3]], ["Bash & Linux", [5]], ["Git & GitHub", [0, 3, 4, 5]],
-    ["CPT & ICD-10-CM coding", [6]], ["Claims, AR & denials", [6]],
+    ["CPT & ICD-10-CM coding", [6]], ["Claims, A/R & denials", [6]],
   ];
   const sy = (i) => 30 + i * 37, py = (j) => 55 + j * 72;
   const links = [], linkLayer = svgEl("g", {}, svg);
@@ -3458,6 +3460,104 @@ safe("details", () => {
     const fallback = () => { const r = document.createRange(); r.selectNodeContents($("#emailText")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); status.textContent = "Selected, press Ctrl+C"; };
     try { navigator.clipboard.writeText(text).then(() => { status.textContent = "Copied"; }, fallback); } catch (e) { fallback(); }
   });
+});
+
+/* ---------- Autoplay: a guided tour down the page; any scroll, tap or key from the visitor stops it ----------
+   It moves to each section, pauses, reads down it, plays the scroll stories and steps through the case study. Each
+   section is measured when the tour reaches it, so nothing reads layout while it moves. With reduced
+   motion or in Quick view nothing glides: it jumps a screen at a time and pauses as long as reading that screen takes. */
+safe("autoplay", () => {
+  const b = $("#autoBtn");
+  if (!b) return;
+  const READ = () => VH / 6;    // reading pace, px per second
+  const PIN = () => VH / 3.5;   // pace through a scroll story, px per second
+  const HOLD = { skills: 4, numbers: 4, contact: 0 };
+  let plan = [], seg = 0, t = 0, playing = false;
+  const go = (v) => { if (lenis) lenis.scrollTo(v, { immediate: true, force: true }); else window.scrollTo({ top: v, behavior: "instant" }); };
+  const absTop = (el) => el.getBoundingClientRect().top + window.scrollY;
+  const clickStep = (i) => () => { const s = $(`#case .case__steps [data-s="${i}"]`); if (s) s.click(); };
+
+  // One section at a time, measured as the tour reaches it: the page above can change height on the way (the hero
+  // caption on phones, the case study steps), so a route measured once at the start would drift.
+  // Segments: {from, to, dur} an eased move (lin: a steady glide; dur 0: a jump), {hold, at} a pause that may click
+  // something, or {next, inside} which plans the next section.
+  const list = () => $$("main > section, main > .pin-spacer > section");
+  const span = (sec) => {
+    // Pinned sections sit inside ScrollTrigger's pin spacer, which holds the scroll length of their story
+    const box = sec.parentElement.classList.contains("pin-spacer") ? sec.parentElement : sec;
+    const maxY = document.documentElement.scrollHeight - VH, top = absTop(box);
+    return { top: Math.min(top, maxY), last: Math.min(Math.max(top, top + box.offsetHeight - VH), maxY), speed: box !== sec ? PIN() : READ() };
+  };
+  const build = (i, inside) => {
+    const sec = list()[i];
+    if (!sec) return [];
+    const { top, last, speed } = span(sec), out = [];
+    let cur = window.scrollY;
+    const jump = (to) => { out.push({ from: to, to, dur: 0 }); cur = to; };
+    const move = (to) => { if (Math.abs(to - cur) > 4) { if (MOTION) { out.push({ from: cur, to, dur: 1.4 }); cur = to; } else jump(to); } };
+    const hold = (s, at) => out.push({ hold: s, at });
+    const read = (to) => {
+      to = Math.min(to, last);
+      if (MOTION) { if (to > cur + 2) { out.push({ from: cur, to, dur: (to - cur) / speed, lin: true }); cur = to; } return; }
+      while (to > cur + 2) { const from = cur; jump(Math.min(to, cur + VH * 0.85)); hold((cur - from) / speed); }
+    };
+    if (inside) read(last);
+    else {
+      move(top);
+      hold(HOLD[sec.id] ?? 1.5);
+      if (sec.id === "dash") {
+        // Stop with the step buttons and their story just under the top bar, step through, then read on, measured again
+        read(absTop($("#case")) - $("#nav").offsetHeight - 16);
+        hold(4); hold(6, clickStep(1)); hold(6, clickStep(2));
+        out.push({ next: i, inside: true });
+        return out;
+      }
+      read(last);
+    }
+    out.push({ next: i + 1, inside: false });
+    return out;
+  };
+  // From wherever the page is: the first section not yet read to its end
+  const route = (y) => {
+    const secs = list();
+    for (let i = 0; i < secs.length; i++) { const { top, last } = span(secs[i]); if (last > y + 2) return build(i, top < y - 2); }
+    return [];
+  };
+
+  const tick = (dt) => {
+    const s = plan[seg];
+    if (!s) { stop(); return; }
+    if (s.next !== undefined) { plan = build(s.next, s.inside); seg = 0; t = 0; return; }
+    t += dt;
+    if (s.hold !== undefined) {
+      if (s.at) { s.at(); s.at = null; }
+      if (t >= s.hold) { seg++; t = 0; }
+      return;
+    }
+    const p = s.dur ? Math.min(1, t / s.dur) : 1;
+    go(lerp(s.from, s.to, s.lin ? p : smooth(p)));
+    if (p >= 1) { seg++; t = 0; }
+  };
+  // A press, tap or key on the button itself is its own click (a tap sends touchstart before click); a wheel over it still stops the tour
+  const userStop = (e) => { if (e.type !== "wheel" && e.target instanceof Element && e.target.closest("#autoBtn")) return; stop(); };
+  const EV = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const start = () => {
+    if (window.scrollY >= document.documentElement.scrollHeight - VH - 4) go(0);   // at the end: start again from the top
+    plan = route(window.scrollY); seg = 0; t = 0; playing = true;
+    loops.add(tick);
+    EV.forEach((ev) => addEventListener(ev, userStop, { capture: true, passive: true }));
+    b.setAttribute("aria-pressed", "true"); b.textContent = "Pause";
+  };
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    loops.delete(tick);
+    EV.forEach((ev) => removeEventListener(ev, userStop, true));
+    b.setAttribute("aria-pressed", "false"); b.textContent = "Autoplay";
+  }
+  b.addEventListener("click", () => (playing ? stop() : start()));
+  // A resize re-measures the pins; the tour picks up again from where the page is now
+  if (ST) ST.addEventListener("refresh", () => { if (playing) { plan = route(window.scrollY); seg = 0; t = 0; } });
 });
 
 runIntro();

@@ -20,6 +20,8 @@ Personal portfolio of Sheikh Kaif, a CSE graduate who builds the systems behind 
 
 **Quick view:** the button in the top bar turns off the intro and the scroll animations and shows the whole page at once.
 
+**Autoplay:** the button next to it plays the page as a guided tour. It moves section by section, plays each scroll story and steps through the dashboard case study. Any scroll, tap or key press stops it.
+
 ## Tech
 
 One HTML file with plain CSS and JavaScript: no framework and no build step. A small WebGL2 renderer draws the ribbon of light, and browsers that can only draw WebGL in software get a CSS glow instead. GSAP with ScrollTrigger drives the pinned sections and Lenis smooths scrolling. Everything is served from this site, scripts and fonts included (Geist, Geist Mono and Instrument Serif, under the SIL Open Font License), so the page doesn't wait on any other server.
