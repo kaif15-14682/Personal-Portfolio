@@ -1816,11 +1816,25 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   };
 
   let mx = 0, my = 0, lastMove = -10, lastY = window.scrollY, boost = 0, dirty = true, sampled = 0, slowSum = 0;
+  // Phones, and any device found to be slow, redraw the glow every other frame while nothing on the page moves. Time
+  // still advances by the real time passed, so the ribbon keeps its speed; anything moving brings back every frame.
+  let lite = small, level = 0, acc = 0, movedAt = 0;
   addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = 1 - (e.clientY / innerHeight) * 2; lastMove = performance.now() / 1000; }, { passive: true });
 
   const tick = (dt, now) => {
     const y = SY;
     if (!MOTION && !dirty && y === lastY) return;
+    // Slow devices step down while the page runs: after the intro, each run of 90 frames that averages under 42 a
+    // second costs a level (see stepDown). It never steps back up, so the glow does not flicker between levels.
+    if (MOTION && !root.classList.contains("is-intro")) {
+      sampled++; slowSum += dt;
+      if (sampled === 90) { if (slowSum / 90 > 1 / 42) stepDown(); sampled = 0; slowSum = 0; }
+      if (level > 1) return;
+    }
+    if (y !== lastY) movedAt = now;
+    acc += dt;
+    if (lite && MOTION && acc < 1 / 31 && now - movedAt > 0.5 && now - lastMove > 1.4 && !G.isTweening(U.uReveal) && !G.isTweening(U.uFlash)) return;
+    dt = acc; acc = 0;
     // On tall phone screens the poses keep their desktop width, so only the calm middle of each curve is on screen.
     // The hub point is converted with the real screen width so the pinch still lands on the tile.
     const XS = Math.max(HW, HH);
@@ -1848,15 +1862,6 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
     lastY = y;
     dirty = false;
     render();
-    // Weak graphics: after the intro, if frames run slow, draw fewer strands at a lower resolution
-    if (MOTION && sampled < 150 && !root.classList.contains("is-intro")) {
-      sampled++; slowSum += dt;
-      if (sampled === 150 && slowSum / 150 > 1 / 42) {
-        pr = 1;
-        lineCount = Math.floor(NSTR * 0.6) * (SEG - 1) * 2;
-        resize();
-      }
-    }
   };
   const resize = () => {
     canvas.width = Math.floor(VW * pr);
@@ -1867,6 +1872,17 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
     measure();
   };
   addEventListener("resize", resize);
+  // Level 1: fewer strands, drawn at screen resolution, with the idle frames skipped. Level 2, if that is still too slow:
+  // the glow fades into the still CSS glow and stops drawing, so scrolling stays smooth.
+  const stepDown = () => {
+    level++;
+    if (level === 1) { lite = true; pr = 1; lineCount = Math.floor(NSTR * 0.6) * (SEG - 1) * 2; resize(); return; }
+    loops.delete(tick);
+    root.classList.add("no-gl");
+    canvas.style.transition = "opacity .8s";
+    canvas.style.opacity = "0";
+    setTimeout(() => canvas.remove(), 900);
+  };
   U.uC1.value.set(MINT.c1); U.uC2.value.set(MINT.c2); U.uC3.value.set(MINT.c3);
   bg = hexRGB(MINT.bg);
   resize();
