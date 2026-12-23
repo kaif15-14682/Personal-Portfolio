@@ -28,12 +28,25 @@ Two buttons in the top bar (in the menu on phones and tablets) change how the pa
 
 One HTML file with plain CSS and JavaScript: no framework and no build step.
 
-- A small WebGL2 renderer draws the ribbon of light. It lowers its detail on slow devices, and browsers that can only draw WebGL in software get a CSS glow instead.
+- A small WebGL2 renderer draws the ribbon of light and adapts it to the device, as described below.
 - GSAP with ScrollTrigger drives the pinned sections, and Lenis smooths scrolling.
 - Scripts, fonts and pictures are all served from this repository, so the page doesn't wait on any other server.
 - The page follows the reduced-motion setting. The footer shows its weight and load time, measured in your browser.
 - Visits are counted with GoatCounter, which uses no cookies and stores no personal data. Its script loads after the page.
 - Every push runs four checks in GitHub Actions: Lighthouse, the W3C HTML checker, a typo check and a broken-link check.
+
+### Adaptive rendering
+
+The page measures its frame rate after the intro and scales the ribbon to the device. Text, pictures and other animations stay the same.
+
+| Device | Ribbon |
+| --- | --- |
+| Desktop | 260 strands, drawn on every frame |
+| Phone | 150 strands, drawn about 30 times a second while nothing moves |
+| Slow device: below 42 fps, or capped at 30 fps by a battery saver | 60% of the strands, at 1x resolution |
+| Very slow device: below 24 fps for about 8 seconds, or no hardware WebGL2 | A still CSS glow |
+
+The ribbon only steps down during a visit. Reloading the page starts it again at full detail.
 
 ## Run locally
 
