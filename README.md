@@ -48,6 +48,19 @@ The page measures its frame rate after the intro and scales the ribbon to the de
 
 The ribbon only steps down during a visit. Reloading the page starts it again at full detail.
 
+### Autoplay at different resolutions
+
+Autoplay plans its route from the size of the browser window, so nothing is skipped on a smaller screen. Time goes where there is something to read: every step of a scroll story gets its own time, the case study gets the longest stops, and a move to the next section takes under a second. Pressing Autoplay again after a stop carries on from the same place.
+
+| Screen | Case study | Full tour |
+| --- | --- | --- |
+| 2K (2560 × 1440) | Fits in the window, so its three steps play in place | About 1 min 20 s |
+| 1080p (1920 × 1080) | Also fits, with slightly tighter rows | About 1 min 30 s |
+| 1080p at 125% scaling | Taller than the window, so each step has two stops: its explanation and its query's result | About 1 min 40 s |
+| Phone (390 × 844) | Two stops per step as well, in a single column | About 1 min 45 s |
+
+In Quick view, or with reduced motion turned on, it jumps one screen at a time and pauses about 4 seconds on each.
+
 ## Run locally
 
 ```bash
