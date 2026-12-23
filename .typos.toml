@@ -1,6 +1,6 @@
 [files]
-# Third-party minified scripts (GSAP, ScrollTrigger, Lenis): their short machine-made names are not words
-extend-exclude = ["assets/js/*.min.js"]
+# Third-party scripts (GSAP, ScrollTrigger, Lenis, GoatCounter): their short names are not words
+extend-exclude = ["assets/js/*.min.js", "assets/js/count.v4.js"]
 
 [default.extend-words]
 # "pn" is a CSS class name in index.html, not a typo

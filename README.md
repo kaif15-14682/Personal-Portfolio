@@ -1,34 +1,39 @@
-# Sheikh Kaif – Portfolio
+# Sheikh Kaif, healthcare data developer
 
-Personal portfolio of Sheikh Kaif, a CSE graduate who builds the systems behind healthcare data: Laravel and SQL backends, Retool dashboards and machine learning models. Currently training in revenue cycle management at DocPro Health.
+[![Site checks](https://github.com/kaif15-14682/Personal-Portfolio/actions/workflows/site-checks.yml/badge.svg)](https://github.com/kaif15-14682/Personal-Portfolio/actions/workflows/site-checks.yml)
+
+My portfolio. I write SQL, build Retool dashboards and train TensorFlow models from Dhaka, Bangladesh, and I'm training in revenue cycle management at DocPro Health.
 
 **Live site:** https://kaif15-14682.github.io/Personal-Portfolio/
 
-![Portfolio home page](assets/preview.jpg)
+[![Home page of the portfolio](assets/preview.jpg)](https://kaif15-14682.github.io/Personal-Portfolio/)
 
-## What's inside
+## What's on the page
 
-- **Hero:** a live diagram of the work in three lanes: claim rows become a Retool dashboard, tissue slides become a ProstadeNet grade, and a day of patient visits becomes paid claims. The lanes take turns. Hovering a card shows what it does (phones show it under the diagram), and clicking it jumps to the part of the page where that work runs in full. A ribbon of light runs through the whole page.
-- **Projects:** operations dashboards, the ProstadeNet thesis, a Laravel school management system, Rampart (a Bash tool that guards a data inbox), stroke risk prediction, Flutter apps and the Yui & Kai planner (a shared planner for two people on shift work). Each card has a live visual, a short description and links to how it works and to the code, and the list can be filtered by kind of work.
-- **Experience:** five roles on a timeline. The light becomes the timeline's line, and each role charges in as you reach it. Education and competitions (2021 to 2024) close the section.
-- **Skills:** each skill, and where it was used.
-- **ProstadeNet:** a tissue slide on its way to a grade, with feature maps computed in your browser, a sample tile of any grade from 0 to 5 to try, and the ten tuning steps that got there.
-- **Dashboards:** a case study in three steps, built on a simulated claims set so no real patient or payer data is shown. The page generates 12 weeks of claims in your browser; a dashboard and two SQL queries find why first-pass acceptance dropped, and the last step shows the board after the fix. Every number on it is counted from those rows.
+- **Hero:** a live diagram in three lanes. Claim rows become a Retool dashboard, biopsy images become a ProstadeNet grade, and a day of patient visits becomes paid claims. Clicking a card jumps to the part of the page where that work runs in full.
+- **Projects:** operations dashboards, the ProstadeNet thesis, a Laravel school management system, Rampart (a Bash tool that checks CSV files before loading them), stroke risk prediction, Flutter apps and the Yui & Kai planner (a shared planner for two people on shift work). Each card has a picture, one figure, and links to a walkthrough or the code. The list can be filtered by kind of work.
+- **Dashboards:** a case study on a simulated claims set, so no real patient or payer data is shown. The page generates 12 weeks of claims in your browser, and two SQL queries find why first-pass acceptance dropped. Every number on the board is counted from those rows.
+- **Healthcare:** one medical claim from the front desk to paid, with a denial on the way.
+- **Experience:** five roles on a timeline, then education and competitions.
+- **Skills:** each skill, and the projects where it was used.
+- **ProstadeNet:** a biopsy image on its way to a grade, with feature maps computed in your browser, a sample of any grade from 0 to 5 to try, and the ten tuning steps from 96.07% to 99.83%.
+- **Numbers:** the main figures from the projects, and what each one counts.
 - **Stroke risk prediction:** why 94% accuracy wasn't enough.
-- **Numbers from the projects, the Laravel system from the screen down to the database, and one medical claim from the front desk to paid.**
-- **Contact.**
+- **School management system:** the Laravel app from the screen down to the database.
+- **Contact:** email, LinkedIn and GitHub.
 
-**Quick view:** the button in the top bar turns off the intro and the scroll animations and shows the whole page at once.
+Two buttons in the top bar (in the menu on phones and tablets) change how the page plays. **Quick view** turns off the intro and the scroll animations and shows the whole page at once. **Autoplay** plays it as a guided tour, and any scroll, tap or key press stops the tour.
 
-**Autoplay:** the button next to it plays the page as a guided tour. It moves section by section, plays each scroll story and steps through the dashboard case study. Any scroll, tap or key press stops it.
+## How it's built
 
-## Tech
+One HTML file with plain CSS and JavaScript: no framework and no build step.
 
-One HTML file with plain CSS and JavaScript: no framework and no build step. A small WebGL2 renderer draws the ribbon of light, and browsers that can only draw WebGL in software get a CSS glow instead. GSAP with ScrollTrigger drives the pinned sections and Lenis smooths scrolling. Everything is served from this site, scripts and fonts included (Geist, Geist Mono and Instrument Serif, under the SIL Open Font License), so the page doesn't wait on any other server.
-
-The page follows the reduced-motion setting, and the footer shows the page's weight and load time, measured in your browser.
-
-Every push runs four checks in GitHub Actions: Lighthouse, the W3C HTML checker, a typo check and a broken-link check.
+- A small WebGL2 renderer draws the ribbon of light. It lowers its detail on slow devices, and browsers that can only draw WebGL in software get a CSS glow instead.
+- GSAP with ScrollTrigger drives the pinned sections, and Lenis smooths scrolling.
+- Scripts, fonts and pictures are all served from this repository, so the page doesn't wait on any other server.
+- The page follows the reduced-motion setting. The footer shows its weight and load time, measured in your browser.
+- Visits are counted with GoatCounter, which uses no cookies and stores no personal data. Its script loads after the page.
+- Every push runs four checks in GitHub Actions: Lighthouse, the W3C HTML checker, a typo check and a broken-link check.
 
 ## Run locally
 
@@ -38,16 +43,26 @@ cd Personal-Portfolio
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Opening `index.html` straight from disk works too, but browsers don't load the fonts that way.
+Then open `http://localhost:8000`. Opening `index.html` straight from disk works too, but browsers then block the fonts and the thesis feature maps.
 
 ## Structure
 
 ```
 index.html     The whole site: markup, styles and scripts
+404.html       The page for wrong addresses
 assets/        Tab and home-screen icons, share image and preview image
 assets/fonts/  The three fonts, latin subset, with their licences
-assets/js/     GSAP, ScrollTrigger and Lenis
+assets/js/     GSAP, ScrollTrigger, Lenis and GoatCounter
+assets/work/   Project pictures
 ```
+
+## Credits
+
+- Microscope photo (`tissue.webp`): [National Cancer Institute](https://commons.wikimedia.org/wiki/File:Prostate_cancer_%281%29.jpg), public domain.
+- Biopsy samples (`isup-samples.webp`), cropped: [PANDA challenge](https://panda.grand-challenge.org/data/), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Bulten et al., "Artificial intelligence for diagnosis and Gleason grading of prostate cancer: the PANDA challenge", Nature Medicine 28, 2022.
+- The dashboard picture is rebuilt from the simulated claims on the page. Names and records in the app pictures are sample data.
+- Fonts: Geist, Geist Mono and Instrument Serif, under the SIL Open Font License.
+- Scripts: GSAP and ScrollTrigger (GreenSock standard license), Lenis (MIT) and GoatCounter (ISC).
 
 ## Contact
 

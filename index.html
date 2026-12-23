@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sheikh Kaif – Healthcare Data Developer</title>
-<meta name="description" content="Sheikh Kaif, healthcare data developer in Dhaka. Laravel and SQL backends, Retool dashboards, machine learning research and revenue cycle training at DocPro Health.">
+<meta name="description" content="Sheikh Kaif, healthcare data developer in Dhaka. SQL pipelines, Retool dashboards, Laravel backends and TensorFlow models, with case studies and code.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#040807">
 <link rel="canonical" href="https://kaif15-14682.github.io/Personal-Portfolio/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sheikh Kaif">
 <meta property="og:title" content="Sheikh Kaif – Healthcare Data Developer">
-<meta property="og:description" content="Healthcare data developer in Dhaka. Laravel and SQL backends, Retool dashboards, machine learning research and revenue cycle training at DocPro Health.">
+<meta property="og:description" content="SQL pipelines, Retool dashboards, Laravel backends and TensorFlow models, with case studies to step through and code to read.">
 <meta property="og:url" content="https://kaif15-14682.github.io/Personal-Portfolio/">
 <meta property="og:image" content="https://kaif15-14682.github.io/Personal-Portfolio/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 "image":"https://kaif15-14682.github.io/Personal-Portfolio/assets/og.jpg","jobTitle":"Healthcare Data Developer",
 "address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},
 "alumniOf":{"@type":"CollegeOrUniversity","name":"Daffodil International University"},
-"knowsAbout":["SQL","Laravel","Retool","Machine learning","Revenue cycle management"],
+"knowsAbout":["SQL","Retool","Laravel","Python","Machine learning","Flutter","Revenue cycle management"],
 "sameAs":["https://github.com/kaif15-14682","https://www.linkedin.com/in/sheikh-kaif"]}
 </script>
 <link rel="icon" href="assets/favicon.png" type="image/png">
@@ -40,9 +40,7 @@
 <link rel="preload" as="script" href="assets/js/lenis.min.js">
 <style>
 /* Geist, Geist Mono and Instrument Serif (SIL Open Font License, see assets/fonts), latin subset. One variable file
-   covers every weight of each. The serif's italic is in the headline, so it is preloaded. Its upright face is only in
-   two small labels far down the page (the grade scores and the eligibility line), so the page script loads it once the
-   fonts the first screen needs are in (see "Upright serif" at the end of the script) */
+   covers every weight of each. The serif's italic is in the headline, so it is preloaded */
 @font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -72,7 +70,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 main{position:relative;z-index:1}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
-em{font-family:var(--serif);font-style:italic;font-weight:400}
+em{font-style:normal}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
 .mono{font-family:var(--mono)}
 .wrap{width:100%;max-width:1320px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -86,7 +85,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 /* Top bar */
 .nav{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 90%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 70%,transparent 100%);transition:background-color .35s,box-shadow .35s}
 .nav.is-scrolled{background-color:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 1px 0 var(--line)}
-.nav__in{max-width:1320px;margin-inline:auto;height:var(--nav);display:flex;align-items:center;gap:20px;padding-left:var(--gl);padding-right:var(--gr)}
+.nav__in{max-width:1320px;margin-inline:auto;height:var(--nav);display:flex;align-items:center;gap:14px;padding-left:var(--gl);padding-right:var(--gr)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15.5px;letter-spacing:-.015em;white-space:nowrap}
 /* The logo is the name itself, in the site's own typeface: "Sheikh" light and muted, "Kaif" bold */
 .brand__wm{font-size:16.5px;letter-spacing:-.022em;color:var(--fg)}
@@ -95,7 +94,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .nav__links{display:flex;gap:2px;margin-inline:auto}
 .nav__links a{padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s,background-color .2s}
 .nav__links a:hover,.nav__links a.is-on{color:var(--fg);background:rgba(255,255,255,.06)}
-.nav__end{display:flex;align-items:center;gap:14px}
+.nav__menu{display:contents}
+.nav .nav__toggle{display:none}
 .clock{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--muted);white-space:nowrap}
 .clock b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
 
@@ -121,7 +121,10 @@ em .ch:last-child{padding-right:.06em}
 .hero__copy{position:relative;min-width:0}
 /* A soft dark pool behind the copy, so the strands never fight the text */
 .hero__copy::before{content:"";position:absolute;inset:-14% -16% -16% -30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 80%,transparent),transparent);z-index:-1;pointer-events:none}
-.h1{margin-top:24px;font-size:clamp(2.6rem,4.3vw,4.9rem);line-height:.98;letter-spacing:-.046em;font-weight:600;text-wrap:balance;text-shadow:0 0 40px var(--bg),0 0 12px var(--bg)}
+.h1{margin-top:24px;font-size:clamp(2.6rem,4.3vw,4.9rem);line-height:.98;letter-spacing:-.046em;font-weight:600;text-wrap:balance}
+/* One shadow for the whole heading, so the strands behind never fight it. A text-shadow would be drawn once per letter,
+   since each letter sits in its own box, and darken the letter before it */
+.h1,.h2,.contact__h{filter:drop-shadow(0 0 10px var(--bg)) drop-shadow(0 0 26px var(--bg))}
 .h1 em,.h2 em,.contact__h em{font-size:1.12em;letter-spacing:-.025em;line-height:.8}
 .lede{margin-top:24px;max-width:33em;color:var(--muted);font-size:clamp(1.04rem,1.25vw,1.2rem);line-height:1.6;text-wrap:pretty;text-shadow:0 0 18px var(--bg)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -146,7 +149,7 @@ em .ch:last-child{padding-right:.06em}
 .flow .wire-flow,.flow .pkt,.flow .pkt-glow{opacity:0;transition:opacity .7s}
 .flow.wired .wire-flow,.flow.wired .pkt,.flow.wired .pkt-glow{opacity:1}
 @keyframes dash{to{stroke-dashoffset:-22}}
-.is-off .wire-flow,.is-off .scan,.is-off .ph__timer i,.is-off .caret,.is-off .run .ck{animation-play-state:paused}
+.is-off .wire-flow,.is-off .caret,.is-off .run .ck{animation-play-state:paused}
 .in1{--x:14.5%;--y:17%}.in2{--x:14.5%;--y:50%}.in3{--x:14.5%;--y:83%}
 .out1{--x:85.5%;--y:17%}.out2{--x:85.5%;--y:50%}.out3{--x:85.5%;--y:83%}
 .node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) translateZ(28px);width:clamp(118px,27%,172px);padding:11px 13px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--card-2);box-shadow:0 18px 40px -18px rgba(0,0,0,.85);color:inherit;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s}
@@ -161,7 +164,7 @@ em .ch:last-child{padding-right:.06em}
 .flow[data-on="0"] .node[data-l="0"],.flow[data-on="1"] .node[data-l="1"],.flow[data-on="2"] .node[data-l="2"]{border-color:rgb(var(--accent-rgb)/.6);box-shadow:0 0 0 3px rgb(var(--accent-rgb)/.08),0 18px 40px -18px rgba(0,0,0,.85)}
 .flow[data-on="0"] .node[data-l="0"] b,.flow[data-on="1"] .node[data-l="1"] b,.flow[data-on="2"] .node[data-l="2"] b{color:var(--fg)}
 .flow__cols{position:absolute;inset:0;margin:0;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-shadow:0 0 10px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg);pointer-events:none}
-.flow__cols span{position:absolute;top:0;translate:-50% 0;white-space:nowrap}
+.flow__cols span{position:absolute;top:-6px;padding:6px 8px;border-radius:6px;background:color-mix(in srgb,var(--bg) 78%,transparent);translate:-50% 0;white-space:nowrap}
 .flow__cols span:nth-child(1){left:14.5%}.flow__cols span:nth-child(2){left:50%;top:calc(50% - 62px)}.flow__cols span:nth-child(3){left:85.5%}
 .flow__cap{max-width:34em;min-height:4.6em;margin:16px auto 0;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--muted);font-size:14px;line-height:1.5;text-align:center;text-wrap:pretty;text-shadow:0 0 12px var(--bg)}
 .flow__cap b{color:var(--fg);font-weight:600}
@@ -194,24 +197,31 @@ em .ch:last-child{padding-right:.06em}
 .sec-head{max-width:900px}
 .eyebrow{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.8}
-.h2{margin-top:20px;font-size:clamp(2.2rem,4.6vw,4.3rem);line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance;text-shadow:0 0 36px var(--bg),0 0 10px var(--bg)}
+.h2{margin-top:20px;font-size:clamp(2.2rem,4.6vw,4.3rem);line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
 .sec-sub{margin-top:20px;max-width:36em;color:var(--muted);font-size:clamp(1rem,1.15vw,1.14rem);line-height:1.6;text-wrap:pretty;text-shadow:0 0 16px var(--bg)}
 
 /* Project cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:60px}
-.card{min-width:0;perspective:1000px}
+.card{scroll-margin-top:84px;min-width:0;perspective:1000px}
 .card__in{position:relative;height:100%;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease),border-color .3s}
 .card__in::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,-20%),rgb(var(--accent-rgb)/.12),transparent 62%);opacity:0;transition:opacity .35s}
 .card:hover .card__in{border-color:var(--line-2)}
 .card:hover .card__in::after{opacity:1}
-.card__viz{position:relative;height:156px;margin:0;border-bottom:1px solid var(--line);overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.018),transparent)}
+/* Every picture is a real screen, real output or a real photo, set like a window that runs off the card's edge */
+.card__viz{position:relative;height:212px;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(130% 120% at 0 0,rgb(var(--accent-rgb)/.13),transparent 62%),#060c0a}
+.shot{position:absolute;left:20px;top:20px;width:500px;max-width:none;height:auto;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 36px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
+.card:hover .shot{transform:translateY(-4px)}
+.shot--nb{width:420px}
+.viz-photo .shot{inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.card:hover .viz-photo .shot{transform:scale(1.03)}
+.viz-phones{display:flex;justify-content:center;align-items:flex-start;gap:13px;padding-top:22px}
+.viz-phones .shot{position:static;flex:none;width:104px;border:4px solid #17211e;border-radius:17px;box-shadow:0 0 0 1px rgba(255,255,255,.17),0 16px 34px rgba(0,0,0,.6)}
+.viz-phones .shot:nth-child(even){margin-top:18px}
 .card__body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 22px;flex:1}
-.card__tag{font:500 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.card__stat{margin-top:10px;font-size:clamp(2rem,2.7vw,2.6rem);font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-.card__stat .ar{color:var(--accent);font-weight:500}
-.card__label{color:var(--muted);font-size:14.5px;line-height:1.45}
-.card__title{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-.card__title span{font:500 11.5px/1 var(--mono);color:var(--faint);letter-spacing:.03em;white-space:nowrap}
+.card__tag{display:flex;justify-content:space-between;gap:12px;font:500 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.card__title{margin-top:8px;font-size:clamp(1.4rem,1.8vw,1.62rem);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.card__fact{margin-top:auto;padding-top:14px;color:var(--muted);font-size:14px;line-height:1.45}
+.card__fact b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
 .card__desc{color:var(--muted);font-size:14px;line-height:1.5;text-wrap:pretty}
 /* The whole card opens its first link; any other link sits above that and still works on its own */
 .card__links a:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit}
@@ -224,61 +234,21 @@ em .ch:last-child{padding-right:.06em}
 .filters button[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
 .filters button[aria-pressed="true"] span{color:var(--accent-ink);opacity:.7}
 .filters + .cards{margin-top:20px}
-.routes{list-style:none;margin:0;padding:16px 16px;display:grid;gap:5px;font:500 11.5px/1 var(--mono)}
-.routes li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;color:var(--muted);transition:background-color .45s,color .45s}
-.routes li.is-on{background:rgb(var(--accent-rgb)/.1);color:var(--fg)}
-.routes span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.routes b{font-weight:500}
-.m-get{color:var(--good)}.m-post{color:var(--accent-2)}.m-put{color:var(--warn)}
-.routes i{font-style:normal;color:var(--good);font-size:10.5px;padding:3px 5px;border-radius:4px;background:rgba(111,225,146,.1)}
-.viz-sql{display:flex;flex-direction:column;gap:12px;padding:16px 18px}
-.viz-sql code{font:500 11px/1.4 var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.viz-sql code b{color:var(--accent);font-weight:500}
-.bars{display:flex;align-items:flex-end;gap:6px;flex:1;min-height:0}
-.bars i{flex:1;height:100%;border-radius:3px 3px 0 0;background:linear-gradient(to top,rgb(var(--accent-rgb)/.3),var(--accent));transform-origin:bottom;transform:scaleY(var(--v,.5));transition:transform 1s var(--ease)}
-.viz-tissue canvas{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.85)}
-.scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0,rgb(var(--accent-rgb)/.16) calc(100% - 2px),var(--accent) calc(100% - 2px));animation:scan 3.4s ease-in-out infinite alternate;pointer-events:none}
-@keyframes scan{from{transform:translateX(-98%)}to{transform:translateX(0)}}
-.chip{position:absolute;font:500 11px/1 var(--mono);padding:6px 8px;border-radius:6px;background:rgba(6,7,5,.8);color:#f1f5ea;border:1px solid rgba(255,255,255,.14)}
-.chip--acc{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.viz-phones{display:flex;justify-content:center;align-items:flex-end;gap:12px;padding-top:18px}
-.ph{width:66px;height:132px;flex:none;border-radius:13px;border:1px solid var(--line-2);background:var(--raise);padding:9px 7px;display:flex;flex-direction:column;gap:5px;transform:translateY(18px)}
-.ph:nth-child(2){transform:translateY(6px)}
-.ph__k{font:500 8.5px/1 var(--mono);color:var(--muted)}
-.ph__big{font-size:22px;font-weight:600;letter-spacing:-.04em;line-height:1}
-.ph__row{display:flex;gap:3px;margin-top:auto}.ph__row i{flex:1;height:16px;border-radius:3px;background:rgba(255,255,255,.07)}
-.ph__timer{height:3px;border-radius:2px;background:var(--line-2);overflow:hidden}
-.ph__timer i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:timer 4s linear infinite}
-@keyframes timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.ph__opt{height:13px;flex:none;border-radius:4px;border:1px solid var(--line-2)}
-.ph__opt.is-ok{border-color:var(--accent);background:rgb(var(--accent-rgb)/.16)}
-.ph__calc{margin-top:auto;font-size:15px;font-weight:500;text-align:right}
-.ph__keys{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
-.ph__keys i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.07)}
-.ph__keys i:nth-child(4n){background:rgb(var(--accent-rgb)/.4)}
-.viz-dots{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:16px 18px}
-.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--line-2)}
-.dots i.hit{background:var(--bad);box-shadow:0 0 8px rgba(255,110,98,.65)}
-.viz-dots p{font:500 11px/1.3 var(--mono);color:var(--muted)}
-.viz-dots p b{color:var(--bad);font-weight:500}
-.viz-term{padding:15px 18px;font:500 11.5px/1.6 var(--mono);color:var(--muted);white-space:pre-wrap}
+.viz-term{width:660px;height:230px;margin:0;padding:0 16px;background:#0a110f;font:500 11.5px/1.75 var(--mono);color:var(--muted);white-space:pre}
+.viz-term::before{content:"~/claims";display:block;margin:0 -16px 9px;padding:0 14px;border-bottom:1px solid var(--line);font:500 11px/30px var(--mono);color:var(--faint)}
 .viz-term b{color:var(--fg);font-weight:500}.viz-term .g{color:var(--good)}.viz-term .y{color:var(--warn)}
-/* The planner gets a full-width card: one day of two schedules, and the window when both are free */
+/* The planner gets a full-width card */
 .card--wide{grid-column:1 / -1}
 .card--wide .card__in{flex-direction:row}
-.card--wide .card__viz{flex:1.35;height:auto;min-height:220px;border-bottom:0;border-right:1px solid var(--line)}
-.viz-plan{display:flex;flex-direction:column;justify-content:center;gap:11px;padding:22px 26px}
-.plan__head{margin:0 0 4px;font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
-.plan__row{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;font:500 11.5px/1 var(--mono);color:var(--muted)}
-.plan__track{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.035)}
-.plan__track b{position:absolute;top:0;bottom:0;left:calc(var(--a) * 100%);width:calc((var(--b) - var(--a)) * 100%);border-radius:7px;background:rgba(186,255,228,.16)}
-.plan__row--both{color:var(--accent)}
-.plan__row--both .plan__track b{background:var(--accent);box-shadow:0 0 16px rgb(var(--accent-rgb)/.55)}
-.plan__axis{display:flex;justify-content:space-between;margin-left:52px;font:500 10px/1 var(--mono);color:var(--faint)}
+.card--wide .card__viz{flex:1.35;height:auto;min-height:340px;gap:26px;padding-top:30px;border-bottom:0;border-right:1px solid var(--line)}
+.card--wide .card__body{justify-content:center}
+.card--wide .card__fact{margin-top:0}
+.card--wide .viz-phones .shot{width:min(210px,40%);border-width:6px;border-radius:30px}
+.card--wide .viz-phones .shot:nth-child(even){margin-top:44px}
 @media (max-width:640px){
   .card--wide .card__in{flex-direction:column}
-  .card--wide .card__viz{flex:none;min-height:0;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .card--wide .card__viz{flex:none;min-height:0;height:270px;gap:16px;border-right:0;border-bottom:1px solid var(--line)}
+  .card--wide .viz-phones .shot{width:148px;border-width:5px;border-radius:23px}
 }
 .caret{display:inline-block;width:7px;height:13px;margin-left:2px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -303,7 +273,7 @@ em .ch:last-child{padding-right:.06em}
 
 /* Healthcare: the tile fills the screen, then becomes the claim window, and one sample claim runs from front desk to paid */
 .health{position:relative}
-.health__stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.health__stage{position:relative;height:100vh;height:100svh;overflow:hidden;container-type:size}
 .health__wrap{position:absolute;inset:0;margin-inline:auto;padding-top:calc(var(--nav) + 12px);padding-bottom:24px;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,64px);align-items:center}
 .health__copy{min-width:0}
 .health__copy .h2{font-size:clamp(2.1rem,3.4vw,3.5rem)}
@@ -330,7 +300,7 @@ em .ch:last-child{padding-right:.06em}
 .cw__cap{display:flex;justify-content:space-between;gap:16px;margin-bottom:9px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .cw__ok{font-style:normal;letter-spacing:.02em;text-transform:none;color:var(--good)}
 .cw__ok::before{content:"\2713  "}
-.cw__fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;margin:0}
+.cw__fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:8px 16px;margin:0}
 .cw__fields dt{font-size:11.5px;color:var(--faint)}
 .cw__fields dd{margin:3px 0 0;font:500 13px/1.3 var(--mono);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cw__codes{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px}
@@ -352,8 +322,8 @@ em .ch:last-child{padding-right:.06em}
 .cw__track .good b{background:var(--good)}
 .cw__msg{display:grid;margin-top:10px;min-height:56px}
 .cw__msg > *{grid-area:1/1;align-self:start}
-.cw__deny{display:flex;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,110,98,.12);color:var(--bad);font-size:13px;opacity:0}
-.cw__deny b{font:600 13px/1.3 var(--mono)}
+.cw__deny{display:flex;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,110,98,.12);color:var(--bad);font-size:13px;text-wrap:balance;opacity:0}
+.cw__deny b{white-space:nowrap;font:600 13px/1.3 var(--mono)}
 .cw__fall{display:flex;gap:2px;height:6px;margin:0 0 8px;border-radius:3px;overflow:hidden}
 .cw__fall i{background:var(--good);transform-origin:left}
 .cw__fall i:nth-child(2){background:var(--faint)}
@@ -365,7 +335,7 @@ em .ch:last-child{padding-right:.06em}
 .cw__era div:nth-child(3) dt::before{background:var(--accent)}
 .cw__era dd{margin:2px 0 0;font:600 14px/1.2 var(--mono);color:var(--fg)}
 
-/* Thesis: one tissue tile through the network's layers (simplified) */
+/* Thesis: one biopsy image through the network's layers (simplified) */
 .net{--map:41 151 255}
 .net__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:12px clamp(24px,4vw,64px);align-items:end}
 .net__head .sec-sub{margin-top:0}
@@ -407,7 +377,8 @@ em .ch:last-child{padding-right:.06em}
 .steps.steps--row{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;margin:0}
 .steps.steps--row li{align-items:start}
 /* The last label sits flush right, so it never pokes past the screen edge */
-.cnn__layer--dense .cnn__label{left:auto;right:-2px;text-align:right}
+/* Above its dots: next to the last pool label the two touch on anything narrower than 1300px */
+.cnn__layer--dense .cnn__label{top:auto;bottom:calc(100% + 6px);left:auto;right:-2px;text-align:right}
 
 /* Dashboards: a case study in three steps over one board */
 .case{margin-top:48px}
@@ -474,7 +445,9 @@ em .ch:last-child{padding-right:.06em}
 .sql .k{color:var(--accent)}.sql .s{color:var(--good)}.sql .n{color:var(--warn)}.sql .c{color:var(--faint)}
 
 /* Numbers */
-.nums__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:60px;border-top:1px solid var(--line-2)}
+.nums__grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:60px;border-top:1px solid var(--line-2)}
+/* The ribbon is at its brightest in this section and the small text scrolls across it, so the figures get a dark band */
+.nums__grid::before{content:"";position:absolute;inset:-40px calc(50% - 50vw);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 82%,transparent) 60px calc(100% - 60px),transparent);z-index:-1;pointer-events:none}
 .num{min-width:0;padding:30px 28px 10px 0}
 .num + .num{padding-left:28px;border-left:1px solid var(--line)}
 .num b{display:block;font-size:clamp(2.6rem,5vw,5rem);font-weight:600;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
@@ -516,18 +489,19 @@ em .ch:last-child{padding-right:.06em}
 .tl__pts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;max-width:42em}
 .tl__pts li{position:relative;padding-left:17px;color:var(--muted);font-size:15px;line-height:1.55}
 .tl__pts li::before{content:"";position:absolute;left:0;top:.74em;width:7px;height:1.5px;border-radius:1px;background:rgb(var(--accent-rgb)/.75)}
-.tl__pts b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.tl__pts b{white-space:nowrap;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
 /* Each role's link down to the working proof of it on this page */
 .tl__more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:var(--fg);font-size:14.5px;font-weight:500;text-decoration:none;text-underline-offset:4px}
 .tl__more svg{width:14px;height:14px;flex:none;color:var(--accent);transition:transform .3s var(--ease)}
 .tl__more:hover{text-decoration:underline;text-decoration-color:rgb(var(--accent-rgb)/.6)}
 .tl__more:hover svg{transform:translateY(2px)}
+.tl__more--up:hover svg{transform:translateY(-2px)}
 .tl__tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tl__tags li{padding:6px 9px;border:1px solid var(--line-2);border-radius:7px;background:color-mix(in srgb,var(--raise) 70%,transparent);font:500 11.5px/1 var(--mono);color:var(--muted)}
 
 /* Contact */
 .contact{position:relative;padding-top:clamp(110px,20vh,220px);padding-bottom:clamp(90px,16vh,180px)}
-.contact__h{font-size:clamp(2.6rem,6.4vw,6.6rem);line-height:.96;letter-spacing:-.05em;font-weight:600;max-width:12em;text-wrap:balance;text-shadow:0 0 44px var(--bg),0 0 12px var(--bg)}
+.contact__h{font-size:clamp(2.6rem,6.4vw,6.6rem);line-height:.96;letter-spacing:-.05em;font-weight:600;max-width:12em;margin-top:20px;text-wrap:balance}
 .contact__sub{margin-top:24px;color:var(--muted);font-size:clamp(1rem,1.2vw,1.15rem);max-width:34em;text-shadow:0 0 16px var(--bg)}
 .contact__row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
 .email{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:4px 4px 4px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--card-2);max-width:100%}
@@ -568,11 +542,9 @@ em .ch:last-child{padding-right:.06em}
 .xs__layer.on{border-color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px var(--accent),0 0 50px -6px rgb(var(--accent-rgb)/.6)}
 .xs__name{position:absolute;right:11px;bottom:10px;font:600 10px/1 var(--mono);letter-spacing:.1em;color:var(--faint);transition:color .35s}
 .xs__layer.on .xs__name{color:var(--accent)}
-.xs__t{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;font:600 13px/1 var(--display);color:var(--fg)}
-.xs__btn{padding:4px 8px;border-radius:5px;background:var(--accent);color:var(--accent-ink);font:600 10.5px/1 var(--display)}
-.xs__row{display:flex;justify-content:space-between;padding:4px 8px;border-radius:5px;background:rgba(255,255,255,.045);color:var(--fg);font-family:var(--display)}
-.xs__row em{font:500 10.5px/1.6 var(--mono);color:var(--good)}
-.xs__row em.no{color:var(--bad)}
+.xs__layer--shot{padding:0;overflow:hidden}
+.xs__layer--shot img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.xs__layer--shot .xs__name{padding:6px 8px;border-radius:5px;background:rgba(4,8,7,.86)}
 .xs__pill{padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:rgba(0,0,0,.35);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xs__pill b{margin-right:6px;font-weight:500;color:var(--good)}
 .xs__pill b.post{color:var(--accent-2)}
@@ -638,12 +610,23 @@ em .ch:last-child{padding-right:.06em}
 .awards span{color:var(--muted);font-size:14px}
 
 @media (max-width:1260px){.clock{display:none}}
-@media (max-width:1100px){.nav__links{display:none}.nav__end{margin-left:auto}}
+@media (max-width:1100px){
+  .brand{margin-right:auto}
+  .nav__cv,.nav__toggle{height:44px}
+  .nav .nav__toggle{display:inline-flex}
+  .nav.is-open .nav__toggle{border-color:var(--accent);color:var(--accent)}
+  .nav__menu{position:absolute;top:calc(100% + 6px);right:var(--gr);display:none;grid-template-columns:1fr 1fr;gap:8px;width:min(340px,calc(100vw - var(--gl) - var(--gr)));max-height:calc(100svh - var(--nav) - 24px);overflow-y:auto;padding:10px;border:1px solid var(--line-2);border-radius:16px;background:var(--raise);box-shadow:0 30px 70px -20px rgba(0,0,0,.95)}
+  .nav.is-open .nav__menu{display:grid}
+  .nav__links{grid-column:1 / -1;display:grid;margin:0}
+  .nav__links a{padding:12px 14px;font-size:16px}
+  .nav__menu .btn{height:46px;justify-content:center}
+}
 
 @media (max-width:1020px){
   .hero__grid,.tune__grid{grid-template-columns:minmax(0,1fr)}
   .flow-wrap{justify-self:center}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cnn{padding-top:30px}
   .case__trend,.case__heat,.case__sql,.case__wf{grid-column:1 / -1}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nums__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -657,7 +640,7 @@ em .ch:last-child{padding-right:.06em}
   .readout{margin-top:14px;padding:12px 14px 14px}
   .readout__acc{font-size:2.3rem}
   .readout__text{font-size:13px;min-height:3em}
-  .health__wrap{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px}
+  .health__wrap{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:12px}
   .health__copy .sec-sub{display:none}
   .cw{justify-self:stretch;max-width:none}
   .cw__fields div:nth-child(n+3){display:none}
@@ -684,13 +667,16 @@ em .ch:last-child{padding-right:.06em}
   .skills-aside .soft{grid-column:1 / -1}
 }
 @media (max-width:640px){
+  .hero__stack{color:var(--muted)}
+  /* The ribbon is as wide as the text here, so the copy gets a dark band across the screen instead of a pool */
+  .sec-head{position:relative}
+  .hero__copy::before,.sec-head::before{content:"";position:absolute;inset:-40px calc(-1 * var(--gr)) -40px calc(-1 * var(--gl));background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 80%,transparent) 48px calc(100% - 48px),transparent);z-index:-1;pointer-events:none}
   .flow{aspect-ratio:.95}
   .in1{--x:17%;--y:12%}.in2{--x:50%;--y:12%}.in3{--x:83%;--y:12%}
   .out1{--x:17%;--y:88%}.out2{--x:50%;--y:88%}.out3{--x:83%;--y:88%}
   .node{width:31%;padding:9px 9px 10px}
   .node b{font-size:12px}.node small{font-size:10px}.node__k{display:none}
   .mini-bars,.flow__cols{display:none}
-  .viz-term{padding:12px 14px;font-size:10px}
   .flow__cap{margin-top:10px;font-size:13.5px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .case__steps{gap:6px}
@@ -718,15 +704,23 @@ em .ch:last-child{padding-right:.06em}
   .cnn .is-pool,.cnn .after-pool{display:none}
   .grades ol{grid-template-columns:1fr 1fr;column-gap:18px}
   .cnn__layer--dense .cnn__label{display:none}
+  .cnn{padding:0 0 36px}
+  .net__stage{margin-top:10px;padding:12px 14px}
+  .net__foot{margin-top:10px}
   .h2{font-size:clamp(2rem,9vw,2.6rem)}
   .hide-sm{display:none}
   .skills-map{display:none}
   .skills-table{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;margin-top:36px}
   .edu__grid{grid-template-columns:minmax(0,1fr)}
   .xs__layer{padding:8px 8px 22px;font-size:9.5px}
-  .xs__boxes small,.xs__tables i,.xs__row:nth-of-type(n+4){display:none}
+  .xs__boxes small,.xs__tables i{display:none}
   .xs__pill:nth-of-type(1),.xs__pill:nth-of-type(3){display:none}
 }
+/* A phone with the browser's bars showing: the claim window fits without the two figures above it, and on the shortest
+   without its route strip (the progress bar below shows the same states). Asked of the stage, not the screen, because
+   the stage keeps its height when the browser's bars slide away. */
+@container (max-width:640px) and (max-height:780px){.health__copy .duo{display:none}}
+@container (max-width:640px) and (max-height:705px){.cw__route{display:none}.cw__sec{padding-block:10px}.cw__bar{padding-block:7px}}
 @media (max-height:720px) and (min-width:1021px){
   .tune .sec-sub,.health__copy .sec-sub,.net__head .sec-sub{display:none}
   .tune__viz{height:min(70vh,600px)}
@@ -764,6 +758,9 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
 .card__links a[target]:hover svg{transform:translate(2px,-2px)}
 
 /* Footer: the page's own weight, measured in the visitor's browser */
+.foot__credits{flex-basis:100%;line-height:1.6}
+.foot__credits a{color:var(--muted);text-underline-offset:3px}
+.foot__credits a:hover{color:var(--fg)}
 .foot__perf b{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 
 @media (prefers-reduced-motion:reduce){
@@ -793,15 +790,17 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
 <header class="nav" id="nav">
   <div class="nav__in">
     <a class="brand" id="brand" href="#top" aria-label="Sheikh Kaif, back to the top"><span class="brand__wm"><span>Sheikh</span> <b>Kaif</b></span></a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#net">Thesis</a><a href="#dash">Dashboards</a><a href="#claim">Healthcare</a><a href="#contact">Contact</a>
-    </nav>
-    <div class="nav__end">
+    <!-- One set of controls: laid out in the bar on wide screens, inside the menu panel on phones and tablets -->
+    <button type="button" class="btn btn--ghost btn--sm nav__toggle" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="nav__menu" id="menu">
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#work">Work</a><a href="#dash">Dashboards</a><a href="#claim">Healthcare</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#net">Thesis</a><a href="#contact">Contact</a>
+      </nav>
       <span class="clock"><i class="dot"></i>Dhaka <b id="clock">--:--</b></span>
       <button type="button" class="btn btn--ghost btn--sm qv" id="autoBtn" title="Play the page as a guided tour. Scroll or press any key to stop.">Autoplay</button>
       <button type="button" class="btn btn--ghost btn--sm qv" id="quickBtn" aria-pressed="false" title="Show everything at once, without the scroll stories">Quick view</button>
-      <a class="btn btn--accent btn--sm" href="https://drive.google.com/uc?export=download&amp;id=10_yZmKJ44Qr7IpavV5R5bS4j3SObh1Yh" target="_blank" rel="noopener"><span class="hide-sm">Download </span>CV</a>
     </div>
+    <a class="btn btn--accent btn--sm nav__cv" href="https://drive.google.com/uc?export=download&amp;id=10_yZmKJ44Qr7IpavV5R5bS4j3SObh1Yh" target="_blank" rel="noopener"><span><span class="hide-sm">Download </span>CV</span></a>
   </div>
 </header>
 
@@ -809,14 +808,14 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
   <section class="hero" id="top" data-glow="hero" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="pill"><i class="dot"></i>Now: RCM trainee at DocPro Health</p>
+        <p class="pill"><i class="dot"></i>Healthcare data developer</p>
         <h1 class="h1" id="hero-title" data-split>I build the systems behind healthcare <em>data.</em></h1>
-        <p class="lede">Databases, dashboards and the models that make sense of them. Computer Science &amp; Engineering graduate from Daffodil International University, now training in revenue cycle management.</p>
+        <p class="lede">I write SQL, build Retool dashboards and train TensorFlow models. Computer science graduate, now training in revenue cycle management at DocPro Health, where I see how claims get coded, denied and paid.</p>
         <div class="cta">
-          <a class="btn btn--accent" href="#work" data-magnet>See the work <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" href="#tune">How ProstadeNet reached 99.83%</a>
+          <a class="btn btn--accent" href="#work" data-magnet>See the projects <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="#tune">How my thesis model hit 99.83%</a>
         </div>
-        <p class="hero__stack mono">Laravel · SQL · Retool · Python · TensorFlow · Flutter</p>
+        <p class="hero__stack mono">SQL · Retool · Python · TensorFlow · Laravel · Flutter · Bash</p>
       </div>
       <div class="flow-wrap">
         <!-- Three lanes, each a source, a step and a result that link to the section where it is shown in full -->
@@ -825,7 +824,7 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
           <i class="hub-glow" aria-hidden="true"></i>
           <p class="flow__cols" aria-hidden="true"><span>Data in</span><span>What I do</span><span>Result</span></p>
           <a class="node in1" data-side="in" data-l="0" href="#dash"><span class="node__k">Source</span><b>claims.sql</b><small><span id="rowTick">1,204</span> rows</small><span class="sr">, becomes a live dashboard. Go to the dashboards.</span></a>
-          <a class="node in2" data-side="in" data-l="1" href="#net"><span class="node__k">Source</span><b>slides/</b><small>53,080 tiles</small><span class="sr">, becomes an ISUP grade. Go to the thesis.</span></a>
+          <a class="node in2" data-side="in" data-l="1" href="#net"><span class="node__k">Source</span><b>slides/</b><small>53,080 images</small><span class="sr">, becomes an ISUP grade. Go to the thesis.</span></a>
           <a class="node in3" data-side="in" data-l="2" href="#claim"><span class="node__k">Source</span><b>visits.csv</b><small>312 visits</small><span class="sr">, become paid claims. Go to the claim cycle.</span></a>
           <div class="hub" id="hub" aria-hidden="true"><span class="node__k"><i class="dot"></i>Running<span class="hub__n" id="hubN">1/3</span></span><span class="hub__steps"><b class="is-on">Joining claims</b><b>Training model</b><b>Coding a claim</b></span><span class="hub__bar"><i></i></span></div>
           <a class="node out1" data-side="out" data-l="0" href="#dash"><span class="node__k">Retool</span><b>Live dashboard</b><span class="mini-bars" id="miniBars"><i style="--v:.5"></i><i style="--v:.7"></i><i style="--v:.42"></i><i style="--v:.85"></i><i style="--v:.6"></i><i style="--v:.95"></i><i style="--v:.68"></i></span><span class="sr">, Go to the dashboards.</span></a>
@@ -842,8 +841,8 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow" data-up>Projects · 2023 to 2026</p>
-        <h2 class="h2" id="work-title" data-split>Most of the work is the part <em>nobody sees.</em></h2>
-        <p class="sec-sub" data-up>Schemas, routes, queries, cleaning and checks. The dashboards and models only look easy when that part is right.</p>
+        <h2 class="h2" id="work-title" data-split>Seven projects you can <em>take apart.</em></h2>
+        <p class="sec-sub" data-up>Each card opens a walkthrough on this page, the source on GitHub, or both. Names and records in the screenshots are sample data.</p>
       </header>
       <div class="filters" id="workFilters" role="group" aria-label="Show projects by kind of work">
         <button type="button" aria-pressed="true" data-f="all">All <span>7</span></button>
@@ -854,106 +853,185 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
       </div>
       <div class="cards" id="cards">
         <article class="card" data-cat="data"><div class="card__in">
-          <div class="card__viz viz-sql" aria-hidden="true">
-            <code><b>SELECT</b> status, COUNT(*) <b>FROM</b> tasks <b>GROUP BY</b> status</code>
-            <div class="bars" data-bars><i style="--v:.42"></i><i style="--v:.6"></i><i style="--v:.48"></i><i style="--v:.78"></i><i style="--v:.55"></i><i style="--v:.9"></i><i style="--v:.66"></i><i style="--v:.5"></i></div>
-          </div>
+          <div class="card__viz"><img class="shot" src="assets/work/dashboard.webp" width="500" height="204" loading="lazy" decoding="async" alt="A claims dashboard on sample data: first-pass rate, denials, amount denied, the weekly trend and the reasons for denial"></div>
           <div class="card__body">
-            <p class="card__tag">Data · 2026</p>
-            <p class="card__stat">SQL <span class="ar">→</span> Retool</p>
-            <p class="card__label">live dashboards and automated workflows</p>
-            <h3 class="card__title">Operations dashboards <span>Retool · SQL</span></h3>
-            <p class="card__desc">Dashboards and automated workflows in Retool, on top of SQL. The case study further down follows one Monday when denials suddenly jumped.</p>
-            <p class="card__links"><a href="#dash"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>See the case study<span class="sr">: operations dashboards</span></a></p>
+            <p class="card__tag"><span>Retool · SQL</span><span>2026</span></p>
+            <h3 class="card__title">Operations dashboards</h3>
+            <p class="card__desc">Dashboards and automated workflows for freelance clients, built in Retool on top of SQL. Client screens stay private, so the one shown here is rebuilt with sample claims.</p>
+            <p class="card__fact"><b data-count="50" data-suf="+">50+</b> dashboards built and deployed</p>
+            <p class="card__links"><a href="#dash"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Step through a case study<span class="sr">: operations dashboards</span></a></p>
           </div>
         </div></article>
         <article class="card" data-cat="ml"><div class="card__in">
-          <div class="card__viz viz-tissue" aria-hidden="true"><canvas data-tissue></canvas><i class="scan"></i><span class="chip" style="left:12px;top:12px">224 × 224</span><span class="chip chip--acc" style="right:12px;bottom:12px">ISUP grade 3</span></div>
+          <div class="card__viz viz-photo"><img class="shot" src="assets/work/tissue.webp" width="400" height="225" loading="lazy" decoding="async" alt="Prostate cancer tissue under a microscope, stained purple and pink"></div>
           <div class="card__body">
-            <p class="card__tag">Machine learning · 2025</p>
-            <p class="card__stat" data-count="99.83" data-suf="%">99.83%</p>
-            <p class="card__label">test accuracy across six ISUP grades</p>
-            <h3 class="card__title">ProstadeNet <span>TensorFlow</span></h3>
-            <p class="card__desc">My thesis: a CNN that grades prostate cancer tissue. Trained on 53,080 images, tuned in ten recorded steps, and better than the five pretrained models it was tested against.</p>
+            <p class="card__tag"><span>TensorFlow · OpenCV</span><span>2025</span></p>
+            <h3 class="card__title">ProstadeNet</h3>
+            <p class="card__desc">My thesis: a convolutional neural network that grades prostate cancer from biopsy images. It outperformed all five pretrained models I tested it against.</p>
+            <p class="card__fact"><b data-count="99.83" data-suf="%">99.83%</b> test accuracy across six grades</p>
             <p class="card__links"><a href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>How it works<span class="sr">: ProstadeNet</span></a></p>
           </div>
         </div></article>
         <article class="card" data-cat="web data"><div class="card__in">
-          <div class="card__viz" aria-hidden="true"><ol class="routes" data-routes>
-            <li class="is-on"><b class="m-get">GET</b><span>/classes</span><i>200</i></li>
-            <li><b class="m-post">POST</b><span>/student</span><i>201</i></li>
-            <li><b class="m-get">GET</b><span>/attendance-create/4</span><i>200</i></li>
-            <li><b class="m-put">PUT</b><span>/teacher/7</span><i>200</i></li>
-            <li><b class="m-get">GET</b><span>/roles-permissions</span><i>200</i></li>
-          </ol></div>
+          <div class="card__viz"><img class="shot" src="assets/work/school.webp" width="500" height="289" loading="lazy" decoding="async" alt="The admin's list of classes, with student counts, subject codes, teachers and edit buttons"></div>
           <div class="card__body">
-            <p class="card__tag">Web &amp; backend · 2024</p>
-            <p class="card__stat" data-count="5">5</p>
-            <p class="card__label">record modules, each behind role-based permissions</p>
-            <h3 class="card__title">School management system <span>Laravel</span></h3>
-            <p class="card__desc">A Laravel app for a school's daily records: classes, students, attendance and grades. Every page checks the user's role before it shows anything.</p>
-            <p class="card__links"><a href="#stack"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>How it works<span class="sr">: school management system</span></a><a href="https://github.com/kaif15-14682/School_Management_system_Laravel" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the school management system on GitHub, opens in a new tab</span></a></p>
+            <p class="card__tag"><span>Laravel · MySQL</span><span>2024</span></p>
+            <h3 class="card__title">School management system</h3>
+            <p class="card__desc">Classes, subjects, teachers, students, parents and daily attendance in one Laravel app. Routes are grouped by role, so each user reaches only their own pages.</p>
+            <p class="card__fact"><b>4</b> roles: admin, teacher, parent and student</p>
+            <p class="card__links"><a href="#stack"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>See the layers<span class="sr">: school management system</span></a><a href="https://github.com/kaif15-14682/School_Management_system_Laravel" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the school management system on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
         <article class="card" data-cat="auto data" id="p-rampart"><div class="card__in">
-          <pre class="card__viz viz-term" aria-hidden="true"><b>$ rampart run</b>
-claims_1127.csv         <span class="g">loaded</span>   1,204 rows
-claims_1127_resend.csv  skipped  already loaded
-remits_1127.csv         <span class="y">held</span>     row 88: bad date
-visits_1127.csv         <span class="g">loaded</span>   312 rows
-<b>4 files: 2 loaded, 1 skipped, 1 held</b><i class="caret"></i></pre>
+          <div class="card__viz" aria-hidden="true"><pre class="shot viz-term"><b>$ rampart run</b>
+claims_1127.csv          <span class="g">loaded</span>   1,204 rows
+claims_1127_resend.csv   skipped  already loaded as claims_1127.csv
+remits_1127.csv          <span class="y">held</span>     row 88: service_date '2026-02-30' is not a real date
+visits_1127.csv          <span class="g">loaded</span>   312 rows
+<b>4 files: 2 loaded (1,516 rows), 1 skipped, 1 held</b>
+<b>$</b> <i class="caret"></i></pre></div>
           <div class="card__body">
-            <p class="card__tag">Automation · 2026</p>
-            <p class="card__stat" data-count="24">24</p>
-            <p class="card__label">automated tests, run in CI on every push</p>
-            <h3 class="card__title">Rampart <span>Bash · SQLite</span></h3>
-            <p class="card__desc">A Bash tool that guards a data inbox. Each new file is checked against its schema, loaded into SQLite exactly once, or held back with the reason, and the day ends with a report.</p>
+            <p class="card__tag"><span>Bash · SQLite</span><span>2026</span></p>
+            <h3 class="card__title">Rampart</h3>
+            <p class="card__desc">A command-line tool for CSV intake. It checks every row against a schema, then loads the file in one transaction or quarantines it and names the row that failed.</p>
+            <p class="card__fact"><b data-count="24">24</b> automated tests, run in CI on every push</p>
             <p class="card__links"><a href="https://github.com/kaif15-14682/rampart" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for Rampart on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
         <article class="card" data-cat="ml"><div class="card__in">
-          <div class="card__viz viz-dots" aria-hidden="true"><div class="dots" id="dots"></div><p><b>74 of 1,278</b> test patients had a stroke</p></div>
+          <div class="card__viz"><img class="shot shot--nb" src="assets/work/stroke.webp" width="420" height="252" loading="lazy" decoding="async" alt="Notebook output: the classifier is 94% accurate, but recall for the stroke class is 0.00"></div>
           <div class="card__body">
-            <p class="card__tag">Machine learning · 2023</p>
-            <p class="card__stat" data-count="5110">5,110</p>
-            <p class="card__label">patient records, five classifiers compared</p>
-            <h3 class="card__title">Stroke risk prediction <span>scikit-learn</span></h3>
-            <p class="card__desc">Five classifiers compared on 5,110 patient records, and a plain look at why a model that is 94% accurate can still miss every stroke.</p>
-            <p class="card__links"><a href="#stroke"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>How it works<span class="sr">: stroke risk prediction</span></a><a href="https://github.com/kaif15-14682/Machine-Learning-project-for-AI" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the stroke risk model on GitHub, opens in a new tab</span></a></p>
+            <p class="card__tag"><span>scikit-learn · pandas</span><span>2023</span></p>
+            <h3 class="card__title">Stroke risk prediction</h3>
+            <p class="card__desc">Five classifiers compared on 5,110 patient records. The most accurate one looks strong until you read the recall column.</p>
+            <p class="card__fact"><b>0 of 74</b> strokes caught at 94.2% accuracy</p>
+            <p class="card__links"><a href="#stroke"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Why accuracy misleads<span class="sr">: stroke risk prediction</span></a><a href="https://github.com/kaif15-14682/Machine-Learning-project-for-AI" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the stroke risk model on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
         <article class="card" data-cat="web" id="p-flutter"><div class="card__in">
-          <div class="card__viz viz-phones" aria-hidden="true">
-            <div class="ph"><span class="ph__k">Dhaka</span><b class="ph__big">31°</b><span class="ph__k">Hazy sun</span><span class="ph__row"><i></i><i></i><i></i></span></div>
-            <div class="ph"><span class="ph__k">Q 3 of 10</span><span class="ph__timer"><i></i></span><span class="ph__opt"></span><span class="ph__opt is-ok"></span><span class="ph__opt"></span><span class="ph__opt"></span></div>
-            <div class="ph"><b class="ph__calc mono">512</b><span class="ph__keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          </div>
+          <div class="card__viz viz-phones"><img class="shot" src="assets/work/weather.webp" width="132" height="231" loading="lazy" decoding="async" alt="Weather app showing the forecast for Dhaka"><img class="shot" src="assets/work/quiz.webp" width="132" height="231" loading="lazy" decoding="async" alt="Timed quiz app showing a question and four answers"><img class="shot" src="assets/work/calculator.webp" width="132" height="231" loading="lazy" decoding="async" alt="Calculator app with scientific keys"></div>
           <div class="card__body">
-            <p class="card__tag">Mobile · 2024</p>
-            <p class="card__stat">3 apps</p>
-            <p class="card__label">weather, quiz and an all-in-one app</p>
-            <h3 class="card__title">Flutter apps <span>Dart</span></h3>
-            <p class="card__desc">Live weather from a public API, a timed quiz, and one app that brings the tools together, all written in Flutter.</p>
+            <p class="card__tag"><span>Flutter · Dart</span><span>2024</span></p>
+            <h3 class="card__title">Flutter apps</h3>
+            <p class="card__desc">A weather app on the OpenWeather API, and a combined app that opens a timed quiz, the weather, a calculator and a project showcase from one launcher.</p>
+            <p class="card__fact"><b>4</b> small apps behind one launcher</p>
             <p class="card__links"><a href="https://github.com/kaif15-14682/Combined_App_Flutter" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the Flutter apps on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
-        <article class="card card--wide" data-cat="web"><div class="card__in">
-          <div class="card__viz viz-plan" aria-hidden="true">
-            <p class="plan__head">Tuesday · 8 am to midnight</p>
-            <div class="plan__row"><span>Yui</span><i class="plan__track"><b style="--a:.0625;--b:.5625"></b></i></div>
-            <div class="plan__row"><span>Kai</span><i class="plan__track"><b style="--a:0;--b:.375"></b><b style="--a:.6875;--b:1"></b></i></div>
-            <div class="plan__row plan__row--both"><span>Both</span><i class="plan__track"><b style="--a:.5625;--b:.6875"></b></i></div>
-            <div class="plan__axis"><span>8a</span><span>12p</span><span>4p</span><span>8p</span><span>12a</span></div>
-          </div>
+        <article class="card card--wide" data-cat="web" id="p-planner"><div class="card__in">
+          <div class="card__viz viz-phones"><img class="shot" src="assets/work/planner-calendar.webp" width="210" height="420" loading="lazy" decoding="async" alt="Planner calendar: shifts for two people across a month and the hours both are free on one day"><img class="shot" src="assets/work/planner-dates.webp" width="210" height="420" loading="lazy" decoding="async" alt="Planner dates view: shared free time over the next three weeks and upcoming plans"></div>
           <div class="card__body">
-            <p class="card__tag">Web app · 2026</p>
-            <p class="card__stat">5 – 7 pm</p>
-            <p class="card__label">the evening both are free</p>
-            <h3 class="card__title">Yui &amp; Kai planner <span>JavaScript · PWA</span></h3>
-            <p class="card__desc">Compares a day shift with a night shift that runs past midnight and finds the hours both are free. It installs as an app, works offline and syncs when back online.</p>
+            <p class="card__tag"><span>JavaScript · PWA</span><span>2026</span></p>
+            <h3 class="card__title">Yui &amp; Kai planner</h3>
+            <p class="card__desc">Compares a day shift with a night shift that runs past midnight and finds the hours both people are free. It installs like an app, opens offline and syncs when the connection returns.</p>
+            <p class="card__fact"><b>0</b> dependencies: plain JavaScript modules, no build step</p>
             <p class="card__links"><a href="https://github.com/kaif15-14682/Yui-and-Kai-Planner-App" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5M6 5h5v5"/></svg>Code<span class="sr"> for the Yui &amp; Kai planner on GitHub, opens in a new tab</span></a></p>
           </div>
         </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="dash" data-glow="dash" aria-labelledby="dash-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-up>Retool &amp; SQL · Case study</p>
+        <h2 class="h2" id="dash-title" data-split>An eight-point drop, <em>found in two queries.</em></h2>
+        <p class="sec-sub" data-up>A case study built on a simulated claims set, so no real patient or payer data is shown. First-pass acceptance slipped over two weeks. Step through how the dashboard showed it, what the queries found and what the fix changed.</p>
+      </header>
+      <div class="case" id="case">
+        <div class="case__steps" role="group" aria-label="The case, step by step">
+          <button type="button" data-s="0" aria-pressed="true"><b>01</b><span>Spot it</span><small>The number that moved</small></button>
+          <button type="button" data-s="1" aria-pressed="false"><b>02</b><span>Find it</span><small>One payer, one reason</small></button>
+          <button type="button" data-s="2" aria-pressed="false"><b>03</b><span>Fix it</span><small>Six weeks later</small></button>
+        </div>
+        <p class="case__say" id="caseSay" aria-live="polite"><b>Monday, 9 am.</b> Over the last two weeks only 87.6% of claims were accepted on the first try, down from 95.6% the two weeks before.</p>
+        <div class="case__board">
+          <div class="kpis">
+            <article class="panel kpi" data-k="fp"><span>First pass, 2 weeks</span><b>87.6%</b><em class="down">▼ 8.0 pts</em></article>
+            <article class="panel kpi" data-k="den"><span>Denials, 2 weeks</span><b>158</b><em class="down">2.9× before</em></article>
+            <article class="panel kpi" data-k="amt"><span>Billed amount denied</span><b>$148.5k</b><em class="down">was $19.8k</em></article>
+            <article class="panel kpi" data-k="top"><span>Top denial reason</span><b>CO-197</b><em>68% of denials</em></article>
+          </div>
+          <article class="panel case__trend"><div class="panel__head"><h3>First pass by week</h3><span>% accepted first try</span></div><div id="caseTrend"></div></article>
+          <article class="panel case__heat"><div class="panel__head"><h3>Denials by payer and reason</h3><span id="heatWhen">weeks 5 – 6</span></div><div class="heat" id="heat" role="group" aria-label="Denials by payer and reason. Pick a cell to see its claims."></div><p class="heat__key" id="heatKey">Brighter means more denials. Pick a cell to see its claims.</p></article>
+          <article class="panel case__sql"><div class="panel__head"><h3 id="sqlTitle">The query behind it</h3><span>SQL</span></div><pre class="sql" id="sql"></pre><div class="res" id="res"></div></article>
+          <article class="panel case__wf"><div class="panel__head"><h3>The fix, automated</h3><span id="wfState">not built yet</span></div>
+            <ul class="wf" id="wf">
+              <li><i class="ck"></i>At 7:00 every morning, pull Anthem's MRI claims</li>
+              <li><i class="ck"></i>Look up each claim's prior auth number</li>
+              <li><i class="ck"></i>Hold any claim that has none</li>
+              <li><i class="ck"></i>Send the front desk the list to chase</li>
+            </ul>
+            <p class="wf__total"><b id="wfN">0</b><span id="wfL">claims held so far</span></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="health" id="claim" data-glow="claim" aria-labelledby="claim-title">
+    <div class="health__stage" id="claimStage">
+      <div class="health__wrap wrap" id="claimWrap">
+        <div class="health__copy">
+          <p class="eyebrow" data-up>Healthcare · Revenue cycle</p>
+          <h2 class="h2" id="claim-title" data-up>One claim, <em>from front desk to paid.</em></h2>
+          <p class="sec-sub" data-up>A sample claim moves through the cycle I'm training in. One procedure is linked to the wrong diagnosis, the payer denies it, and fixing the link gets it paid.</p>
+          <ol class="steps" id="clSteps" data-up>
+            <li><b>Demographics</b><span>Patient and insurance details entered</span></li>
+            <li><b>Eligibility</b><span>Coverage checked before the visit</span></li>
+            <li><b>Coding</b><span>CPT lines linked to ICD-10-CM diagnoses</span></li>
+            <li><b>Submission</b><span>Claim sent through the clearinghouse</span></li>
+            <li><b>Denial and A/R</b><span>Wrong link found, fixed and resubmitted</span></li>
+            <li><b>Payment posting</b><span>Remit posted, patient owes $24.80</span></li>
+          </ol>
+          <div class="duo" data-up>
+            <div><span>Days in A/R</span><b id="clDays">23</b></div>
+            <div><span>Insurance balance</span><b id="clBal">$0.00</b></div>
+          </div>
+        </div>
+        <div class="cw" id="cw" data-up role="img" aria-label="Sample claim: two procedures, 99213 and 87880, linked to diagnoses J02.9 and R50.9. It was denied with code CO-11 because line 2 was linked to the wrong diagnosis, corrected, resubmitted and paid: 99.20 dollars paid, 31 dollars contractual adjustment and 24.80 dollars coinsurance moved to the patient.">
+          <svg class="cw__trace" id="cwTrace" aria-hidden="true"><rect width="100%" height="100%" rx="15" pathLength="1"/></svg>
+          <div class="cw__bar"><span>claim 20418 · sample data</span><span class="state good" id="clPill">Paid</span></div>
+          <div class="cw__route" aria-hidden="true">
+            <p class="cw__nodes"><span>Provider</span><span>Clearinghouse</span><span>Payer</span></p>
+            <p class="cw__rail" id="clRail"><i class="cw__packet good" id="clPacket"></i></p>
+            <small id="clRoute">835 remit received</small>
+          </div>
+          <div class="cw__sec" aria-hidden="true">
+            <p class="cw__cap"><span>Patient and coverage</span><em class="cw__ok" id="clElig">Active coverage</em></p>
+            <dl class="cw__fields">
+              <div><dt>Patient</dt><dd>Jordan Lee</dd></div>
+              <div><dt>Date of birth</dt><dd>04/12/1986</dd></div>
+              <div><dt>Payer</dt><dd>Sample Health Plan</dd></div>
+              <div><dt>Member ID</dt><dd>SHP448120931</dd></div>
+            </dl>
+          </div>
+          <div class="cw__sec" aria-hidden="true">
+            <p class="cw__cap"><span>Procedures · CPT</span><span>Diagnoses · ICD-10-CM</span></p>
+            <div class="cw__codes" id="clCodes">
+              <ul class="cw__lines">
+                <li id="clL1"><b>99213</b><span>Office visit</span><em>$120.00</em></li>
+                <li id="clL2"><b>87880</b><span>Rapid strep test</span><em>$35.00</em></li>
+              </ul>
+              <ul class="cw__dx">
+                <li id="clA"><i>A</i><b>J02.9</b><span>Acute pharyngitis</span></li>
+                <li id="clB"><i>B</i><b>R50.9</b><span>Fever</span></li>
+              </ul>
+              <svg class="cw__links" id="clLinks"><path pathLength="1"/><path pathLength="1"/><path pathLength="1" class="wrong"/><path pathLength="1"/></svg>
+            </div>
+          </div>
+          <div class="cw__sec" aria-hidden="true">
+            <div class="cw__track"><span><i><b></b></i>Submitted</span><span class="bad"><i><b></b></i>Denied</span><span><i><b></b></i>Resubmitted</span><span class="good"><i><b></b></i>Paid</span></div>
+            <div class="cw__msg">
+              <p class="cw__deny" id="clDeny"><b>CO-11</b>Diagnosis inconsistent with procedure, line 2</p>
+              <div class="cw__era" id="clEra">
+                <p class="cw__fall"><i style="flex:64"></i><i style="flex:20"></i><i style="flex:16"></i></p>
+                <dl><div><dt>Paid by payer</dt><dd>$99.20</dd></div><div><dt>CO-45 contractual</dt><dd>$31.00</dd></div><div><dt>PR-2 coinsurance</dt><dd>$24.80</dd></div></dl>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -962,8 +1040,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow" data-up>Experience</p>
-        <h2 class="h2" id="xp-title" data-split>Where I've done <em>the work.</em></h2>
-        <p class="sec-sub" data-up>The first three roles each link to a working demo of that work further down the page.</p>
+        <h2 class="h2" id="xp-title" data-split>What I did, <em>role by role.</em></h2>
+        <p class="sec-sub" data-up>The first three roles each link to a working demo of that work on this page.</p>
       </header>
       <div class="tl">
         <div class="tl__year" aria-hidden="true"><b id="tlYear">2026</b><span id="tlLabel">RCM training at DocPro Health</span></div>
@@ -979,37 +1057,38 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
                 <li>Verifying demographics and eligibility, coding procedures and diagnoses in <b>CPT</b> and <b>ICD-10-CM</b>, posting payments, and working A/R and denials through to resolution.</li>
               </ul>
               <ul class="tl__tags"><li>Demographics &amp; eligibility</li><li>CPT &amp; ICD-10-CM</li><li>Claims &amp; payment posting</li><li>A/R &amp; denials</li></ul>
-              <a class="tl__more" href="#claim"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Follow one claim from front desk to paid</a>
+              <a class="tl__more tl__more--up" href="#claim"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 13V3m-4 4 4-4 4 4"/></svg>Follow one claim from front desk to paid</a>
             </li>
             <li class="tl__item" data-year="2026" data-label="Workflow automation in Retool">
               <p class="tl__when">May – Jul 2026</p>
               <h3 class="tl__role">Workflow Automation &amp; Dashboard Developer</h3>
               <p class="tl__org">Freelance · Retool and SQL</p>
               <ul class="tl__pts">
-                <li>Built and deployed interactive dashboards and automated operational workflows in Retool, on top of SQL.</li>
-                <li>Streamlined data visualization and process tracking for reporting and task management.</li>
+                <li>Built and deployed <b data-count="50" data-suf="+">50+</b> interactive Retool dashboards for clients, each running on SQL and tracking the key figures in the client's data.</li>
+                <li>Automated reporting, process tracking and task management with Retool workflows.</li>
               </ul>
               <ul class="tl__tags"><li>Retool</li><li>SQL</li><li>Automated workflows</li></ul>
-              <a class="tl__more" href="#dash"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Step through a dashboard case study</a>
+              <a class="tl__more tl__more--up" href="#dash"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 13V3m-4 4 4-4 4 4"/></svg>Step through a dashboard case study</a>
             </li>
             <li class="tl__item" data-year="2025" data-label="Thesis research">
               <p class="tl__when">2024 – 2025</p>
               <h3 class="tl__role">Machine Learning Researcher</h3>
               <p class="tl__org">Daffodil International University · BSc thesis</p>
               <ul class="tl__pts">
-                <li>Built ProstadeNet, a CNN that grades prostate cancer tissue into six ISUP grades: <b data-count="99.83" data-suf="%">99.83%</b> test accuracy and a <b data-count="99.69" data-suf="%">99.69%</b> F1-score.</li>
-                <li>Expanded the dataset from <b data-count="10616">10,616</b> to <b data-count="53080">53,080</b> images through augmentation. Tuned the model with an ablation study and 5-fold cross-validation, and it outperformed all five pretrained models it was benchmarked against.</li>
+                <li>Designed and trained ProstadeNet, a CNN that sorts prostate biopsy images into six ISUP grades: <b data-count="99.83" data-suf="%">99.83%</b> test accuracy and a <b data-count="99.69" data-suf="%">99.69%</b> F1-score.</li>
+                <li>Cleaned <b data-count="10616">10,616</b> images with OpenCV (median filter, morphological opening, CLAHE) and augmented them to <b data-count="53080">53,080</b>.</li>
+                <li>Tuned the model in a ten-step ablation study, checked it with 5-fold cross-validation, and outperformed all five pretrained models in the benchmark.</li>
               </ul>
               <ul class="tl__tags"><li>TensorFlow</li><li>Python</li><li>OpenCV</li><li>Model benchmarking</li></ul>
-              <a class="tl__more" href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Watch it grade a tissue slide</a>
+              <a class="tl__more" href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Follow a biopsy image through it</a>
             </li>
             <li class="tl__item" data-year="2024" data-label="Sales">
               <p class="tl__when">Apr – Jun 2024</p>
               <h3 class="tl__role">Sales Development Representative</h3>
-              <p class="tl__org">Santuary Limited</p>
+              <p class="tl__org">Sanctuary Limited</p>
               <ul class="tl__pts">
-                <li>Made high-volume outbound calls to new prospects, qualified each lead by need and handled early objections.</li>
-                <li>Passed qualified leads to the sales team with notes on what each client wanted, so their follow-up started where my call ended. Met outreach targets consistently.</li>
+                <li>Made high-volume outbound calls, qualified each lead by need and handled early objections.</li>
+                <li>Handed qualified leads to the sales team with notes on what each client wanted. Met outreach targets consistently.</li>
               </ul>
               <ul class="tl__tags"><li>Outbound prospecting</li><li>Lead qualification</li><li>Objection handling</li></ul>
             </li>
@@ -1018,8 +1097,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <h3 class="tl__role">Academic Consultant</h3>
               <p class="tl__org">Caretutors</p>
               <ul class="tl__pts">
-                <li>Worked with students and their families on study plans, subject choices and exam strategy, then taught the plan one to one.</li>
-                <li>Six years of explaining technical subjects in plain terms, a skill I now use when presenting data to non-technical teams.</li>
+                <li>Planned subjects, study time and exam strategy with students and their families, then taught the plan one to one.</li>
+                <li>Spent six years explaining technical subjects in plain terms, which I now do when presenting data to non-technical teams.</li>
               </ul>
               <ul class="tl__tags"><li>Study planning</li><li>Exam strategy</li><li>One-to-one teaching</li></ul>
             </li>
@@ -1057,9 +1136,9 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
       <div class="skills-row">
         <div class="skills-map" data-up><svg class="skills-svg" id="skillsSvg" viewBox="0 0 720 545" aria-hidden="true"></svg></div>
         <aside class="skills-aside" data-up>
-          <p class="skills-n"><b>14</b>skills</p>
-          <p class="skills-n"><b>7</b>projects and roles</p>
-          <p class="soft"><b>Also:</b> client communication, explaining technical ideas, attention to detail with data and IT troubleshooting.</p>
+          <p class="skills-n"><b>15</b>skills</p>
+          <p class="skills-n"><b>8</b>projects and roles</p>
+          <p class="soft"><b>Also:</b> client communication, explaining technical work in plain terms, careful data checking and IT troubleshooting.</p>
         </aside>
       </div>
       <div class="skills-table">
@@ -1070,7 +1149,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <tr><th scope="row">SQL &amp; MySQL</th><td>School system, Dashboards, Rampart</td></tr>
             <tr><th scope="row">PHP &amp; Laravel</th><td>School system</td></tr>
             <tr><th scope="row">Retool</th><td>Dashboards</td></tr>
-            <tr><th scope="row">HTML, CSS &amp; Tailwind</th><td>School system</td></tr>
+            <tr><th scope="row">JavaScript</th><td>Planner</td></tr>
+            <tr><th scope="row">HTML, CSS &amp; Tailwind</th><td>School system, Planner</td></tr>
             <tr><th scope="row">Python</th><td>ProstadeNet, Stroke ML</td></tr>
             <tr><th scope="row">TensorFlow &amp; Keras</th><td>ProstadeNet</td></tr>
             <tr><th scope="row">OpenCV</th><td>ProstadeNet</td></tr>
@@ -1078,7 +1158,7 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <tr><th scope="row">Flutter &amp; Dart</th><td>Flutter apps</td></tr>
             <tr><th scope="row">REST APIs</th><td>Flutter apps</td></tr>
             <tr><th scope="row">Bash &amp; Linux</th><td>Rampart</td></tr>
-            <tr><th scope="row">Git &amp; GitHub</th><td>School system, Flutter apps, Stroke ML, Rampart</td></tr>
+            <tr><th scope="row">Git &amp; GitHub</th><td>School system, Planner, Stroke ML, Flutter apps, Rampart</td></tr>
             <tr><th scope="row">CPT &amp; ICD-10-CM coding</th><td>DocPro Health (RCM)</td></tr>
             <tr><th scope="row">Claims, A/R &amp; denials</th><td>DocPro Health (RCM)</td></tr>
           </tbody>
@@ -1095,10 +1175,10 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <p class="eyebrow">Thesis · ProstadeNet</p>
             <h2 class="h2" id="net-title" data-split>From slide <em>to grade.</em></h2>
           </div>
-          <p class="sec-sub">One tissue tile passes through the network. Each layer's feature maps light up, then the six grade scores settle on a prediction.</p>
+          <p class="sec-sub">One biopsy image passes through a simplified version of the network. The convolutions run live in your browser, then six example scores settle on a grade.</p>
         </div>
         <div class="net__stage">
-          <div class="cnn" id="cnn" role="img" aria-label="Simplified diagram of ProstadeNet: an input tile, three convolution and max-pooling blocks with 32, 64 and 128 filters, a dense layer, and a softmax over six ISUP grades."></div>
+          <div class="cnn" id="cnn" role="img" aria-label="Simplified diagram of ProstadeNet: an input image, three convolution and max-pooling blocks with 32, 64 and 128 filters, a dense layer, and a softmax over six ISUP grades."></div>
           <div class="grades" id="grades">
             <p class="grades__h"><span>Example scores</span><span>six ISUP grades</span></p>
             <ol>
@@ -1110,15 +1190,15 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
               <li><span>Grade 5</span><i><b style="--p:.0005"></b></i><em>0.1%</em></li>
             </ol>
             <p class="pred" id="pred">Predicted: <b>grade 3</b> · 99.1%<small>Gleason 4+3: most glands fused or poorly formed</small></p>
-            <div class="tiles" id="tiles" role="group" aria-label="Try a sample tile of another grade">
-              <span>Try another tile</span>
-              <button type="button" data-g="0" aria-pressed="false" aria-label="Grade 0 tile">0</button><button type="button" data-g="1" aria-pressed="false" aria-label="Grade 1 tile">1</button><button type="button" data-g="2" aria-pressed="false" aria-label="Grade 2 tile">2</button><button type="button" data-g="3" aria-pressed="true" aria-label="Grade 3 tile">3</button><button type="button" data-g="4" aria-pressed="false" aria-label="Grade 4 tile">4</button><button type="button" data-g="5" aria-pressed="false" aria-label="Grade 5 tile">5</button>
+            <div class="tiles" id="tiles" role="group" aria-label="Try a sample of another grade">
+              <span>Try another sample</span>
+              <button type="button" data-g="0" aria-pressed="false" aria-label="Grade 0 sample">0</button><button type="button" data-g="1" aria-pressed="false" aria-label="Grade 1 sample">1</button><button type="button" data-g="2" aria-pressed="false" aria-label="Grade 2 sample">2</button><button type="button" data-g="3" aria-pressed="true" aria-label="Grade 3 sample">3</button><button type="button" data-g="4" aria-pressed="false" aria-label="Grade 4 sample">4</button><button type="button" data-g="5" aria-pressed="false" aria-label="Grade 5 sample">5</button>
             </div>
           </div>
         </div>
         <div class="net__foot">
           <ol class="steps steps--row" id="netSteps">
-            <li><b>Tile in</b><span>A 224 × 224 tissue image</span></li>
+            <li><b>Image in</b><span>A 224 × 224 biopsy image</span></li>
             <li><b>Conv 32 + pool</b><span>Small filters respond to edges and nuclei</span></li>
             <li><b>Conv 64 + pool</b><span>Each block halves the maps and looks wider</span></li>
             <li><b>Conv 128 + pool</b><span>Deeper filters respond to larger structures</span></li>
@@ -1134,8 +1214,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
       <div class="wrap tune__grid">
         <div class="tune__copy">
           <p class="eyebrow">ProstadeNet · Tuning</p>
-          <h2 class="h2" id="tune-title" data-split>Ten tuning steps, <em>on the record.</em></h2>
-          <p class="sec-sub">A CNN that grades prostate cancer from tissue images. It started at 96.07% test accuracy, and each step kept the best setting found so far.</p>
+          <h2 class="h2" id="tune-title" data-split>From 96.07% to 99.83% <em>in ten steps.</em></h2>
+          <p class="sec-sub">The ablation study behind the thesis model: test one setting at a time, keep the best and move to the next.</p>
           <div class="readout" aria-live="polite">
             <div class="readout__top mono"><span id="roStep">Baseline</span><span id="roDelta"></span></div>
             <p class="readout__acc"><span id="roAcc">96.07</span><small>%</small></p>
@@ -1152,40 +1232,17 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
     </div>
   </section>
 
-  <section class="sec" id="dash" data-glow="dash" aria-labelledby="dash-title">
+  <section class="sec" id="numbers" data-glow="nums" aria-labelledby="nums-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow" data-up>Retool &amp; SQL · Case study</p>
-        <h2 class="h2" id="dash-title" data-split>A Monday, seen from <em>my dashboards.</em></h2>
-        <p class="sec-sub" data-up>A case study built on a simulated claims set, so no real patient or payer data is shown. In two weeks, first-pass acceptance fell by eight points. Step through how the dashboard and two queries found the cause, and what the fix changed.</p>
+        <p class="eyebrow" data-up>From the projects</p>
+        <h2 class="h2" id="nums-title" data-split>The numbers, <em>in context.</em></h2>
       </header>
-      <div class="case" id="case">
-        <div class="case__steps" role="group" aria-label="The case, step by step">
-          <button type="button" data-s="0" aria-pressed="true"><b>01</b><span>Spot it</span><small>The number that moved</small></button>
-          <button type="button" data-s="1" aria-pressed="false"><b>02</b><span>Find it</span><small>One payer, one reason</small></button>
-          <button type="button" data-s="2" aria-pressed="false"><b>03</b><span>Fix it</span><small>Six weeks later</small></button>
-        </div>
-        <p class="case__say" id="caseSay" aria-live="polite"><b>Monday, 9 am.</b> Over the last two weeks only 87.6% of claims were accepted on the first try, down from 95.6% the two weeks before.</p>
-        <div class="case__board">
-          <div class="kpis">
-            <article class="panel kpi" data-k="fp"><span>First pass, 2 weeks</span><b>87.6%</b><em class="down">▼ 8.0 pts</em></article>
-            <article class="panel kpi" data-k="den"><span>Denials, 2 weeks</span><b>158</b><em class="down">2.9× before</em></article>
-            <article class="panel kpi" data-k="amt"><span>Billed amount denied</span><b>$148.5k</b><em class="down">was $19.8k</em></article>
-            <article class="panel kpi" data-k="top"><span>Top denial reason</span><b>CO-197</b><em>68% of denials</em></article>
-          </div>
-          <article class="panel case__trend"><div class="panel__head"><h3>First pass by week</h3><span>% accepted first try</span></div><div id="caseTrend"></div></article>
-          <article class="panel case__heat"><div class="panel__head"><h3>Denials by payer and reason</h3><span id="heatWhen">weeks 5 – 6</span></div><div class="heat" id="heat" role="group" aria-label="Denials by payer and reason. Pick a cell to see its claims."></div><p class="heat__key" id="heatKey">Darker means more denials. Pick a cell to see its claims.</p></article>
-          <article class="panel case__sql"><div class="panel__head"><h3 id="sqlTitle">The query behind it</h3><span>SQL</span></div><pre class="sql" id="sql"></pre><div class="res" id="res"></div></article>
-          <article class="panel case__wf"><div class="panel__head"><h3>The fix, automated</h3><span id="wfState">not built yet</span></div>
-            <ul class="wf" id="wf">
-              <li><i class="ck"></i>At 7:00 every morning, pull Anthem's MRI claims</li>
-              <li><i class="ck"></i>Look up each claim's prior auth number</li>
-              <li><i class="ck"></i>Hold any claim that has none</li>
-              <li><i class="ck"></i>Send the front desk the list to chase</li>
-            </ul>
-            <p class="wf__total"><b id="wfN">0</b><span id="wfL">claims held so far</span></p>
-          </article>
-        </div>
+      <div class="nums__grid">
+        <div class="num" data-num><b data-count="99.83" data-suf="%">99.83%</b><p>test accuracy for ProstadeNet across six ISUP grades</p><div class="meter" aria-hidden="true"><i class="f" style="flex:99.83"></i><i style="flex:.6"></i></div><p class="meter__key">of the test set graded correctly</p></div>
+        <div class="num" data-num><b data-count="53080">53,080</b><p>biopsy images after augmentation</p><div class="meter" aria-hidden="true"><i class="f" style="flex:10616"></i><i class="h" style="flex:42464"></i></div><p class="meter__key">10,616 originals, four augmented copies of each</p></div>
+        <div class="num" data-num><b data-count="5110">5,110</b><p>patient records in the stroke study</p><div class="meter" aria-hidden="true"><i class="f" style="flex:1278"></i><i style="flex:3832"></i></div><p class="meter__key">1,278 held out for testing</p></div>
+        <div class="num" data-num><b data-count="6">6</b><p>ISUP grades the network tells apart</p><div class="meter" aria-hidden="true"><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i></div><p class="meter__key">grades 0 to 5</p></div>
       </div>
     </div>
   </section>
@@ -1214,36 +1271,21 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
     </div>
   </section>
 
-  <section class="sec" id="numbers" data-glow="nums" aria-labelledby="nums-title">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow" data-up>From the projects</p>
-        <h2 class="h2" id="nums-title" data-split>Numbers I don't have to <em>explain away.</em></h2>
-      </header>
-      <div class="nums__grid">
-        <div class="num" data-num><b data-count="99.83" data-suf="%">99.83%</b><p>test accuracy for ProstadeNet across six ISUP grades</p><div class="meter" aria-hidden="true"><i class="f" style="flex:99.83"></i><i style="flex:.6"></i></div><p class="meter__key">of the test set graded correctly</p></div>
-        <div class="num" data-num><b data-count="53080">53,080</b><p>tissue images after augmentation</p><div class="meter" aria-hidden="true"><i class="f" style="flex:10616"></i><i class="h" style="flex:42464"></i></div><p class="meter__key">10,616 originals, four augmented copies of each</p></div>
-        <div class="num" data-num><b data-count="5110">5,110</b><p>patient records in the stroke study</p><div class="meter" aria-hidden="true"><i class="f" style="flex:1278"></i><i style="flex:3832"></i></div><p class="meter__key">1,278 held out for testing</p></div>
-        <div class="num" data-num><b data-count="6">6</b><p>ISUP grades the network tells apart</p><div class="meter" aria-hidden="true"><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i></div><p class="meter__key">grades 0 to 5</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="stack" id="stack" data-glow="stack" aria-labelledby="stack-title">
     <div class="pinstage">
       <div class="wrap story-grid">
         <div class="xs__view" aria-hidden="true"><div class="xs__tilt" id="xsTilt"><div class="xs__scene" id="xsScene">
           <div class="xs__layer" style="--i:0">
             <div class="xs__tables">
-              <span>classes<i></i><i></i><i></i></span><span>students<i></i><i></i><i></i></span><span>attendance<i></i><i></i><i></i></span>
-              <span>grades<i></i><i></i><i></i></span><span>roles<i></i><i></i><i></i></span><span>permissions<i></i><i></i><i></i></span>
+              <span>grades<i></i><i></i><i></i></span><span>students<i></i><i></i><i></i></span><span>attendances<i></i><i></i><i></i></span>
+              <span>subjects<i></i><i></i><i></i></span><span>roles<i></i><i></i><i></i></span><span>permissions<i></i><i></i><i></i></span>
             </div>
             <span class="xs__name">MYSQL</span>
           </div>
           <div class="xs__layer" style="--i:1">
             <div class="xs__boxes">
-              <span>AttendanceController<small>store(), create()</small></span><span>Student<small>belongsTo ClassRoom</small></span>
-              <span>ClassRoom<small>hasMany Student</small></span><span>Attendance<small>belongsTo Student</small></span>
+              <span>AttendanceController<small>createByTeacher(), store()</small></span><span>Student<small>belongsTo Grade</small></span>
+              <span>Grade<small>hasMany Student</small></span><span>Attendance<small>belongsTo Student</small></span>
             </div>
             <span class="xs__name">CONTROLLERS · MODELS</span>
           </div>
@@ -1254,13 +1296,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
             <span class="xs__pill xs__pill--lock">role and permission check</span>
             <span class="xs__name">ROUTES · PERMISSIONS</span>
           </div>
-          <div class="xs__layer" style="--i:3">
-            <p class="xs__t">Attendance · Class 7 <span class="xs__btn">Save</span></p>
-            <div class="xs__row"><span>Ayesha Rahman</span><em>Present</em></div>
-            <div class="xs__row"><span>Tanvir Hasan</span><em>Present</em></div>
-            <div class="xs__row"><span>Nusrat Jahan</span><em class="no">Absent</em></div>
-            <div class="xs__row"><span>Rafiul Islam</span><em>Present</em></div>
-            <div class="xs__row"><span>Sadia Akter</span><em>Present</em></div>
+          <div class="xs__layer xs__layer--shot" style="--i:3">
+            <img src="assets/work/school-attendance.webp" width="450" height="294" loading="lazy" decoding="async" alt="">
             <span class="xs__name">BLADE · TAILWIND</span>
           </div>
           <i class="xs__beam" id="xsBeam"></i>
@@ -1272,76 +1309,10 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
           <p class="sec-sub">The attendance screen lifts apart into the layers behind it, then a request travels down to MySQL and back. Names on the screen are sample data.</p>
           <ol class="steps" id="xsLegend">
             <li><b>Screen</b><span>Blade views styled with Tailwind</span></li>
-            <li><b>Routes and permissions</b><span>Every page checks the user's role</span></li>
+            <li><b>Routes and permissions</b><span>Each route group is open to one role</span></li>
             <li><b>Controllers and models</b><span>Eloquent relations between records</span></li>
-            <li><b>MySQL</b><span>Classes, students, attendance, grades</span></li>
+            <li><b>MySQL</b><span>Classes, subjects, students, attendance</span></li>
           </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="health" id="claim" data-glow="claim" aria-labelledby="claim-title">
-    <div class="health__stage" id="claimStage">
-      <div class="health__wrap wrap" id="claimWrap">
-        <div class="health__copy">
-          <p class="eyebrow" data-up>Healthcare · DocPro Health</p>
-          <h2 class="h2" id="claim-title" data-up>One claim, <em>from front desk to paid.</em></h2>
-          <p class="sec-sub" data-up>A sample claim moves through the cycle I'm training in. One procedure is linked to the wrong diagnosis, the payer denies it, and fixing the link gets it paid.</p>
-          <ol class="steps" id="clSteps" data-up>
-            <li><b>Demographics</b><span>Patient and insurance details entered</span></li>
-            <li><b>Eligibility</b><span>Coverage checked before the visit</span></li>
-            <li><b>Coding</b><span>CPT lines linked to ICD-10-CM diagnoses</span></li>
-            <li><b>Submission</b><span>Claim sent through the clearinghouse</span></li>
-            <li><b>Denial and A/R</b><span>Wrong link found, fixed and resubmitted</span></li>
-            <li><b>Payment posting</b><span>Remit posted, balance moved to the patient</span></li>
-          </ol>
-          <div class="duo" data-up>
-            <div><span>Days in A/R</span><b id="clDays">23</b></div>
-            <div><span>Insurance balance</span><b id="clBal">$0.00</b></div>
-          </div>
-        </div>
-        <div class="cw" id="cw" data-up role="img" aria-label="Sample claim: two procedures, 99213 and 87880, linked to diagnoses J02.9 and R50.9. It was denied with code CO-11 because line 2 was linked to the wrong diagnosis, corrected, resubmitted and paid: 99.20 dollars paid, 31 dollars contractual adjustment and 24.80 dollars coinsurance moved to the patient.">
-          <svg class="cw__trace" id="cwTrace" aria-hidden="true"><rect width="100%" height="100%" rx="15" pathLength="1"/></svg>
-          <div class="cw__bar"><span>claim 20418 · sample data</span><span class="state good" id="clPill">Paid</span></div>
-          <div class="cw__route" aria-hidden="true">
-            <p class="cw__nodes"><span>Provider</span><span>Clearinghouse</span><span>Payer</span></p>
-            <p class="cw__rail" id="clRail"><i class="cw__packet good" id="clPacket"></i></p>
-            <small id="clRoute">835 remit received</small>
-          </div>
-          <div class="cw__sec" aria-hidden="true">
-            <p class="cw__cap"><span>Patient and coverage</span><em class="cw__ok" id="clElig">Eligible · active coverage</em></p>
-            <dl class="cw__fields">
-              <div><dt>Patient</dt><dd>Jordan Lee</dd></div>
-              <div><dt>Date of birth</dt><dd>04/12/1986</dd></div>
-              <div><dt>Payer</dt><dd>Sample Health Plan</dd></div>
-              <div><dt>Member ID</dt><dd>SHP448120931</dd></div>
-            </dl>
-          </div>
-          <div class="cw__sec" aria-hidden="true">
-            <p class="cw__cap"><span>Procedures · CPT</span><span>Diagnoses · ICD-10-CM</span></p>
-            <div class="cw__codes" id="clCodes">
-              <ul class="cw__lines">
-                <li id="clL1"><b>99213</b><span>Office visit</span><em>$120.00</em></li>
-                <li id="clL2"><b>87880</b><span>Rapid strep test</span><em>$35.00</em></li>
-              </ul>
-              <ul class="cw__dx">
-                <li id="clA"><i>A</i><b>J02.9</b><span>Acute pharyngitis</span></li>
-                <li id="clB"><i>B</i><b>R50.9</b><span>Fever</span></li>
-              </ul>
-              <svg class="cw__links" id="clLinks"><path pathLength="1"/><path pathLength="1"/><path pathLength="1" class="wrong"/><path pathLength="1"/></svg>
-            </div>
-          </div>
-          <div class="cw__sec" aria-hidden="true">
-            <div class="cw__track"><span><i><b></b></i>Submitted</span><span class="bad"><i><b></b></i>Denied</span><span><i><b></b></i>Resubmitted</span><span class="good"><i><b></b></i>Paid</span></div>
-            <div class="cw__msg">
-              <p class="cw__deny" id="clDeny"><b>CO-11</b>Diagnosis inconsistent with procedure, line 2</p>
-              <div class="cw__era" id="clEra">
-                <p class="cw__fall"><i style="flex:64"></i><i style="flex:20"></i><i style="flex:16"></i></p>
-                <dl><div><dt>Paid by payer</dt><dd>$99.20</dd></div><div><dt>CO-45 contractual</dt><dd>$31.00</dd></div><div><dt>PR-2 coinsurance</dt><dd>$24.80</dd></div></dl>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -1363,7 +1334,8 @@ visits_1127.csv         <span class="g">loaded</span>   312 rows
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__in mono"><span>© 2026 Sheikh Kaif · Dhaka, Bangladesh</span><span class="foot__perf" id="perf"></span></div>
+  <div class="wrap foot__in mono"><span>© 2026 Sheikh Kaif · Dhaka, Bangladesh</span><span class="foot__perf" id="perf"></span>
+    <p class="foot__credits">Microscope photo: <a href="https://commons.wikimedia.org/wiki/File:Prostate_cancer_(1).jpg" target="_blank" rel="noopener">National Cancer Institute</a>, public domain. Biopsy samples, cropped: <a href="https://panda.grand-challenge.org/data/" target="_blank" rel="noopener">PANDA challenge</a> (Bulten et al., Nature Medicine, 2022), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p></div>
 </footer>
 
 <!-- GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13 (MIT, assets/js/LICENSE-Lenis.txt), byte for byte the CDN files
@@ -1385,6 +1357,8 @@ const svgEl = (name, attrs = {}, parent) => { const n = document.createElementNS
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
+// Visit counts (GoatCounter, no cookies): a named event, if the counter has loaded; nothing happens without it
+const track = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
 const safe = (name, fn) => { try { return fn(); } catch (e) { console.error(`[${name}]`, e); return null; } };
 const docPos = (el) => { let x = 0, y = 0, n = el; while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; };
 // Every scroll scene is measured once, by the refresh at the end of the scroll setup below (and again if the fonts land
@@ -1433,7 +1407,8 @@ addEventListener("scroll", () => { SY = window.scrollY; }, { passive: true });
 addEventListener("resize", () => { VW = innerWidth; VH = innerHeight; SY = window.scrollY; });
 
 const scrollToTarget = (target, immediate) => {
-  if (lenis) lenis.scrollTo(target, { immediate: !!immediate, duration: 1.4, force: true });
+  // Elements are measured against the real scroll position: Lenis keeps its own copy, stale right after a filter changes the page's height
+  if (lenis) lenis.scrollTo(typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(target).scrollMarginTop), { immediate: !!immediate, duration: 1.4, force: true });
   else if (typeof target === "number") window.scrollTo(0, target);
   else target.scrollIntoView({ behavior: MOTION ? "smooth" : "auto" });
 };
@@ -1765,17 +1740,19 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
 
   // One pose per section: six points (x and y as a share of the half screen, z in world units), ribbon width, depth,
   // twist, how tightly it pinches, where along the curve, and brightness. The hero's fourth point follows the hub tile.
+  // Every pose runs left to right or bottom to top. Blending two that run opposite ways would fold the ribbon through
+  // itself and tie it in a bright knot between the sections.
   const STATES = {
     hero: { p: [[-1.5, -1.32, -2], [-0.7, -1.02, 0.6], [0.06, -0.64, 0.9], [0.46, 0.06, 0], [0.86, 0.62, -0.6], [1.45, 1.2, -2.2]], w: 0.95, th: 0.42, tw: 3.2, pinch: 0.9, pt: 0.6, br: 1 },
-    work: { p: [[1.5, 1.15, -3], [0.85, 0.62, -0.8], [0.25, 0.12, 0.7], [-0.3, -0.3, 0.9], [-0.85, -0.72, -0.4], [-1.5, -1.2, -3]], w: 1.3, th: 0.45, tw: 2, pinch: 0, pt: 0.5, br: 0.6 },
+    work: { p: [[-1.5, -1.2, -3], [-0.85, -0.72, -0.4], [-0.3, -0.3, 0.9], [0.25, 0.12, 0.7], [0.85, 0.62, -0.8], [1.5, 1.15, -3]], w: 1.3, th: 0.45, tw: 2, pinch: 0, pt: 0.5, br: 0.6 },
     net: { p: [[-1.5, -1.12, -2.4], [-0.85, -0.92, -0.4], [-0.25, -1.16, 0.4], [0.3, -0.94, 0.2], [0.85, -1.16, -0.4], [1.5, -0.96, -2.4]], w: 0.55, th: 0.4, tw: 3.6, pinch: 0, pt: 0.5, br: 0.2 },
     tune: { p: [[-1.5, -0.85, -2], [-0.85, -0.5, 0.2], [-0.25, -0.78, 1], [0.3, -0.48, 0.6], [0.85, -0.8, 0], [1.5, -0.55, -2]], w: 0.75, th: 0.45, tw: 4, pinch: 0, pt: 0.5, br: 0.85 },
-    stroke: { p: [[1.5, -0.92, -2.4], [0.85, -0.74, -0.2], [0.25, -1.0, 0.6], [-0.3, -0.76, 0.3], [-0.85, -1.0, -0.2], [-1.5, -0.8, -2.4]], w: 0.6, th: 0.4, tw: 3.6, pinch: 0, pt: 0.5, br: 0.32 },
+    stroke: { p: [[-1.5, -0.8, -2.4], [-0.85, -1.0, -0.2], [-0.3, -0.76, 0.3], [0.25, -1.0, 0.6], [0.85, -0.74, -0.2], [1.5, -0.92, -2.4]], w: 0.6, th: 0.4, tw: 3.6, pinch: 0, pt: 0.5, br: 0.32 },
     // Rises straight up behind the glass layers, like the request's path through them
     stack: { p: [[-0.95, -1.45, -2.5], [-0.62, -0.85, 0.3], [-0.5, -0.2, 0.9], [-0.42, 0.42, 0.6], [-0.2, 0.95, 0], [0.25, 1.45, -2.5]], w: 0.6, th: 0.4, tw: 3.2, pinch: 0, pt: 0.5, br: 0.55 },
-    skills: { p: [[1.5, 1.05, -3], [0.85, 0.6, -0.8], [0.25, 0.15, 0.6], [-0.3, -0.25, 0.8], [-0.85, -0.7, -0.4], [-1.5, -1.15, -3]], w: 1.3, th: 0.45, tw: 2.2, pinch: 0, pt: 0.5, br: 0.4 },
-    // Sweeps down behind the claim window on the right, clear of the text on the left
-    claim: { p: [[1.55, 1.15, -2.5], [1.0, 0.72, -0.3], [0.58, 0.3, 0.5], [0.46, -0.25, 0.5], [0.86, -0.72, -0.2], [1.55, -1.1, -2.5]], w: 0.7, th: 0.4, tw: 3, pinch: 0, pt: 0.5, br: 0.6 },
+    skills: { p: [[-1.5, -1.15, -3], [-0.85, -0.7, -0.4], [-0.3, -0.25, 0.8], [0.25, 0.15, 0.6], [0.85, 0.6, -0.8], [1.5, 1.05, -3]], w: 1.3, th: 0.45, tw: 2.2, pinch: 0, pt: 0.5, br: 0.4 },
+    // Climbs behind the claim window on the right, clear of the text on the left
+    claim: { p: [[1.55, -1.1, -2.5], [0.86, -0.72, -0.2], [0.46, -0.25, 0.5], [0.58, 0.3, 0.5], [1.0, 0.72, -0.3], [1.55, 1.15, -2.5]], w: 0.7, th: 0.4, tw: 3, pinch: 0, pt: 0.5, br: 0.6 },
     dash: { p: [[-1.5, -1.1, -3], [-0.8, -0.55, -0.4], [-0.2, -0.05, 1], [0.35, 0.3, 0.8], [0.9, 0.75, -0.4], [1.5, 1.2, -3]], w: 1.5, th: 0.5, tw: 2.4, pinch: 0, pt: 0.5, br: 0.45 },
     nums: { p: [[-1.5, -0.45, -2], [-0.75, -0.82, 0.2], [-0.05, -0.42, 1], [0.6, -0.85, 0.5], [1, -0.5, 0], [1.5, -0.9, -2]], w: 0.7, th: 0.45, tw: 3.6, pinch: 0, pt: 0.5, br: 0.95 },
     exp: { p: [[1.5, -1.1, -3], [0.8, -0.6, -0.3], [0.2, -0.1, 1], [-0.35, 0.25, 0.8], [-0.9, 0.7, -0.4], [-1.5, 1.15, -3]], w: 1.4, th: 0.5, tw: 2.2, pinch: 0, pt: 0.5, br: 0.2 },
@@ -1786,6 +1763,8 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   const cur = copyState(STATES.hero), tgt = copyState(STATES.hero);
   const blend = (a, b, k) => {
     for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) tgt.p[i][j] = lerp(a.p[i][j], b.p[i][j], k);
+    // An end that changes sides goes round below or above the screen, so no loose end drifts across it
+    for (const i of [0, 5]) tgt.p[i][1] += (i ? 1.2 : -1.2) * Math.abs(a.p[i][0] - b.p[i][0]) * k * (1 - k);
     for (const key of KEYS) tgt[key] = lerp(a[key], b[key], k);
   };
 
@@ -1821,6 +1800,17 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   let lite = small, level = 0, acc = 0, movedAt = 0;
   addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = 1 - (e.clientY / innerHeight) * 2; lastMove = performance.now() / 1000; }, { passive: true });
 
+  // The spine's ends follow the timeline's own ends down the page, so it never runs behind the heading above or the cards
+  // below. Points nearer the camera look further from the middle of the screen, so each one is pulled in by its depth to
+  // land on the timeline's line. It is brightest at the reading line, 55% down the screen, where the dots light.
+  let line = null;
+  const aimSpine = (y) => {
+    const S = STATES.exp, x = (((line.x / VW) * 2 - 1) * HW) / Math.max(HW, HH);
+    const top = clamp(1 - ((line.top - y) / VH) * 2, -1.4, 1.6), bottom = clamp(1 - ((line.bottom - y) / VH) * 2, -1.6, top - 0.8);
+    S.p.forEach((p, i) => { const d = 1 - p[2] / cam[2]; p[0] = x * d; p[1] = lerp(bottom, top, i / 5) * d; });
+    S.pt = clamp((-0.1 - bottom) / (top - bottom), 0.12, 0.88);
+  };
+
   const tick = (dt, now) => {
     const y = SY;
     if (!MOTION && !dirty && y === lastY) return;
@@ -1839,7 +1829,11 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
     // The hub point is converted with the real screen width so the pinch still lands on the tile.
     const XS = Math.max(HW, HH);
     STATES.hero.p[3][0] = (((hubDoc.x / VW) * 2 - 1) * HW) / XS;
-    STATES.hero.p[3][1] = 1 - ((hubDoc.y - y) / VH) * 2;
+    STATES.hero.p[3][1] = Math.max(-0.7, 1 - ((hubDoc.y - y) / VH) * 2); // on phones the hub starts below the screen
+    // The point before the hub stays behind and below it: on narrow screens the hub is in the middle, and the curve would coil to reach it
+    STATES.hero.p[2][0] = Math.min(0.06, STATES.hero.p[3][0] - 0.36);
+    STATES.hero.p[2][1] = Math.min(-0.64, STATES.hero.p[3][1] - 0.34);
+    if (line) aimSpine(y);
     pick(y);
     const k = MOTION ? 1 - Math.exp(-dt * 8) : 1, P = U.uP.value;
     for (let i = 0; i < 6; i++) {
@@ -1903,14 +1897,10 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
       .fromTo(U.uFlash, { value: 1 }, { value: 2.3, duration: 0.18, ease: "power2.out" }, dur * 0.5)
       .to(U.uFlash, { value: 1, duration: 0.9, ease: "power2.inOut" }, dur * 0.5 + 0.18);
   };
-  // Experience: the strands become the timeline's spine, a narrow vertical ribbon at the line's x, pinched at the reading line
-  const EXP0 = copyState(STATES.exp);
-  const spine = (xScreen) => {
-    if (xScreen == null) STATES.exp = copyState(EXP0);
-    else {
-      const XS = Math.max(HW, HH), x = (((xScreen / VW) * 2 - 1) * HW) / XS;
-      STATES.exp = { p: [[x, 1.6, -1.5], [x, 0.95, 0.2], [x, 0.32, 0.6], [x, -0.32, 0.6], [x, -0.95, 0.2], [x, -1.6, -1.5]], w: 0.22, th: 0.3, tw: 2.6, pinch: 0.95, pt: 0.44, br: 0.85 };
-    }
+  // Experience, while it moves: the strands stand up as the timeline's spine (aimSpine places it every frame)
+  const spine = (x, top, bottom) => {
+    line = { x, top, bottom };
+    STATES.exp = { p: [-1.5, 0.2, 0.6, 0.6, 0.2, -1.5].map((z) => [0, 0, z]), w: 0.22, th: 0.3, tw: 2.6, pinch: 0.95, pt: 0.5, br: 0.85 };
     dirty = true;
   };
   // A brief flare of the whole glow, for moments where the light should react
@@ -1996,7 +1986,7 @@ void main() {
 
   const roStep = $("#roStep"), roAcc = $("#roAcc"), roText = $("#roText"), roDelta = $("#roDelta"), tag = $("#ptag");
   const nums = STEPS.map((s, i) => { const n = document.createElement("span"); n.className = "pnum"; n.setAttribute("aria-hidden", "true"); n.textContent = i ? String(i) : "B"; viz.appendChild(n); return n; });
-  let W = 1, H = 1, target = MOTION ? 0 : 1, cur = target, active = -1, visible = false, dirty = true;
+  let W = 1, H = 1, target = MOTION ? 0 : 1, cur = target, active = -1, visible = false, dirty = true, tagHalf = 0;
   let projM = M4.perspective(30, 1, 0.1, 100);
   const view = new Float32Array(16), pv = new Float32Array(16), eye = [0, 0, 0];
   const model = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
@@ -2064,6 +2054,7 @@ void main() {
     roDelta.innerHTML = prev === null ? "" : s.acc > prev ? `<b>+${(s.acc - prev).toFixed(2)} pts</b>` : "kept, no change";
     roText.textContent = s.text;
     tag.textContent = `${s.acc.toFixed(2)}%`;
+    tagHalf = tag.offsetWidth / 2;
     nums.forEach((n, k) => n.classList.toggle("is-on", k === i));
   };
   loops.add((dt, t) => {
@@ -2090,7 +2081,8 @@ void main() {
     draw();
     bars.forEach((b, i) => { const [x, y] = proj(b.x, -0.34, 0.3); nums[i].style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translateX(-50%)`; });
     const b = bars[active], [tx, ty] = proj(b.x, b.sy + 0.3, 0);
-    tag.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) translate(-50%,-100%)`;
+    // Over the last pillars the label would run off a phone's screen, so it stops at the chart's edge
+    tag.style.transform = `translate3d(${clamp(tx, tagHalf, W - tagHalf).toFixed(1)}px,${ty.toFixed(1)}px,0) translate(-50%,-100%)`;
     dirty = false;
   });
   return {
@@ -2161,7 +2153,7 @@ const Flow = safe("flow", () => {
   // diagram says what happens there. The lanes take turns every few seconds; pointing at or focusing a card holds its lane.
   const LANES = [
     { t: "claims.sql → Live dashboard.", d: "SQL joins and cleans the claim rows, then Retool turns them into the dashboard an operations team checks every morning.", a: "See the dashboard", h: "#dash" },
-    { t: "slides/ → ISUP grade.", d: "53,080 tissue tiles trained ProstadeNet, my thesis CNN. It grades a tile from 0 to 5, at 99.83% test accuracy.", a: "Watch it grade a tile", h: "#net" },
+    { t: "slides/ → ISUP grade.", d: "53,080 biopsy images went into ProstadeNet, my thesis CNN. It grades each one from 0 to 5, at 99.83% test accuracy.", a: "Watch it grade one", h: "#net" },
     { t: "visits.csv → Paid claim.", d: "A patient visit becomes a coded claim. If the payer denies it, I find the error, fix it and send it again until it's paid.", a: "Follow one claim", h: "#claim" },
   ];
   const PERIOD = 3600;
@@ -2343,49 +2335,8 @@ const runIntro = () => {
 
 /* ---------- Project cards ---------- */
 safe("cards", () => {
-  const dots = $("#dots");
-  const hits = new Set([5, 23, 38, 61, 77, 94, 112]); // about 74 in 1,278, so 7 of 120
-  dots.innerHTML = Array.from({ length: 120 }, (_, i) => `<i${hits.has(i) ? ' class="hit"' : ""}></i>`).join("");
-
-  const c = $("[data-tissue]");
-  const paintTissue = () => {
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth || 320, h = c.clientHeight || 156;
-    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-    const x = c.getContext("2d");
-    x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    let s = 11;
-    const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const g = x.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, "#e9b6cd"); g.addColorStop(1, "#d897b6");
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 240; i++) { x.fillStyle = `rgba(${(200 + r() * 40) | 0},${(120 + r() * 40) | 0},${(160 + r() * 30) | 0},.28)`; x.beginPath(); x.ellipse(r() * w, r() * h, 2 + r() * 10, 1 + r() * 3, r() * 3.14, 0, 6.283); x.fill(); }
-    for (let i = 0; i < 7; i++) {
-      const cx = r() * w, cy = r() * h, rx = 12 + r() * 22, ry = 8 + r() * 14, a = r() * 3.14;
-      x.fillStyle = "#fbf1f6"; x.beginPath(); x.ellipse(cx, cy, rx, ry, a, 0, 6.283); x.fill();
-      for (let k = 0; k < 28; k++) {
-        const t = (k / 28) * 6.283, px = cx + Math.cos(t) * rx * Math.cos(a) - Math.sin(t) * ry * Math.sin(a), py = cy + Math.cos(t) * rx * Math.sin(a) + Math.sin(t) * ry * Math.cos(a);
-        x.fillStyle = "rgba(92,52,140,.85)"; x.beginPath(); x.arc(px, py, 1.5 + r() * 0.8, 0, 6.283); x.fill();
-      }
-    }
-    for (let i = 0; i < 280; i++) { x.fillStyle = `rgba(${(80 + r() * 30) | 0},${(40 + r() * 20) | 0},${(130 + r() * 30) | 0},${0.55 + r() * 0.35})`; x.beginPath(); x.ellipse(r() * w, r() * h, 1.2 + r() * 1.4, 1 + r(), r() * 3.14, 0, 6.283); x.fill(); }
-  };
-  paintTissue();
-  new ResizeObserver(() => paintTissue()).observe(c);
-
-  const routes = $$("[data-routes] li"), barEls = $$("[data-bars] i");
-  let ri = 0, timer = 0;
-  const step = () => {
-    routes.forEach((li, i) => li.classList.toggle("is-on", i === ri));
-    ri = (ri + 1) % routes.length;
-    barEls.forEach((b) => b.style.setProperty("--v", (0.25 + Math.random() * 0.75).toFixed(2)));
-  };
   const cards = $$(".card");
-  const io = new IntersectionObserver((es) => {
-    es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting));
-    const anyOn = cards.some((cd) => !cd.classList.contains("is-off"));
-    if (anyOn && MOTION && !timer) timer = setInterval(step, 1300);
-    if (!anyOn) { clearInterval(timer); timer = 0; }
-  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)));
   cards.forEach((cd) => { cd.classList.add("is-off"); io.observe(cd); });
 
   if (FINE && MOTION) cards.forEach((cd) => {
@@ -2435,9 +2386,9 @@ safe("filters", () => {
   });
 });
 
-/* ---------- Thesis: one tissue tile through ProstadeNet's layers ----------
+/* ---------- Thesis: one biopsy image through ProstadeNet's layers ----------
    Simplified diagram. Every feature map is a real 3×3 convolution (then ReLU, then 2×2 max pooling) run in the browser
-   on a drawn sample tile, so the maps show what such filters pick out, not the thesis model's own weights. */
+   on a sample from the dataset, so the maps show what such filters pick out, not the thesis model's own weights. */
 const Net = safe("net", () => {
   const host = $("#cnn");
   if (!host) return null;
@@ -2546,51 +2497,12 @@ const Net = safe("net", () => {
     for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) out[y * m + x] = Math.max(src[2 * y * n + 2 * x], src[2 * y * n + 2 * x + 1], src[(2 * y + 1) * n + 2 * x], src[(2 * y + 1) * n + 2 * x + 1]);
     return out;
   };
-  // A drawn H&E-style tile: pink stroma, pale glands ringed with nuclei, scattered dark nuclei. Each grade draws what
-  // gets worse as the cancer does: glands shrink, then fuse, then give way to solid sheets of crowded nuclei.
-  const LOOK = [
-    { gl: 7, sz: 1.1, fuse: 0, nu: 900, ns: 1 }, // 0: benign, large open glands
-    { gl: 11, sz: 0.62, fuse: 0, nu: 1100, ns: 1 }, // 1: small, separate, well-formed glands
-    { gl: 9, sz: 0.7, fuse: 0.3, nu: 1300, ns: 1.05 }, // 2: some glands fused
-    { gl: 7, sz: 0.75, fuse: 0.75, nu: 1600, ns: 1.1 }, // 3: most glands fused
-    { gl: 4, sz: 0.6, fuse: 1, nu: 2300, ns: 1.18 }, // 4: glands lose their shape
-    { gl: 1, sz: 0.5, fuse: 1, nu: 3100, ns: 1.25 }, // 5: sheets of cells
-  ];
-  const drawTissue = (c, seed, grade) => {
-    const x = c.getContext("2d"), S = c.width, L = LOOK[grade];
-    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    x.fillStyle = "#efc3d6";
-    x.fillRect(0, 0, S, S);
-    for (let i = 0; i < 700; i++) {
-      x.fillStyle = `hsla(${325 + r() * 20},${40 + r() * 20}%,${68 + r() * 14}%,.35)`;
-      x.beginPath(); x.ellipse(r() * S, r() * S, 6 + r() * 26, 3 + r() * 10, r() * Math.PI, 0, 7); x.fill();
-    }
-    const gland = (cx, cy, rx, ry, rot) => {
-      x.save(); x.translate(cx, cy); x.rotate(rot);
-      x.fillStyle = "#fbf1f6"; x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, 7); x.fill();
-      const n = Math.round(rx * 0.9);
-      for (let k = 0; k < n; k++) {
-        const a = (k / n) * Math.PI * 2;
-        x.fillStyle = `hsla(${262 + r() * 16},50%,${30 + r() * 12}%,.9)`;
-        x.beginPath(); x.ellipse(Math.cos(a) * (rx + 4), Math.sin(a) * (ry + 4), 3.2 * L.ns, 2 * L.ns, a, 0, 7); x.fill();
-      }
-      x.restore();
-    };
-    for (let g = 0; g < L.gl; g++) {
-      const cx = 50 + r() * (S - 100), cy = 50 + r() * (S - 100), rx = (26 + r() * 40) * L.sz, ry = (18 + r() * 28) * L.sz, rot = r() * Math.PI;
-      gland(cx, cy, rx, ry, rot);
-      // A fused gland: a second one grown into the side of the first
-      if (r() < L.fuse) gland(cx + Math.cos(rot) * rx * 0.9, cy + Math.sin(rot) * rx * 0.9, rx * 0.8, ry * 0.75, rot + 0.6);
-    }
-    for (let i = 0; i < L.nu; i++) {
-      x.fillStyle = `hsla(${258 + r() * 24},${40 + r() * 20}%,${28 + r() * 18}%,${0.55 + r() * 0.4})`;
-      x.beginPath(); x.ellipse(r() * S, r() * S, (1.5 + r() * 2.5) * L.ns, (1.2 + r() * 1.6) * L.ns, r() * 3, 0, 7); x.fill();
-    }
-  };
+  // Six labelled samples from the thesis's dataset figure, side by side in one file, grade 0 first
+  const samples = new Image();
   let maps = null, tile = null, big = null, grade = 3;
-  const drawTile = () => { big = document.createElement("canvas"); big.width = big.height = 512; drawTissue(big, 11 + grade * 101, grade); };
+  const drawTile = () => { const n = samples.naturalHeight; big = document.createElement("canvas"); big.width = big.height = 256; big.getContext("2d").drawImage(samples, grade * n, 0, n, n, 0, 0, 256, 256); };
   const compute = () => {
-    // Nuclei are dark, so 1 minus brightness makes them fire strongest
+    // The slide is white and the tissue dark, so 1 minus brightness makes the tissue fire strongest
     const gray = (n) => {
       const c = document.createElement("canvas");
       c.width = c.height = n;
@@ -2610,7 +2522,7 @@ const Net = safe("net", () => {
     tile = big;
     maps = { c1, p1, c2, p2, c3, p3 };
   };
-  // The case-study look: the tile in its own stain colours, the maps from dark navy through blue to near white
+  // The case-study look: the sample in its own stain colours, the maps from dark navy through blue to near white
   const STOPS = [[4, 7, 12], [13, 35, 56], [41, 151, 255], [214, 230, 255]];
   const ramp = new Uint8ClampedArray(256 * 3);
   for (let i = 0; i < 256; i++) {
@@ -2636,11 +2548,12 @@ const Net = safe("net", () => {
   const near = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     near.disconnect();
-    idle(() => { drawTile(); idle(() => { compute(); idle(paint); }); });
+    samples.src = "assets/work/isup-samples.webp";
+    samples.decode().then(() => idle(() => { drawTile(); idle(() => { compute(); idle(paint); }); }), () => {});
   }, { rootMargin: "300% 0px" });
   near.observe($("#net"));
 
-  // Illustrative softmax scores for one drawn tile of each grade, and what each grade means
+  // Illustrative softmax scores for one sample of each grade (not model output), and what each grade means
   const SCORES = [
     [0.994, 0.003, 0.0015, 0.0008, 0.0004, 0.0003],
     [0.004, 0.989, 0.004, 0.002, 0.0006, 0.0004],
@@ -2672,7 +2585,7 @@ const Net = safe("net", () => {
     });
     rows.forEach((li, i) => li.classList.toggle("top", i === top && score.k > 0.5));
   };
-  // Another tile: draw it, run the filters on it again (a few milliseconds at these sizes) and move the scores across
+  // Another sample: draw it, run the filters on it again (a few milliseconds at these sizes) and move the scores across
   tiles.forEach((b) => b.addEventListener("click", () => {
     const g = +b.dataset.g;
     if (g === grade) return;
@@ -2999,7 +2912,7 @@ const Case = safe("case", () => {
     if (after && MOTION && !instant) G.fromTo(wfItems, { x: -8 }, { x: 0, duration: 0.4, stagger: 0.12, ease: "power2.out", overwrite: true });
     wfN.textContent = after ? num(CAUGHT) : "0";
     wfL.textContent = after ? "claims held in weeks 7 – 12 until their auth number was in" : "claims held so far";
-    heatKey.textContent = after ? "Same color scale as weeks 5 – 6, so a cooler cell really is fewer denials." : sel ? "Pick another cell to compare." : "Darker means more denials. Pick a cell to see its claims.";
+    heatKey.textContent = after ? "Same color scale as weeks 5 – 6, so a dimmer cell really is fewer denials." : sel ? "Pick another cell to compare." : "Brighter means more denials. Pick a cell to see its claims.";
     // The query panel and the story
     const blue = v.g[BLUE][AUTH], blueB = B.g[BLUE][AUTH];
     if (sel) {
@@ -3157,14 +3070,15 @@ const Stroke = safe("stroke", () => {
     const dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const top = 30, avH = H - top - 4;
+    // On a phone the balanced view gets wider blocks, which leaves room for its two labels side by side
+    const narrow = W < 480, C = narrow ? 30 : 21, top = narrow ? 44 : 30, avH = H - top - 4;
     const block = (rows, total) => { const cell = Math.min(W / total, avH / rows); return { cell, ox: (W - total * cell) / 2, oy: top + (avH - rows * cell) / 2 }; };
     const at = (b, col0, cols, k) => [b.ox + (col0 + (k % cols) + 0.5) * b.cell, b.oy + (Math.floor(k / cols) + 0.5) * b.cell];
-    const g0 = block(Math.ceil(REAL / 46), 46), g1 = block(Math.ceil(NO / 38), 38 + 4 + 3), g2 = block(Math.ceil(NO / 21), 21 * 2 + 3);
+    const g0 = block(Math.ceil(REAL / 46), 46), g1 = block(Math.ceil(NO / 38), 38 + 4 + 3), g2 = block(Math.ceil(NO / C), C * 2 + 3);
     const L0 = [], L1 = [], L2 = [];
     for (let i = 0; i < N; i++) {
       const isYes = i < YES, isSyn = i >= REAL;
-      const balanced = isSyn ? at(g2, 24, 21, YES + (i - REAL)) : isYes ? at(g2, 24, 21, i) : at(g2, 0, 21, i - YES);
+      const balanced = isSyn ? at(g2, C + 3, C, YES + (i - REAL)) : isYes ? at(g2, C + 3, C, i) : at(g2, 0, C, i - YES);
       L2.push(balanced);
       if (isSyn) { L0.push(balanced); L1.push(balanced); continue; }
       L0.push(at(g0, 0, 46, perm[i]));
@@ -3175,7 +3089,9 @@ const Stroke = safe("stroke", () => {
     labels = [[], [],
       [[g1.ox, g1.oy - 12, "No stroke · 1,204", "left"], [g1.ox + 45 * g1.cell, g1.oy - 12, "Stroke · 74", "right"]],
       [[g1.ox, g1.oy - 12, "Correct · 1,204", "left"], [g1.ox + 45 * g1.cell, g1.oy - 12, "Missed · 74", "right"]],
-      [[g2.ox, g2.oy - 12, "No stroke · 1,204", "left"], [g2.ox + 45 * g2.cell, g2.oy - 12, "Stroke · 74 real + 1,130 synthetic", "right"]],
+      narrow
+        ? [[g2.ox, g2.oy - 28, "No stroke · 1,204", "left"], [g2.ox + (C + 3) * g2.cell, g2.oy - 28, "Stroke · 1,204", "left"], [g2.ox + (C + 3) * g2.cell, g2.oy - 12, "74 + 1,130 synthetic", "left"]]
+        : [[g2.ox, g2.oy - 12, "No stroke · 1,204", "left"], [g2.ox + 45 * g2.cell, g2.oy - 12, "Stroke · 74 real + 1,130 synthetic", "right"]],
     ];
   };
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -3245,14 +3161,14 @@ const Stroke = safe("stroke", () => {
 safe("skills", () => {
   const svg = $("#skillsSvg");
   if (!svg) return;
-  const P = [["School system", "#stack"], ["Dashboards", "#dash"], ["ProstadeNet", "#net"], ["Flutter apps", "#p-flutter"], ["Stroke ML", "#stroke"], ["Rampart", "#p-rampart"], ["DocPro Health (RCM)", "#claim"]];
+  const P = [["School system", "#stack"], ["Dashboards", "#dash"], ["Planner", "#p-planner"], ["ProstadeNet", "#net"], ["Stroke ML", "#stroke"], ["Flutter apps", "#p-flutter"], ["Rampart", "#p-rampart"], ["DocPro Health (RCM)", "#claim"]];
   const S = [
-    ["SQL & MySQL", [0, 1, 5]], ["PHP & Laravel", [0]], ["Retool", [1]], ["HTML, CSS & Tailwind", [0]],
-    ["Python", [2, 4]], ["TensorFlow & Keras", [2]], ["OpenCV", [2]], ["scikit-learn & pandas", [4]],
-    ["Flutter & Dart", [3]], ["REST APIs", [3]], ["Bash & Linux", [5]], ["Git & GitHub", [0, 3, 4, 5]],
-    ["CPT & ICD-10-CM coding", [6]], ["Claims, A/R & denials", [6]],
+    ["SQL & MySQL", [0, 1, 6]], ["PHP & Laravel", [0]], ["Retool", [1]], ["JavaScript", [2]], ["HTML, CSS & Tailwind", [0, 2]],
+    ["Python", [3, 4]], ["TensorFlow & Keras", [3]], ["OpenCV", [3]], ["scikit-learn & pandas", [4]],
+    ["Flutter & Dart", [5]], ["REST APIs", [5]], ["Bash & Linux", [6]], ["Git & GitHub", [0, 2, 4, 5, 6]],
+    ["CPT & ICD-10-CM coding", [7]], ["Claims, A/R & denials", [7]],
   ];
-  const sy = (i) => 30 + i * 37, py = (j) => 55 + j * 72;
+  const sy = (i) => 28 + i * 35, py = (j) => 50 + j * 64;
   const links = [], linkLayer = svgEl("g", {}, svg);
   S.forEach(([, ps], i) => ps.forEach((j) => {
     links.push({ path: svgEl("path", { class: "lnk", d: `M244 ${sy(i)} C370 ${sy(i)} 350 ${py(j)} 476 ${py(j)}`, pathLength: 1 }, linkLayer), s: i, p: j });
@@ -3327,9 +3243,9 @@ const XP = safe("xp", () => {
   };
   return {
     build() {
-      G.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list, start: "top 62%", end: "bottom 62%", scrub: 0.4 } });
+      G.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: list, start: "top 55%", end: "bottom 55%", scrub: 0.4 } });
       items.forEach((li, i) => ST.create({
-        trigger: li, start: "top 62%",
+        trigger: li, start: "top 55%",
         onEnter: () => { li.classList.add("is-lit"); countTo(i); },
         onLeaveBack: () => { li.classList.remove("is-lit"); countTo(Math.max(0, i - 1)); },
       }));
@@ -3376,25 +3292,7 @@ safe("scroll", () => {
   G.set("[data-xp]", { autoAlpha: 0, y: 26 });
   onEnter("[data-xp]", 8, (b) => G.to(b, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.09 }));
 
-  // Experience now sits above the pinned stories, so its scrubbed line is built first, in page order
-  if (XP) XP.build();
-
-  // Thesis, first: one tile through the network's layers
-  const netST = Net && Net.build();
-  if (Glow && netST) Glow.pins.net = netST;
-
-  // Thesis: pinned while the pillars rise. An empty timeline carries the trigger, so ScrollTrigger measures it once, with
-  // the rest in the refresh below; a bare ScrollTrigger.create measures the whole page the moment it is made
-  const tune = $("#tune");
-  const tuneST = G.timeline({ scrollTrigger: { trigger: tune, start: "top top", end: () => `+=${Math.round(innerHeight * 1.3)}`, pin: true, scrub: true, invalidateOnRefresh: true, onUpdate: (s) => Pillars && Pillars.set(s.progress) } }).scrollTrigger;
-  if (Glow) Glow.pins.tune = tuneST;
-
-  // Stroke dots and the school system's layers, pinned in page order between the thesis and the claim cycle
-  const strokeST = Stroke && Stroke.build();
-  if (Glow && strokeST) Glow.pins.stroke = strokeST;
-  const stackST = Stack && Stack.build();
-  if (Glow && stackST) Glow.pins.stack = stackST;
-
+  // Scroll scenes are built in page order: each pin adds the height of its story above the ones after it
   // Healthcare: a light runs once around the claim window, then the claim goes from front desk to paid
   $("#claim").classList.add("is-live");
   const trace = $("#cwTrace rect");
@@ -3411,14 +3309,34 @@ safe("scroll", () => {
   tl.to({}, { duration: 0.35 });
   if (Glow) Glow.pins.claim = tl.scrollTrigger;
 
+  // Experience: the scrubbed line down the timeline
+  if (XP) XP.build();
+
+  // Thesis, first: one image through the network's layers
+  const netST = Net && Net.build();
+  if (Glow && netST) Glow.pins.net = netST;
+
+  // Thesis: pinned while the pillars rise. An empty timeline carries the trigger, so ScrollTrigger measures it once, with
+  // the rest in the refresh below; a bare ScrollTrigger.create measures the whole page the moment it is made
+  const tune = $("#tune");
+  const tuneST = G.timeline({ scrollTrigger: { trigger: tune, start: "top top", end: () => `+=${Math.round(innerHeight * 1.3)}`, pin: true, scrub: true, invalidateOnRefresh: true, onUpdate: (s) => Pillars && Pillars.set(s.progress) } }).scrollTrigger;
+  if (Glow) Glow.pins.tune = tuneST;
+
+  // Stroke dots and the school system's layers
+  const strokeST = Stroke && Stroke.build();
+  if (Glow && strokeST) Glow.pins.stroke = strokeST;
+  const stackST = Stack && Stack.build();
+  if (Glow && stackST) Glow.pins.stack = stackST;
+
   // Nav highlight
+  // Every section is watched, so one without a link of its own clears the highlight; the tuning story is part of the thesis
   const links = $$(".nav__links a");
-  const secs = links.map((a) => $(a.getAttribute("href")));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    links.forEach((a, i) => a.classList.toggle("is-on", secs[i] === e.target));
+    const id = e.target.id === "tune" ? "net" : e.target.id;
+    links.forEach((a) => a.classList.toggle("is-on", a.hash === `#${id}`));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  [$("#top"), ...secs].forEach((s) => s && io.observe(s));
+  $$("main section").forEach((s) => io.observe(s));
 
   ST.addEventListener("refresh", () => { if (Glow) Glow.measure(); });
   ST.refresh();
@@ -3426,7 +3344,7 @@ safe("scroll", () => {
 
 /* ---------- Experience motion: the light spine with a beam charge ----------
    The glow behind the page runs down the timeline as its spine, pinched bright at the reading line. As each role reaches
-   that line, a beam shoots from its dot across the role, the role's lines charge up behind it, and the glow flares. */
+   that line, its dot lights, a beam shoots from the dot across the role, and the glow flares. */
 safe("xpmotion", () => {
   const tl = $(".tl"), list = $("#tlList");
   if (!tl || !list || !MOTION) return;
@@ -3436,11 +3354,11 @@ safe("xpmotion", () => {
   // The spine needs the glow; without WebGL the drawn line stays and the beams still run
   if (Glow) {
     const placeSpine = () => {
-      const r = rail.getBoundingClientRect();
-      Glow.spine(r.left + r.width / 2);
-      // Hold the spine across the whole timeline, not only around the middle of the section
-      const top = tl.getBoundingClientRect().top + window.scrollY;
-      Glow.pins.exp = { start: top - VH * 0.35, end: top + tl.offsetHeight - VH * 0.65 };
+      const r = rail.getBoundingClientRect(), y0 = window.scrollY;
+      Glow.spine(r.left + r.width / 2, r.top + y0, r.bottom + y0);
+      // Hold the spine from when the timeline's top reaches the bottom of the screen until its end has passed
+      const top = tl.getBoundingClientRect().top + y0;
+      Glow.pins.exp = { start: top - VH, end: top + tl.offsetHeight - VH * 0.65 };
       Glow.measure();
     };
     tl.classList.add("has-spine");
@@ -3456,20 +3374,39 @@ safe("xpmotion", () => {
     G.set(partsOf(li), { clipPath: "inset(0 100% 0 0)" });
     G.set(tagsOf(li), { opacity: 0 });
   });
-  // Each role fires once, as its top crosses the middle of the screen, where the spine is brightest
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    io.unobserve(e.target);
-    const li = e.target, b = $(".tl__beam", li);
-    if (Glow) Glow.flare();
+  // Each role fires once per line it crosses
+  const once = (bottom, fn) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { rootMargin: `0px 0px -${bottom}% 0px` });
+    roles.forEach((li) => io.observe(li));
+  };
+  // Its text wipes in as soon as it is on screen, so no part of the timeline on screen is blank
+  once(10, (li) => {
     G.timeline()
-      .fromTo(b, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.55, ease: "power3.out" })
-      .to(partsOf(li), { clipPath: "inset(0 0% 0 0)", duration: 0.7, stagger: 0.05, ease: "power2.out" }, 0.08)
-      .to(b, { opacity: 0, duration: 0.5 }, 0.6)
-      .to(tagsOf(li), { opacity: 1, duration: 0.3, stagger: 0.05 }, 0.5);
+      .to(partsOf(li), { clipPath: "inset(0 0% 0 0)", duration: 0.7, stagger: 0.05, ease: "power2.out" }, 0)
+      .to(tagsOf(li), { opacity: 1, duration: 0.3, stagger: 0.05 }, 0.4);
     $$("[data-count]", li).forEach((el) => countUp(el, 1.4));
-  }), { rootMargin: "0px 0px -45% 0px" });
-  roles.forEach((li) => io.observe(li));
+  });
+  // The beam shoots across it at the reading line, as its dot lights and the year changes
+  once(45, (li) => {
+    if (Glow) Glow.flare();
+    G.timeline().fromTo($(".tl__beam", li), { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }).to($(".tl__beam", li), { opacity: 0, duration: 0.5 }, 0.6);
+  });
+});
+
+/* ---------- Phone and tablet menu ---------- */
+safe("menu", () => {
+  const nav = $("#nav"), b = $("#menuBtn"), menu = $("#menu");
+  const isOpen = () => nav.classList.contains("is-open");
+  const set = (open) => {
+    if (!open && menu.contains(document.activeElement)) b.focus(); // the menu is about to hide: keep the keyboard's place
+    nav.classList.toggle("is-open", open);
+    b.setAttribute("aria-expanded", String(open));
+  };
+  b.addEventListener("click", () => set(!isOpen()));
+  // A choice closes it, and so do Escape and a press anywhere else
+  menu.addEventListener("click", (e) => { if (isOpen() && e.target.closest("a, button")) set(false); });
+  addEventListener("pointerdown", (e) => { if (isOpen() && !nav.contains(e.target)) set(false); });
+  addEventListener("keydown", (e) => { if (isOpen() && e.key === "Escape") set(false); });
 });
 
 /* ---------- Small live details ---------- */
@@ -3493,7 +3430,9 @@ safe("details", () => {
     perf.innerHTML = `This page: <b>${kb} KB</b> in <b>${res.length + 1}</b> requests, loaded in <b>${s} s</b>. Measured in your browser just now.`;
   }, 0));
   const status = $("#copyStatus");
+  $$('a[href*="drive.google.com"]').forEach((a) => a.addEventListener("click", () => track("cv-download", "CV download")));
   $("#copyEmail").addEventListener("click", () => {
+    track("email-copy", "Email copied");
     const text = $("#emailText").textContent.trim();
     const fallback = () => { const r = document.createRange(); r.selectNodeContents($("#emailText")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); status.textContent = "Selected, press Ctrl+C"; };
     try { navigator.clipboard.writeText(text).then(() => { status.textContent = "Copied"; }, fallback); } catch (e) { fallback(); }
@@ -3571,7 +3510,7 @@ safe("autoplay", () => {
     // visitor has taken over. A resize or a change in the page's height can move it too, so those are let through.
     if (lastY !== null && Math.abs(SY - lastY) > 2 && performance.now() - changedAt > 300) { stop(); return; }
     const s = plan[seg];
-    if (!s) { stop(); return; }
+    if (!s) { track("autoplay-finish", "Tour finished"); stop(); return; }
     if (s.next !== undefined) { plan = build(s.next, s.inside); seg = 0; t = 0; return; }
     t += dt;
     if (s.hold !== undefined) {
@@ -3590,6 +3529,7 @@ safe("autoplay", () => {
     // At the end, start again from the top; anywhere else, settle a smooth scroll that may still be running
     go(window.scrollY >= document.documentElement.scrollHeight - VH - 4 ? 0 : window.scrollY);
     plan = route(window.scrollY); seg = 0; t = 0; playing = true;
+    track("autoplay-start", "Autoplay started");
     loops.add(tick);
     EV.forEach((ev) => addEventListener(ev, userStop, { capture: true, passive: true }));
     if (ro) ro.observe(document.body);
@@ -3616,16 +3556,9 @@ runIntro();
 const settle = () => { if (ST) ST.refresh(); else if (Glow) Glow.measure(); };
 if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(settle);
 if (!ST) addEventListener("load", settle);
-// Upright serif: only the grade scores and the eligibility line use it, both far down the page. It loads once the fonts
-// the first screen needs are in, so it never competes with them (registered after settle, so settle runs first)
-if (window.FontFace && document.fonts) document.fonts.ready.then(() => {
-  const face = new FontFace("Instrument Serif", 'url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")', {
-    style: "normal", weight: "400", display: "swap",
-    unicodeRange: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
-  });
-  document.fonts.add(face);
-  face.load().catch(() => {});
-});
 </script>
+<!-- Visit counts: GoatCounter's count.v4.js (ISC), byte for byte their file, served from this site. No cookies and no
+     personal data; it loads after the page and sends one count per visit, plus the events the page script names -->
+<script data-goatcounter="https://futusmutus.goatcounter.com/count" async src="assets/js/count.v4.js" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 </body>
 </html>

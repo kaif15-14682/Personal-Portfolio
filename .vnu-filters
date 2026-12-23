@@ -1,2 +1,3 @@
-.*Property .(x|y|rx|ry). doesn.t exist.*
+.*Property .(x|y|rx|ry|container-type). doesn.t exist.*
 .*Attribute .pathLength. not allowed on element .*
+.*Unrecognized at-rule .@container.*
