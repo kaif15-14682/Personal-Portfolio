@@ -117,7 +117,7 @@ em .ch:last-child{padding-right:.06em}
 /* Hero */
 .hero{position:relative;padding-top:calc(var(--nav) + clamp(36px,9vh,110px));padding-bottom:clamp(80px,13vh,150px)}
 .hero,.sec,.contact{overflow-x:clip}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,72px);align-items:center}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,72px);align-items:center;align-content:center;min-height:min(455px,34.5vw)}
 .hero__copy{position:relative;min-width:0}
 /* A soft dark pool behind the copy, so the strands never fight the text */
 .hero__copy::before{content:"";position:absolute;inset:-14% -16% -16% -30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 80%,transparent),transparent);z-index:-1;pointer-events:none}
@@ -130,67 +130,38 @@ em .ch:last-child{padding-right:.06em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero__stack{margin-top:26px;color:var(--faint);font-size:12.5px;letter-spacing:.02em}
 
-/* Hero diagram: data in, my systems in the middle, results out */
-.flow-wrap{position:relative;min-width:0;justify-self:end;width:100%;max-width:610px}
-/* The card that opens beside a pointed-at card: what the lane does, and where a click goes */
-.flow__tip{position:absolute;z-index:6;width:min(272px,80%);padding:12px 14px 13px;border:1px solid rgb(var(--accent-rgb)/.45);border-radius:12px;background:var(--card-2);box-shadow:0 22px 50px -20px rgba(0,0,0,.9);pointer-events:none;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
-.flow__tip.is-on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--ease),visibility 0s}
-.flow__tip b{display:block;font:600 13.5px/1.3 var(--display);color:var(--fg)}
-.flow__tip span{display:block;margin-top:5px;color:var(--muted);font-size:13px;line-height:1.45}
-.flow__tip small{display:block;margin-top:9px;font:500 11.5px/1 var(--mono);color:var(--accent)}
-/* With a mouse the cards explain themselves on hover, so the caption is hidden; touch screens keep it */
-@media (hover:hover) and (pointer:fine){.flow__cap{display:none}}
-.flow{position:relative;width:100%;aspect-ratio:1.16;transform:perspective(1200px) rotateX(var(--fx,0deg)) rotateY(var(--fy,0deg));transform-style:preserve-3d;transition:transform .9s var(--ease)}
-.flow__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.wire{fill:none;stroke:var(--line-2);stroke-width:1.25}
-.wire-flow{fill:none;stroke:rgb(var(--accent-rgb)/.6);stroke-width:1.4;stroke-dasharray:2 9;stroke-linecap:round;animation:dash 1.1s linear infinite}
-.pkt{fill:var(--accent)}
-.pkt-glow{fill:rgb(var(--accent-rgb)/.22)}
-.flow .wire-flow,.flow .pkt,.flow .pkt-glow{opacity:0;transition:opacity .7s}
-.flow.wired .wire-flow,.flow.wired .pkt,.flow.wired .pkt-glow{opacity:1}
-@keyframes dash{to{stroke-dashoffset:-22}}
-.is-off .wire-flow,.is-off .caret,.is-off .run .ck{animation-play-state:paused}
-.in1{--x:14.5%;--y:17%}.in2{--x:14.5%;--y:50%}.in3{--x:14.5%;--y:83%}
-.out1{--x:85.5%;--y:17%}.out2{--x:85.5%;--y:50%}.out3{--x:85.5%;--y:83%}
-.node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) translateZ(28px);width:clamp(118px,27%,172px);padding:11px 13px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--card-2);box-shadow:0 18px 40px -18px rgba(0,0,0,.85);color:inherit;text-decoration:none;cursor:pointer;transition:border-color .35s,box-shadow .35s}
-.node:focus-visible{border-radius:12px}
-.node b{display:block;font:600 13.5px/1.2 var(--display);letter-spacing:-.01em;transition:color .35s}
-/* One lane at a time is lit: its two cards and its two wires; the others step back. GSAP owns the cards' opacity, so
-   the dimming is done with colour on the cards and opacity on the wire groups only */
-.flow .lane{transition:opacity .45s}
-.flow[data-on] .lane{opacity:.2}
-.flow[data-on="0"] .lane[data-l="0"],.flow[data-on="1"] .lane[data-l="1"],.flow[data-on="2"] .lane[data-l="2"]{opacity:1}
-.flow[data-on] .node b{color:var(--muted)}
-.flow[data-on="0"] .node[data-l="0"],.flow[data-on="1"] .node[data-l="1"],.flow[data-on="2"] .node[data-l="2"]{border-color:rgb(var(--accent-rgb)/.6);box-shadow:0 0 0 3px rgb(var(--accent-rgb)/.08),0 18px 40px -18px rgba(0,0,0,.85)}
-.flow[data-on="0"] .node[data-l="0"] b,.flow[data-on="1"] .node[data-l="1"] b,.flow[data-on="2"] .node[data-l="2"] b{color:var(--fg)}
-.flow__cols{position:absolute;inset:0;margin:0;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-shadow:0 0 10px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg);pointer-events:none}
-.flow__cols span{position:absolute;top:-6px;padding:6px 8px;border-radius:6px;background:color-mix(in srgb,var(--bg) 78%,transparent);translate:-50% 0;white-space:nowrap}
-.flow__cols span:nth-child(1){left:14.5%}.flow__cols span:nth-child(2){left:50%;top:calc(50% - 62px)}.flow__cols span:nth-child(3){left:85.5%}
-.flow__cap{max-width:34em;min-height:4.6em;margin:16px auto 0;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--muted);font-size:14px;line-height:1.5;text-align:center;text-wrap:pretty;text-shadow:0 0 12px var(--bg)}
-.flow__cap b{color:var(--fg);font-weight:600}
-.flow__cap a{color:var(--accent);font-weight:500;text-decoration:none;white-space:nowrap}
-.flow__cap a::after{content:" \2193"}
-.flow__cap a:hover{text-decoration:underline}
-.node small{display:block;margin-top:5px;font:500 11.5px/1.3 var(--mono);color:var(--muted)}
-.node .ok{font-family:inherit;font-style:normal;color:var(--good)}
-.node__k{display:block;margin-bottom:6px;font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-/* The middle of the diagram is a card like the six around it, as wide as its longest step so the wires keep room to
-   curve. It shows the pipeline at work: the step it is on, and how far through the run it is */
-.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(64px);width:max-content;padding:11px clamp(10px,1vw,14px) 12px;border:1px solid rgb(var(--accent-rgb)/.55);border-radius:12px;background:var(--card-2);box-shadow:0 0 0 4px rgb(var(--accent-rgb)/.07),0 24px 50px -24px rgba(0,0,0,.9)}
-.hub .node__k{display:flex;align-items:center;gap:7px;color:var(--accent)}
-.hub .dot{width:6px;height:6px}
-.hub__n{margin-left:auto;padding-left:5px;color:var(--faint)}
-/* The four steps share one cell, so the card keeps one size; each new step rises in as the last one leaves upward */
-.hub__steps{display:grid}
-.hub__steps b{grid-area:1/1;font:600 clamp(12px,1.05vw,13.5px)/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .35s var(--ease)}
-.hub__steps .is-on{opacity:1;transform:none}
-.hub__steps .is-out{transform:translateY(-6px)}
-.hub__bar{display:block;height:3px;margin-top:10px;border-radius:2px;background:var(--line-2);overflow:hidden}
-.hub__bar i{display:block;height:100%;background:var(--accent);transform:scaleX(.25);transform-origin:left}
-.hub-glow{position:absolute;left:50%;top:50%;width:48%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--accent-rgb)/.4),rgb(var(--accent-rgb)/.07) 60%,transparent);opacity:0;transition:opacity 1.2s;pointer-events:none}
-.is-lit .hub-glow{opacity:1}
-.mini-bars{display:flex;align-items:flex-end;gap:3px;height:22px;margin-top:8px}
-.mini-bars i{flex:1;height:100%;background:var(--accent);border-radius:2px 2px 0 0;transform-origin:bottom;transform:scaleY(var(--v,.5));transition:transform .9s var(--ease)}
+/* Labels on the ribbon. The ribbon pinches at #hub; each label's line runs level from its number to the ribbon, and the
+   script keeps its end there (--w, its length). Close to the top of the screen the ribbon crosses over the label, so a short
+   line fades out. Placing uses translate and scale, which leaves transform free for the motion */
+.flow{--n:clamp(30px,2.5vw,37px);position:relative;display:grid;gap:24px;place-self:end;width:100%;max-width:610px;padding-left:58%;pointer-events:none}
+#hub{margin-left:-19%}
+.lb{position:relative;display:block;color:var(--fg);text-decoration:none;text-shadow:0 0 14px var(--bg),0 0 5px var(--bg);pointer-events:auto;transition:opacity .25s}
+.lb b{display:block;width:max-content;font-size:var(--n);line-height:1;font-weight:600;letter-spacing:-.04em}
+.lb span{display:block;margin-top:6px;color:#c3d5cd;font-size:15px;line-height:1.4;text-wrap:balance}
+.lb b,.lb span{transition:opacity .5s,transform .7s var(--ease)}
+.lb::before,.lb::after{content:"";position:absolute;left:-14px;top:calc(var(--n)*.5);translate:calc(var(--w,0)*-1px);opacity:calc(var(--w,0)/24);transition:transform .6s var(--ease),background-color .2s,border-color .2s,opacity .8s}
+.lb::before{width:1px;height:1px;background:rgb(238 250 245/.62);scale:var(--w,0) 1;transform-origin:0 50%}
+.lb::after{width:13px;height:13px;margin:-6px;border:2.25px solid var(--fg);border-radius:50%;background:var(--bg)}
+.no-gl .lb::before,.no-gl .lb::after{opacity:0}
+.lb:focus-visible{outline:0}
+.lb:focus-visible b{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+/* What the label is about, on hover or focus. Touch screens have no hover: there a tap goes straight to the section */
+.lb small{display:none}
+@media (hover:hover) and (pointer:fine){
+  .lb:hover,.lb:focus-visible{z-index:1}
+  .flow:has(.lb:is(:hover,:focus-visible)) .lb:not(:hover,:focus-visible){opacity:.35}
+  .lb:hover::before,.lb:focus-visible::before{background:var(--accent)}
+  .lb:hover::after,.lb:focus-visible::after{border-color:var(--accent);transform:scale(1.4)}
+  .lb small{position:absolute;top:calc(var(--n) + 9px);left:-15px;right:-1px;display:block;padding:12px 14px 13px;border:1px solid rgb(var(--accent-rgb)/.45);border-radius:12px;background:#0c1411;box-shadow:0 22px 50px -20px rgba(0,0,0,.9);color:var(--muted);font-size:13.5px;line-height:1.45;text-shadow:none;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+  .lb:hover small,.lb:focus-visible small{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--ease),visibility 0s}
+  .lb em{display:block;margin-top:9px;color:var(--accent);font-style:normal;font-weight:600;font-size:13px}
+}
+/* In the intro each label lights as the light passes under it: the ring, then its line, then the words */
+.is-intro .flow:not(.is-lit) .lb::before{transform:scaleX(0)}
+.is-intro .flow:not(.is-lit) .lb::after{transform:scale(0)}
+.is-intro .flow:not(.is-lit) .lb :is(b,span){opacity:0;transform:translateX(-10px)}
+.is-intro .lb{--d:.2s}.is-intro .lb:nth-of-type(2){--d:.1s}.is-intro .lb:nth-of-type(3){--d:0s}
+.is-intro .lb::after{transition-delay:var(--d)}.is-intro .lb::before{transition-delay:calc(var(--d) + .1s)}.is-intro .lb :is(b,span){transition-delay:calc(var(--d) + .25s)}
 
 /* Sections */
 .sec{position:relative;padding-block:clamp(90px,15vh,170px)}
@@ -212,8 +183,6 @@ em .ch:last-child{padding-right:.06em}
 .shot{position:absolute;left:20px;top:20px;width:500px;max-width:none;height:auto;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 36px rgba(0,0,0,.6);transition:transform .6s var(--ease)}
 .card:hover .shot{transform:translateY(-4px)}
 .shot--nb{width:420px}
-.viz-photo .shot{inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
-.card:hover .viz-photo .shot{transform:scale(1.03)}
 .viz-phones{display:flex;justify-content:center;align-items:flex-start;gap:13px;padding-top:22px}
 .viz-phones .shot{position:static;flex:none;width:104px;border:4px solid #17211e;border-radius:17px;box-shadow:0 0 0 1px rgba(255,255,255,.17),0 16px 34px rgba(0,0,0,.6)}
 .viz-phones .shot:nth-child(even){margin-top:18px}
@@ -251,6 +220,7 @@ em .ch:last-child{padding-right:.06em}
   .card--wide .viz-phones .shot{width:148px;border-width:5px;border-radius:23px}
 }
 .caret{display:inline-block;width:7px;height:13px;margin-left:2px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.is-off .caret,.is-off .run .ck{animation-play-state:paused}
 @keyframes blink{50%{opacity:0}}
 
 /* Thesis: the ten tuning steps as pillars */
@@ -335,7 +305,7 @@ em .ch:last-child{padding-right:.06em}
 .cw__era div:nth-child(3) dt::before{background:var(--accent)}
 .cw__era dd{margin:2px 0 0;font:600 14px/1.2 var(--mono);color:var(--fg)}
 
-/* Thesis: one biopsy image through the network's layers (simplified) */
+/* Thesis: one histopathological image through the network's layers (simplified) */
 .net{--map:41 151 255}
 .net__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:12px clamp(24px,4vw,64px);align-items:end}
 .net__head .sec-sub{margin-top:0}
@@ -625,7 +595,7 @@ em .ch:last-child{padding-right:.06em}
 
 @media (max-width:1020px){
   .hero__grid,.tune__grid{grid-template-columns:minmax(0,1fr)}
-  .flow-wrap{justify-self:center}
+  .flow{justify-self:center;padding-top:130px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cnn{padding-top:30px}
   .case__trend,.case__heat,.case__sql,.case__wf{grid-column:1 / -1}
@@ -672,13 +642,8 @@ em .ch:last-child{padding-right:.06em}
   /* The ribbon is as wide as the text here, so the copy gets a dark band across the screen instead of a pool */
   .sec-head{position:relative}
   .hero__copy::before,.sec-head::before{content:"";position:absolute;inset:-40px calc(-1 * var(--gr)) -40px calc(-1 * var(--gl));background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 80%,transparent) 48px calc(100% - 48px),transparent);z-index:-1;pointer-events:none}
-  .flow{aspect-ratio:.95}
-  .in1{--x:17%;--y:12%}.in2{--x:50%;--y:12%}.in3{--x:83%;--y:12%}
-  .out1{--x:17%;--y:88%}.out2{--x:50%;--y:88%}.out3{--x:83%;--y:88%}
-  .node{width:31%;padding:9px 9px 10px}
-  .node b{font-size:12px}.node small{font-size:10px}.node__k{display:none}
-  .mini-bars,.flow__cols{display:none}
-  .flow__cap{min-height:calc(6em + 16px);margin-top:10px;font-size:13.5px}
+  .flow{padding-top:96px}
+  .lb span{font-size:14.5px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .case__steps{gap:6px}
   .case__steps button{grid-template-columns:minmax(0,1fr);padding:10px 12px}
@@ -722,6 +687,11 @@ em .ch:last-child{padding-right:.06em}
    the stage keeps its height when the browser's bars slide away. */
 @container (max-width:640px) and (max-height:780px){.health__copy .duo{display:none}}
 @container (max-width:640px) and (max-height:705px){.cw__route{display:none}.cw__sec{padding-block:10px}.cw__bar{padding-block:7px}}
+/* A little taller, such as a 1080p screen at 125% scaling (about 730px): closer rows keep the figures under the steps on screen */
+@media (min-height:720.02px) and (max-height:820px) and (min-width:1021px){
+  .health__copy .steps,.story-copy .steps{margin-top:12px}
+  .health__copy .steps li,.story-copy .steps li{padding-block:3px}
+}
 @media (max-height:720px) and (min-width:1021px){
   .tune .sec-sub,.health__copy .sec-sub,.net__head .sec-sub{display:none}
   .tune__viz{height:min(70vh,600px)}
@@ -818,22 +788,12 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
         </div>
         <p class="hero__stack mono">SQL · Retool · Python · TensorFlow · Laravel · Flutter · Bash</p>
       </div>
-      <div class="flow-wrap">
-        <!-- Three lanes, each a source, a step and a result that link to the section where it is shown in full -->
-        <div class="flow" id="flow" role="group" aria-label="Three things I build, shown with sample data. Each one links to the part of this page where it runs in full.">
-          <svg class="flow__svg" id="flowSvg" aria-hidden="true"></svg>
-          <i class="hub-glow" aria-hidden="true"></i>
-          <p class="flow__cols" aria-hidden="true"><span>Data in</span><span>What I do</span><span>Result</span></p>
-          <a class="node in1" data-side="in" data-l="0" href="#dash"><span class="node__k">Source</span><b>claims.sql</b><small><span id="rowTick">1,204</span> rows</small><span class="sr">, becomes a live dashboard. Go to the dashboards.</span></a>
-          <a class="node in2" data-side="in" data-l="1" href="#net"><span class="node__k">Source</span><b>slides/</b><small>53,080 images</small><span class="sr">, becomes an ISUP grade. Go to the thesis.</span></a>
-          <a class="node in3" data-side="in" data-l="2" href="#claim"><span class="node__k">Source</span><b>visits.csv</b><small>312 visits</small><span class="sr">, become paid claims. Go to the claim cycle.</span></a>
-          <div class="hub" id="hub" aria-hidden="true"><span class="node__k"><i class="dot"></i>Running<span class="hub__n" id="hubN">1/3</span></span><span class="hub__steps"><b class="is-on">Joining claims</b><b>Training model</b><b>Coding a claim</b></span><span class="hub__bar"><i></i></span></div>
-          <a class="node out1" data-side="out" data-l="0" href="#dash"><span class="node__k">Retool</span><b>Live dashboard</b><span class="mini-bars" id="miniBars"><i style="--v:.5"></i><i style="--v:.7"></i><i style="--v:.42"></i><i style="--v:.85"></i><i style="--v:.6"></i><i style="--v:.95"></i><i style="--v:.68"></i></span><span class="sr">, Go to the dashboards.</span></a>
-          <a class="node out2" data-side="out" data-l="1" href="#net"><span class="node__k">ProstadeNet</span><b>ISUP grade 3</b><small>confidence 0.99</small><span class="sr">, Go to the thesis.</span></a>
-          <a class="node out3" data-side="out" data-l="2" href="#claim"><span class="node__k">Revenue cycle</span><b>Claim 20418</b><small><em class="ok">Paid</em> · $99.20</small><span class="sr">, Go to the claim cycle.</span></a>
-        </div>
-        <p class="flow__cap" id="flowCap"><b>claims.sql → Live dashboard.</b> <span>SQL joins and cleans the claim rows, then Retool turns them into the dashboard an operations team checks every morning.</span> <a href="#dash">See the dashboard</a></p>
-        <div class="flow__tip" id="flowTip" aria-hidden="true"><b></b><span></span><small></small></div>
+      <!-- Three labels on the ribbon: each runs a level line out to it, and links to the section it talks about -->
+      <div class="flow" id="flow" role="group" aria-label="Three things I work on. Each one links to its part of this page.">
+        <i id="hub" aria-hidden="true"></i>
+        <a class="lb" href="#dash"><b>50+</b> <span>dashboards built in Retool</span><small aria-hidden="true">SQL joins and cleans the claim rows, then Retool turns them into the dashboard an operations team checks every morning.<em>Click to see the dashboard ↓</em></small></a>
+        <a class="lb" href="#net"><b>53,080</b> <span>histopathological images in my thesis</span><small aria-hidden="true">53,080 histopathological images went into ProstadeNet, my thesis CNN. It grades each one from 0 to 5, at 99.83% test accuracy.<em>Click to watch it grade one ↓</em></small></a>
+        <a class="lb" href="#claim"><b>6</b> <span>steps to a paid claim</span><small aria-hidden="true">A patient visit becomes a coded claim. If the payer denies it, I find the error, fix it and send it again until it's paid.<em>Click to follow one claim ↓</em></small></a>
       </div>
     </div>
   </section>
@@ -864,11 +824,11 @@ html{scrollbar-color:color-mix(in srgb,var(--fg) 20%,transparent) var(--bg)}
           </div>
         </div></article>
         <article class="card" data-cat="ml"><div class="card__in">
-          <div class="card__viz viz-photo"><img class="shot" src="assets/work/tissue.webp" width="400" height="225" loading="lazy" decoding="async" alt="Prostate cancer tissue under a microscope, stained purple and pink"></div>
+          <div class="card__viz"><img class="shot shot--nb" src="assets/work/tissue.webp" width="420" height="236" loading="lazy" decoding="async" alt="Prostate cancer tissue under a microscope, stained purple and pink"></div>
           <div class="card__body">
             <p class="card__tag"><span>TensorFlow · OpenCV</span><span>2025</span></p>
             <h3 class="card__title">ProstadeNet</h3>
-            <p class="card__desc">My thesis: a convolutional neural network that grades prostate cancer from biopsy images. It outperformed all five pretrained models I tested it against.</p>
+            <p class="card__desc">My thesis: a convolutional neural network that grades prostate cancer from histopathological images. It outperformed all five pretrained models I tested it against.</p>
             <p class="card__fact"><b data-count="99.83" data-suf="%">99.83%</b> test accuracy across six grades</p>
             <p class="card__links"><a href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>How it works<span class="sr">: ProstadeNet</span></a></p>
           </div>
@@ -1076,12 +1036,12 @@ visits_1127.csv          <span class="g">loaded</span>   312 rows
               <h3 class="tl__role">Machine Learning Researcher</h3>
               <p class="tl__org">Daffodil International University · BSc thesis</p>
               <ul class="tl__pts">
-                <li>Designed and trained ProstadeNet, a CNN that sorts prostate biopsy images into six ISUP grades: <b data-count="99.83" data-suf="%">99.83%</b> test accuracy and a <b data-count="99.69" data-suf="%">99.69%</b> F1-score.</li>
+                <li>Designed and trained ProstadeNet, a CNN that sorts prostate histopathological images into six ISUP grades: <b data-count="99.83" data-suf="%">99.83%</b> test accuracy and a <b data-count="99.69" data-suf="%">99.69%</b> F1-score.</li>
                 <li>Cleaned <b data-count="10616">10,616</b> images with OpenCV (median filter, morphological opening, CLAHE) and augmented them to <b data-count="53080">53,080</b>.</li>
                 <li>Tuned the model in a ten-step ablation study, checked it with 5-fold cross-validation, and outperformed all five pretrained models in the benchmark.</li>
               </ul>
               <ul class="tl__tags"><li>TensorFlow</li><li>Python</li><li>OpenCV</li><li>Model benchmarking</li></ul>
-              <a class="tl__more" href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Follow a biopsy image through it</a>
+              <a class="tl__more" href="#net"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10m-4-4 4 4 4-4"/></svg>Follow a histopathological image through it</a>
             </li>
             <li class="tl__item" data-year="2024" data-label="Sales">
               <p class="tl__when">Apr – Jun 2024</p>
@@ -1176,7 +1136,7 @@ visits_1127.csv          <span class="g">loaded</span>   312 rows
             <p class="eyebrow">Thesis · ProstadeNet</p>
             <h2 class="h2" id="net-title" data-split>From slide <em>to grade.</em></h2>
           </div>
-          <p class="sec-sub">One biopsy image passes through a simplified version of the network. The convolutions run live in your browser, then six example scores settle on a grade.</p>
+          <p class="sec-sub">One histopathological image passes through a simplified version of the network. The convolutions run live in your browser, then six example scores settle on a grade.</p>
         </div>
         <div class="net__stage">
           <div class="cnn" id="cnn" role="img" aria-label="Simplified diagram of ProstadeNet: an input image, three convolution and max-pooling blocks with 32, 64 and 128 filters, a dense layer, and a softmax over six ISUP grades."></div>
@@ -1199,7 +1159,7 @@ visits_1127.csv          <span class="g">loaded</span>   312 rows
         </div>
         <div class="net__foot">
           <ol class="steps steps--row" id="netSteps">
-            <li><b>Image in</b><span>A 224 × 224 biopsy image</span></li>
+            <li><b>Image in</b><span>A 224 × 224 histopathological image</span></li>
             <li><b>Conv 32 + pool</b><span>Small filters respond to edges and nuclei</span></li>
             <li><b>Conv 64 + pool</b><span>Each block halves the maps and looks wider</span></li>
             <li><b>Conv 128 + pool</b><span>Deeper filters respond to larger structures</span></li>
@@ -1241,7 +1201,7 @@ visits_1127.csv          <span class="g">loaded</span>   312 rows
       </header>
       <div class="nums__grid">
         <div class="num" data-num><b data-count="99.83" data-suf="%">99.83%</b><p>test accuracy for ProstadeNet across six ISUP grades</p><div class="meter" aria-hidden="true"><i class="f" style="flex:99.83"></i><i style="flex:.6"></i></div><p class="meter__key">of the test set graded correctly</p></div>
-        <div class="num" data-num><b data-count="53080">53,080</b><p>biopsy images after augmentation</p><div class="meter" aria-hidden="true"><i class="f" style="flex:10616"></i><i class="h" style="flex:42464"></i></div><p class="meter__key">10,616 originals, four augmented copies of each</p></div>
+        <div class="num" data-num><b data-count="53080">53,080</b><p>histopathological images after augmentation</p><div class="meter" aria-hidden="true"><i class="f" style="flex:10616"></i><i class="h" style="flex:42464"></i></div><p class="meter__key">10,616 originals, four augmented copies of each</p></div>
         <div class="num" data-num><b data-count="5110">5,110</b><p>patient records in the stroke study</p><div class="meter" aria-hidden="true"><i class="f" style="flex:1278"></i><i style="flex:3832"></i></div><p class="meter__key">1,278 held out for testing</p></div>
         <div class="num" data-num><b data-count="6">6</b><p>ISUP grades the network tells apart</p><div class="meter" aria-hidden="true"><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i><i class="f" style="flex:1"></i></div><p class="meter__key">grades 0 to 5</p></div>
       </div>
@@ -1336,7 +1296,7 @@ visits_1127.csv          <span class="g">loaded</span>   312 rows
 
 <footer class="foot">
   <div class="wrap foot__in mono"><span>© 2026 Sheikh Kaif · Dhaka, Bangladesh</span><span class="foot__perf" id="perf"></span>
-    <p class="foot__credits">Microscope photo: <a href="https://commons.wikimedia.org/wiki/File:Prostate_cancer_(1).jpg" target="_blank" rel="noopener">National Cancer Institute</a>, public domain. Biopsy samples, cropped: <a href="https://panda.grand-challenge.org/data/" target="_blank" rel="noopener">PANDA challenge</a> (Bulten et al., Nature Medicine, 2022), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p></div>
+    <p class="foot__credits">Microscope photo: <a href="https://commons.wikimedia.org/wiki/File:Prostate_cancer_(1).jpg" target="_blank" rel="noopener">National Cancer Institute</a>, public domain. Histopathological images, cropped: <a href="https://panda.grand-challenge.org/data/" target="_blank" rel="noopener">PANDA challenge</a> (Bulten et al., Nature Medicine, 2022), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p></div>
 </footer>
 
 <!-- GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13 (MIT, assets/js/LICENSE-Lenis.txt), byte for byte the CDN files
@@ -1564,7 +1524,7 @@ const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255
 
 /* ---------- The glow: a bundle of light strands in 3D, behind the whole page ----------
    Every strand follows one Catmull-Rom curve through six points, offset across a twisting ribbon. The six points come from a
-   pose for each section, blended as you scroll. In the intro the strands pinch together at the hub tile and fan out from it. */
+   pose for each section, blended as you scroll. In the intro the strands pinch together at #hub, beside the hero's labels. */
 const Glow = safe("glow", () => {
   const canvas = $("#glow");
   const noGL = () => { root.classList.add("no-gl"); canvas.remove(); return null; };
@@ -1577,7 +1537,7 @@ const Glow = safe("glow", () => {
   if (/swiftshader|llvmpipe|softpipe|basic render/i.test(renderer)) return noGL();
   const small = Math.min(innerWidth, innerHeight) < 700;
   let pr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
-  const cam = [0, 0, 10], mv = new Float32Array(16);
+  const cam = [0, 0, 10], mv = M4.lookAt(cam, [0, 0, 0]);
   let proj = M4.perspective(40, innerWidth / innerHeight, 0.1, 100), bg = [0, 0, 0];
   const HH = Math.tan((20 * Math.PI) / 180) * 10;
   let HW = HH * (innerWidth / innerHeight);
@@ -1751,7 +1711,7 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   };
 
   // One pose per section: six points (x and y as a share of the half screen, z in world units), ribbon width, depth,
-  // twist, how tightly it pinches, where along the curve, and brightness. The hero's fourth point follows the hub tile.
+  // twist, how tightly it pinches, where along the curve, and brightness. The hero's fourth point follows #hub.
   // Every pose runs left to right or bottom to top. Blending two that run opposite ways would fold the ribbon through
   // itself and tie it in a bright knot between the sections.
   const STATES = {
@@ -1781,10 +1741,11 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   };
 
   const hub = $("#hub");
-  let hubDoc = { x: innerWidth * 0.73, y: innerHeight * 0.48 }, anchors = [];
+  let hubDoc = { x: innerWidth * 0.73, y: innerHeight * 0.48 }, anchors = [], CW = innerWidth;
   const pins = {};
   const measure = () => {
     if (hub) hubDoc = docPos(hub);
+    CW = canvas.clientWidth || VW; // a scrollbar makes the canvas narrower than the window
     const y0 = window.scrollY, vh = innerHeight, maxY = Math.max(1, document.documentElement.scrollHeight - vh);
     anchors = $$("[data-glow]").map((sec) => {
       const name = sec.dataset.glow, st = pins[name];
@@ -1843,13 +1804,15 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
     if (lite && MOTION && acc < 1 / 31 && now - movedAt > 0.5 && now - lastMove > 1.4 && !G.isTweening(U.uReveal) && !G.isTweening(U.uFlash)) return;
     dt = acc; acc = 0;
     // On tall phone screens the poses keep their desktop width, so only the calm middle of each curve is on screen.
-    // The hub point is converted with the real screen width so the pinch still lands on the tile.
+    // The hub point is converted with the real screen width so the pinch still lands on it.
     const XS = Math.max(HW, HH);
     STATES.hero.p[3][0] = (((hubDoc.x / VW) * 2 - 1) * HW) / XS;
     STATES.hero.p[3][1] = Math.max(-0.7, 1 - ((hubDoc.y - y) / VH) * 2); // on phones the hub starts below the screen
     // The point before the hub stays behind and below it: on narrow screens the hub is in the middle, and the curve would coil to reach it
     STATES.hero.p[2][0] = Math.min(0.06, STATES.hero.p[3][0] - 0.36);
     STATES.hero.p[2][1] = Math.min(-0.64, STATES.hero.p[3][1] - 0.34);
+    // The point after it stays above it, so the ribbon keeps climbing as the page scrolls and never dips behind the labels
+    STATES.hero.p[4][1] = Math.max(0.62, STATES.hero.p[3][1] + 0.5);
     if (line) aimSpine(y);
     pick(y);
     const k = MOTION ? 1 - Math.exp(-dt * 8) : 1, P = U.uP.value;
@@ -1925,7 +1888,27 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   };
   // A brief flare of the whole glow, for moments where the light should react
   const flare = () => { if (MOTION) G.fromTo(U.uFlash, { value: 1.6 }, { value: 1, duration: 0.9, ease: "power2.out" }); };
-  return { ignite, reset, flow, measure, pins, spine, flare };
+  // Where the middle of the ribbon crosses a height on the screen, for the lines of the hero's labels: the shader's curve,
+  // mouse pull and camera. The ribbon only climbs from left to right there, so halving the range finds the spot.
+  const xAt = (sy) => {
+    const P = U.uP.value, M = U.uMouse.value;
+    let a = 0.1, b = 0.95, sx = 0;
+    for (let n = 0; n < 12; n++) {
+      const t = (a + b) / 2, i = Math.floor(t * 5), f = t * 5 - i;
+      const at = (k) => {
+        const q = i * 3 + k, p1 = P[q], p2 = P[q + 3], p0 = i ? P[q - 3] : 2 * p1 - p2, p3 = i < 4 ? P[q + 6] : 2 * p2 - p1;
+        return p1 + 0.5 * f * (p2 - p0 + f * (2 * p0 - 5 * p1 + 4 * p2 - p3 + f * (3 * (p1 - p2) + p3 - p0)));
+      };
+      let x = at(0), y = at(1);
+      const z = at(2), dx = M[0] - x, dy = M[1] - y, k = U.uMouseAmt.value * 0.28 * Math.exp(-0.45 * (dx * dx + dy * dy));
+      x += dx * k; y += dy * k;
+      const w = -(mv[2] * x + mv[6] * y + mv[10] * z + mv[14]);
+      sx = ((1 + (proj[0] * (mv[0] * x + mv[8] * z + mv[12])) / w) * CW) / 2;
+      if (((1 - (proj[5] * (mv[1] * x + mv[5] * y + mv[9] * z + mv[13])) / w) * VH) / 2 > sy) a = t; else b = t;
+    }
+    return sx;
+  };
+  return { ignite, reset, flow, measure, pins, spine, flare, xAt };
 });
 
 /* ---------- Thesis: eleven glass pillars, one per tuning step, that rise as you scroll ---------- */
@@ -2131,185 +2114,44 @@ const Pillars = (() => {
   };
 })();
 
-/* ---------- Hero diagram: wires, packets and a slow live feed ---------- */
+/* ---------- Hero labels: each line runs level to the ribbon, and its end stays there while the ribbon moves ---------- */
 const Flow = safe("flow", () => {
-  const box = $("#flow"), svg = $("#flowSvg"), hub = $("#hub"), nodes = $$(".node", box);
-  let bases = [];
-  const build = () => {
-    svg.innerHTML = "";
-    const W = box.offsetWidth, H = box.offsetHeight;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    // The hub is a card, wider than tall: side wires end at its side edges, stacked wires at its top and bottom edges
-    const hx = hub.offsetLeft, hy = hub.offsetTop, hr = hub.offsetWidth / 2, hry = hub.offsetHeight / 2;
-    const vertical = Math.abs(nodes[1].offsetLeft - hx) < W * 0.1;
-    bases = nodes.map((n, i) => {
-      const inSide = n.dataset.side === "in", nx = n.offsetLeft, ny = n.offsetTop, nw = n.offsetWidth / 2, nh = n.offsetHeight / 2;
-      let d;
-      if (!vertical) {
-        const x1 = inSide ? nx + nw : hx + hr, y1 = inSide ? ny : hy, x2 = inSide ? hx - hr : nx - nw, y2 = inSide ? hy : ny, m = (x1 + x2) / 2;
-        d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
-      } else {
-        const x1 = inSide ? nx : hx, y1 = inSide ? ny + nh : hy + hry, x2 = inSide ? hx : nx, y2 = inSide ? hy - hry : ny - nh, m = (y1 + y2) / 2;
-        d = `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;
-      }
-      // Each card's wire, its moving dashes and its packets share a group, so a lane can be lit or dimmed as one
-      const g = svgEl("g", { class: "lane", "data-l": n.dataset.l }, svg);
-      const base = svgEl("path", { d, class: "wire", pathLength: 1 }, g);
-      svgEl("path", { d, class: "wire-flow", id: `fw${i}` }, g);
-      [["pkt-glow", 7], ["pkt", 2.6]].forEach(([cls, rad]) => {
-        const c = svgEl("circle", { r: rad, class: cls }, g);
-        const am = svgEl("animateMotion", { dur: `${2.2 + i * 0.25}s`, repeatCount: "indefinite", begin: `${(-i * 0.37).toFixed(2)}s` }, c);
-        svgEl("mpath", { href: `#fw${i}` }, am);
-      });
-      return base;
-    });
-    if (box.classList.contains("wired")) bases.forEach((b) => { b.style.strokeDasharray = "1 1"; b.style.strokeDashoffset = "0"; });
-  };
-  build();
-  let t = 0;
-  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(build, 150); });
-  if (document.fonts) document.fonts.ready.then(build);
-
-  const rows = $("#rowTick"), bars = $$("#miniBars i");
-  let n = 1204, timer = 0;
-  // One lane at a time: the middle card shows its step, its two cards and wires light up, and the caption under the
-  // diagram says what happens there. The lanes take turns every few seconds; pointing at or focusing a card holds its lane.
-  const LANES = [
-    { t: "claims.sql → Live dashboard.", d: "SQL joins and cleans the claim rows, then Retool turns them into the dashboard an operations team checks every morning.", a: "See the dashboard", h: "#dash" },
-    { t: "slides/ → ISUP grade.", d: "53,080 biopsy images went into ProstadeNet, my thesis CNN. It grades each one from 0 to 5, at 99.83% test accuracy.", a: "Watch it grade one", h: "#net" },
-    { t: "visits.csv → Paid claim.", d: "A patient visit becomes a coded claim. If the payer denies it, I find the error, fix it and send it again until it's paid.", a: "Follow one claim", h: "#claim" },
-  ];
-  const PERIOD = 3600;
-  const steps = $$(".hub__steps b", hub), stepN = $("#hubN"), fill = $(".hub__bar i", hub);
-  const cap = $("#flowCap"), capT = $("b", cap), capD = $("span", cap), capA = $("a", cap);
-  let si = 0, stepTimer = 0, visible = false, held = false, resume = 0;
-  const run = (i, timed) => {
-    if (i !== si) {
-      steps[si].classList.replace("is-on", "is-out");
-      steps[i].classList.remove("is-out");
-      steps[i].classList.add("is-on");
-    }
-    si = i;
-    box.dataset.on = i;
-    stepN.textContent = `${i + 1}/${steps.length}`;
-    // The bar fills a third per lane while the lanes take turns, and sits full on a lane that is being held
-    const to = `scaleX(${(i + 1) / steps.length})`;
-    fill.animate(timed ? [{ transform: `scaleX(${i / steps.length})` }, { transform: to }] : [{ transform: to }], { duration: timed ? PERIOD : 1, fill: "forwards" });
-    const L = LANES[i];
-    if (capT.textContent !== L.t) {
-      capT.textContent = L.t; capD.textContent = L.d; capA.textContent = L.a; capA.setAttribute("href", L.h);
-      // A slide, not a fade, so the text never passes through a low-contrast moment
-      if (MOTION) cap.animate([{ transform: "translateY(5px)" }, { transform: "none" }], { duration: 380, easing: "ease-out" });
-    }
-  };
-  const live = () => {
-    n += 1 + ((Math.random() * 3) | 0);
-    rows.textContent = n.toLocaleString("en-US");
-    bars.forEach((b) => b.style.setProperty("--v", (0.3 + Math.random() * 0.7).toFixed(2)));
-  };
-  const cycle = () => {
-    clearInterval(stepTimer); stepTimer = 0;
-    if (!MOTION || !visible || held) return;
-    run(si, true);
-    stepTimer = setInterval(() => run((si + 1) % steps.length, true), PERIOD);
-  };
-  // Pointing at a card (or focusing it) opens a small card beside it that says what the lane does; clicking goes there.
-  // Left-column cards open it to the right of their left edge, right-column cards to the left of their right edge,
-  // and the bottom row opens it upward, so it always stays inside the diagram's column.
-  const tip = $("#flowTip"), wrap = box.parentElement, tipT = $("b", tip), tipD = $("span", tip), tipA = $("small", tip);
-  const showTip = (el) => {
-    const L = LANES[+el.dataset.l], w = wrap.getBoundingClientRect(), r = el.getBoundingClientRect();
-    const fromLeft = el.dataset.side === "in", up = el.classList.contains("in3") || el.classList.contains("out3");
-    tipT.textContent = L.t; tipD.textContent = L.d; tipA.textContent = `Click to ${L.a.toLowerCase()} ↓`;
-    tip.style.left = fromLeft ? `${(r.left - w.left).toFixed(0)}px` : "auto";
-    tip.style.right = fromLeft ? "auto" : `${(w.right - r.right).toFixed(0)}px`;
-    tip.style.top = up ? "auto" : `${(r.bottom - w.top + 10).toFixed(0)}px`;
-    tip.style.bottom = up ? `${(w.bottom - r.top + 10).toFixed(0)}px` : "auto";
-    tip.classList.add("is-on");
-  };
-  const hideTip = () => tip.classList.remove("is-on");
-  nodes.forEach((el) => {
-    const hold = () => { held = true; clearTimeout(resume); clearInterval(stepTimer); stepTimer = 0; run(+el.dataset.l, false); showTip(el); };
-    const let_go = () => {
-      held = false;
-      hideTip();
-      clearTimeout(resume);
-      if (!MOTION) { delete box.dataset.on; return; }
-      resume = setTimeout(cycle, 2200);
-    };
-    el.addEventListener("pointerenter", hold);
-    el.addEventListener("focus", hold);
-    el.addEventListener("pointerleave", let_go);
-    el.addEventListener("blur", let_go);
-    el.addEventListener("click", hideTip);
-  });
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    box.classList.toggle("is-off", !visible);
-    if (visible && MOTION) {
-      if (!timer) timer = setInterval(live, 1700);
-      if (!stepTimer) cycle();
-      if (svg.unpauseAnimations) svg.unpauseAnimations();
-    } else { clearInterval(timer); clearInterval(stepTimer); timer = 0; stepTimer = 0; if (svg.pauseAnimations) svg.pauseAnimations(); }
-  }).observe(box);
-
-  if (FINE && MOTION) {
-    const hero = $(".hero");
-    let raf = 0, ex = 0, ey = 0;
-    hero.addEventListener("pointermove", (e) => {
-      ex = e.clientX; ey = e.clientY;
-      if (!raf) raf = requestAnimationFrame(() => {
-        raf = 0;
-        box.style.setProperty("--fy", `${((ex / innerWidth) - 0.5) * 12}deg`);
-        box.style.setProperty("--fx", `${(0.5 - ey / innerHeight) * 9}deg`);
-      });
-    });
-    hero.addEventListener("pointerleave", () => { box.style.setProperty("--fx", "0deg"); box.style.setProperty("--fy", "0deg"); });
-  }
-  return { bases: () => bases, box, nodes, hub };
+  const box = $("#flow"), marks = $$(".lb", box).map((el) => ({ el }));
+  // Where each line starts on the page. Read here and never in the frame loop, where it could force a layout
+  const measure = () => marks.forEach((m) => { const p = docPos(m.el); m.x = p.x - 14; m.y = p.y + m.el.firstElementChild.offsetHeight / 2; });
+  new ResizeObserver(measure).observe($(".hero")); // any change of width or height, and once at the start
+  if (document.fonts) document.fonts.ready.then(measure);
+  if (Glow) loops.add(() => marks.forEach((m) => {
+    const y = m.y - SY;
+    if (!(y > -40 && y < VH + 40)) return;
+    const w = Math.max(0, m.x - Glow.xAt(y)).toFixed(1);
+    if (w !== m.w) m.el.style.setProperty("--w", m.w = w);
+  }));
+  return { box };
 });
 
-/* ---------- Intro: a line of light runs in from the left, lights the hub as it passes, and runs out the other side ---------- */
+/* ---------- Intro: a line of light runs in from the left, lights the labels as it passes, and runs out the other side ---------- */
 // Only split when the letters animate: still, the headline stays plain text with the font's own spacing
 const h1Chars = MOTION ? split($("#hero-title")) : [];
-const heroBits = () => [$("#nav"), $(".hero .pill"), ...$$(".hero .lede, .hero .cta, .hero .hero__stack"), $(".flow__cols"), $("#flowCap")];
-const sideOf = (s) => Flow.nodes.filter((n) => n.dataset.side === s);
+const heroBits = () => [$("#nav"), $(".hero .pill"), ...$$(".hero .lede, .hero .cta, .hero .hero__stack")];
 const heroHide = () => {
   G.set(heroBits(), { autoAlpha: 0 });
   G.set(h1Chars, { autoAlpha: 0 });
-  G.set(Flow.nodes, { autoAlpha: 0 });
-  G.set([Flow.hub, $("#flowSvg")], { autoAlpha: 0 });
-  Flow.box.classList.remove("is-lit", "wired");
+  Flow.box.classList.remove("is-lit");
 };
 const heroIn = (instant) => {
   if (instant || !MOTION) {
-    if (G) G.set([...heroBits(), ...h1Chars, ...Flow.nodes, Flow.hub, $("#flowSvg")], { autoAlpha: 1 });
-    Flow.box.classList.add("is-lit", "wired");
-    Flow.bases().forEach((b) => { b.style.strokeDasharray = "1 1"; b.style.strokeDashoffset = "0"; });
+    if (G) G.set([...heroBits(), ...h1Chars], { autoAlpha: 1 });
+    Flow.box.classList.add("is-lit");
     return null;
   }
-  // The sources come in first, the hub lights as the light reaches it, then the results go out
-  const bases = Flow.bases(), ins = bases.slice(0, 3), outs = bases.slice(3);
   const tl = G.timeline();
   tl.add(charsIn(h1Chars), 0.05)
     .fromTo($(".hero .pill"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0)
-    .fromTo(sideOf("in"), { autoAlpha: 0, scale: 0.86, z: -60 }, { autoAlpha: 1, scale: 1, z: 28, duration: 0.8, ease: "power3.out", stagger: 0.07 }, 0.05)
-    .set($("#flowSvg"), { autoAlpha: 1 }, 0.2)
-    .fromTo(ins, { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.05 }, 0.2)
-    .fromTo(Flow.hub, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: "back.out(1.8)" }, 0.62)
-    .add(() => Flow.box.classList.add("is-lit"), 0.66)
-    .fromTo(outs, { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.05 }, 0.8)
-    .fromTo(sideOf("out"), { autoAlpha: 0, scale: 0.86, z: -60 }, { autoAlpha: 1, scale: 1, z: 28, duration: 0.8, ease: "power3.out", stagger: 0.07 }, 0.95)
-    .add(() => Flow.box.classList.add("wired"), 1.5)
-    .fromTo([$(".flow__cols"), $("#flowCap")], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: "power2.out" }, 1.15)
+    .add(() => Flow.box.classList.add("is-lit"), 0.4)
     .to($("#nav"), { autoAlpha: 1, duration: 0.8, ease: "power2.out" }, 1.1);
   return tl;
 };
-if (G) {
-  // GSAP owns the centring of these, so it can scale and lift them in 3D without losing it
-  G.set(Flow.nodes, { xPercent: -50, yPercent: -50, x: 0, y: 0, z: 28 });
-  G.set(Flow.hub, { xPercent: -50, yPercent: -50, x: 0, y: 0, z: 64 });
-}
 
 let introTL = null;
 const runIntro = () => {
@@ -2323,13 +2165,8 @@ const runIntro = () => {
   window.scrollTo(0, 0);
   heroHide();
   if (Glow) Glow.reset();
-  Flow.box.style.transition = "none";
-  Flow.box.style.setProperty("--fx", "0deg");
-  Flow.box.style.setProperty("--fy", "0deg");
-  void Flow.box.offsetWidth;
-  Flow.box.style.transition = "";
   const skip = () => { if (introTL && introTL.isActive()) introTL.progress(1); };
-  // Scrolling unlocks once the light has passed the hub; the hero keeps settling, and any input still skips to the end
+  // Scrolling unlocks once the light has passed the labels; the hero keeps settling, and any input still skips to the end
   const unlock = () => {
     if (!root.classList.contains("is-intro")) return;
     root.classList.remove("is-intro");
@@ -2342,12 +2179,12 @@ const runIntro = () => {
     ["pointerdown", "wheel", "touchstart", "keydown"].forEach((ev) => removeEventListener(ev, skip, true));
   };
   const begin = () => {
-    // The light takes 1.6s to cross and its front reaches the hub just after half way, as the hub lights up
+    // The light takes 1.6s to cross and its front reaches the labels about half way, as they light up
     introTL = G.timeline({ onComplete: finish });
     introTL.to(box, { autoAlpha: 0, duration: 0.35, ease: "power1.out" }, 0);
     if (Glow) introTL.add(Glow.flow(1.6), 0);
     introTL.add(heroIn(), 0.35).add(unlock, 1.25)
-      // The intro line and the call to action rise while the cover fades, ahead of the diagram: they are what a visitor
+      // The intro line and the call to action rise while the cover fades, ahead of the labels: they are what a visitor
       // reads first, and the line is the largest text on the first screen
       .fromTo($$(".hero .lede, .hero .cta, .hero .hero__stack"), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0.15);
   };
@@ -2409,7 +2246,7 @@ safe("filters", () => {
   });
 });
 
-/* ---------- Thesis: one biopsy image through ProstadeNet's layers ----------
+/* ---------- Thesis: one histopathological image through ProstadeNet's layers ----------
    Simplified diagram. Every feature map is a real 3×3 convolution (then ReLU, then 2×2 max pooling) run in the browser
    on a sample from the dataset, so the maps show what such filters pick out, not the thesis model's own weights. */
 const Net = safe("net", () => {
@@ -3093,8 +2930,8 @@ const Stroke = safe("stroke", () => {
     const dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // On a phone the balanced view gets wider blocks, which leaves room for its two labels side by side
-    const narrow = W < 480, C = narrow ? 30 : 21, top = narrow ? 44 : 30, avH = H - top - 4;
+    // On a phone and in a short window the balanced view gets wider blocks, which leaves room for its two labels side by side
+    const narrow = W < 480 || H < 510, C = narrow ? 30 : 21, top = narrow ? 44 : 30, avH = H - top - 4;
     const block = (rows, total) => { const cell = Math.min(W / total, avH / rows); return { cell, ox: (W - total * cell) / 2, oy: top + (avH - rows * cell) / 2 }; };
     const at = (b, col0, cols, k) => [b.ox + (col0 + (k % cols) + 0.5) * b.cell, b.oy + (Math.floor(k / cols) + 0.5) * b.cell];
     const g0 = block(Math.ceil(REAL / 46), 46), g1 = block(Math.ceil(NO / 38), 38 + 4 + 3), g2 = block(Math.ceil(NO / C), C * 2 + 3);
@@ -3505,19 +3342,25 @@ safe("autoplay", () => {
       if (MOTION) { if (to > cur + 2) { out.push({ from: cur, to, dur: (to - cur) / speed, lin: true }); cur = to; } return; }
       while (to > cur + 2) { const from = cur; jump(Math.min(to, cur + VH * 0.85)); hold((cur - from) / speed); }
     };
-    if (!inside) { move(top); hold(HOLD[sec.id] ?? 1.5); }
-    // Case study: stop with its step buttons and story just under the top bar and step through it, then read on, measured
-    // again. A tour resumed or re-measured part way through picks up at the step the case is on.
+    // The long pause goes where the whole section has been on screen: at its top if it fits, at its end if it does not
+    const tall = last > top + 2, pause = HOLD[sec.id] ?? 1.5;
+    if (!inside) { move(top); hold(tall ? 1.5 : pause); }
+    // Case study: stop with its step buttons and story just under the top bar and step through it, then read on. Each step
+    // is measured again, and a tour resumed part way through picks up at the step the case is on. Where the screen is too
+    // short for the whole case (1080p and below), the tour goes down to the query's result and back up before the next step.
     const on = sec.id === "dash" && inside !== "after" && $('#case .case__steps [aria-pressed="true"]'), s = on ? +on.dataset.s : 2;
     const at = s < 2 ? Math.min(absTop($("#case")) - $("#nav").offsetHeight - 16, last) : 0;
     if (s < 2 && at > cur - VH * 0.6) {
       if (at > cur) read(at); else move(at);
-      if (s === 0) { hold(4); hold(6, clickStep(1)); } else hold(2);
-      hold(6, clickStep(2));
-      out.push({ next: i, inside: "after" });
+      const sql = $("#case .case__sql"), low = Math.min(docPos(sql).y + sql.offsetHeight + 16 - VH, last);
+      hold(s ? 2 : 4);
+      if (low > at + 4) { move(low); hold(4); move(at); }
+      hold(s ? 6 : 4, clickStep(s + 1));
+      out.push({ next: i, inside: s ? "after" : true });
       return out;
     }
     read(last);
+    if (tall) hold(pause);
     out.push({ next: i + 1, inside: false });
     return out;
   };

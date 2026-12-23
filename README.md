@@ -10,13 +10,13 @@ My portfolio. I write SQL, build Retool dashboards and train TensorFlow models f
 
 ## What's on the page
 
-- **Hero:** a live diagram in three lanes. Claim rows become a Retool dashboard, biopsy images become a ProstadeNet grade, and a day of patient visits becomes paid claims. Clicking a card jumps to the part of the page where that work runs in full.
+- **Hero:** three labels on a ribbon of light: 50+ dashboards built in Retool, the 53,080 histopathological images in my thesis, and the 6 steps to a paid claim. Each label's line follows the ribbon as it moves. Clicking a label jumps to the part of the page where that work runs in full.
 - **Projects:** operations dashboards, the ProstadeNet thesis, a Laravel school management system, Rampart (a Bash tool that checks CSV files before loading them), stroke risk prediction, Flutter apps and the Yui & Kai planner (a shared planner for two people on shift work). Each card has a picture, one figure, and links to a walkthrough or the code. The list can be filtered by kind of work.
 - **Dashboards:** a case study on a simulated claims set, so no real patient or payer data is shown. The page generates 12 weeks of claims in your browser, and two SQL queries find why first-pass acceptance dropped. Every number on the board is counted from those rows.
 - **Healthcare:** one medical claim from the front desk to paid, with a denial on the way.
 - **Experience:** five roles on a timeline, then education and competitions.
 - **Skills:** each skill, and the projects where it was used.
-- **ProstadeNet:** a biopsy image on its way to a grade, with feature maps computed in your browser, a sample of any grade from 0 to 5 to try, and the ten tuning steps from 96.07% to 99.83%.
+- **ProstadeNet:** a histopathological image on its way to a grade, with feature maps computed in your browser, a sample of any grade from 0 to 5 to try, and the ten tuning steps from 96.07% to 99.83%.
 - **Numbers:** the main figures from the projects, and what each one counts.
 - **Stroke risk prediction:** why 94% accuracy wasn't enough.
 - **School management system:** the Laravel app from the screen down to the database.
@@ -72,7 +72,7 @@ assets/work/   Project pictures
 ## Credits
 
 - Microscope photo (`tissue.webp`): [National Cancer Institute](https://commons.wikimedia.org/wiki/File:Prostate_cancer_%281%29.jpg), public domain.
-- Biopsy samples (`isup-samples.webp`), cropped: [PANDA challenge](https://panda.grand-challenge.org/data/), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Bulten et al., "Artificial intelligence for diagnosis and Gleason grading of prostate cancer: the PANDA challenge", Nature Medicine 28, 2022.
+- Histopathological images (`isup-samples.webp`), cropped: [PANDA challenge](https://panda.grand-challenge.org/data/), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Bulten et al., "Artificial intelligence for diagnosis and Gleason grading of prostate cancer: the PANDA challenge", Nature Medicine 28, 2022.
 - The dashboard picture is rebuilt from the simulated claims on the page. Names and records in the app pictures are sample data.
 - Fonts: Geist, Geist Mono and Instrument Serif, under the SIL Open Font License.
 - Scripts: GSAP and ScrollTrigger (GreenSock standard license), Lenis (MIT) and GoatCounter (ISC).
