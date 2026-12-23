@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Sheikh Kaif – Healthcare Data Developer</title>
 <meta name="description" content="Sheikh Kaif, healthcare data developer in Dhaka. SQL pipelines, Retool dashboards, Laravel backends and TensorFlow models, with case studies and code.">
 <meta name="color-scheme" content="dark">
@@ -474,6 +474,7 @@ em .ch:last-child{padding-right:.06em}
 /* The light spine: the glow behind the page runs down the timeline, so the drawn line steps aside.
    Without WebGL the class never goes on and the drawn line stays. */
 .tl.has-spine .tl__rail{opacity:0}
+.no-gl .tl.has-spine .tl__rail{opacity:1}
 /* Beam charge: a beam from the role's dot on the spine, across the role */
 .tl__beam{position:absolute;left:-27px;top:8px;right:0;height:2px;margin-top:-1px;border-radius:1px;background:linear-gradient(90deg,var(--accent),rgb(var(--accent-rgb)/.35) 60%,transparent);box-shadow:0 0 12px 1px rgb(var(--accent-rgb)/.7);transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
 .tl__fill{position:absolute;inset:0;background:linear-gradient(var(--accent),rgb(var(--accent-rgb)/.35));transform-origin:top;box-shadow:0 0 10px rgb(var(--accent-rgb)/.6)}
@@ -677,7 +678,7 @@ em .ch:last-child{padding-right:.06em}
   .node{width:31%;padding:9px 9px 10px}
   .node b{font-size:12px}.node small{font-size:10px}.node__k{display:none}
   .mini-bars,.flow__cols{display:none}
-  .flow__cap{margin-top:10px;font-size:13.5px}
+  .flow__cap{min-height:calc(6em + 16px);margin-top:10px;font-size:13.5px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .case__steps{gap:6px}
   .case__steps button{grid-template-columns:minmax(0,1fr);padding:10px 12px}
@@ -1404,7 +1405,13 @@ else (function raf() { frame(); requestAnimationFrame(raf); })();
 // The frame loop never reads scrollY or the window size itself: either one forces a layout once styles have changed that frame
 let SY = window.scrollY, VW = innerWidth, VH = innerHeight;
 addEventListener("scroll", () => { SY = window.scrollY; }, { passive: true });
-addEventListener("resize", () => { VW = innerWidth; VH = innerHeight; SY = window.scrollY; });
+addEventListener("resize", () => {
+  const turned = innerWidth !== VW;
+  VW = innerWidth; VH = innerHeight; SY = window.scrollY;
+  // On phones ScrollTrigger skips its refresh when the page is back at the width it was loaded with, and the pinned
+  // sections would keep their landscape width
+  if (turned && ST && ST.isTouch === 1) ST.refresh();
+});
 
 const scrollToTarget = (target, immediate) => {
   // Elements are measured against the real scroll position: Lenis keeps its own copy, stale right after a filter changes the page's height
@@ -1547,6 +1554,12 @@ const glVAO = (gl, prog, attrs, index) => {
   gl.bindVertexArray(null);
   return vao;
 };
+// Browsers can take a page's graphics context away (on phones, after a while in the background) and give it back later.
+// Everything drawn with it then has to be built again
+const glKeep = (canvas, lost, back) => {
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost(); });
+  canvas.addEventListener("webglcontextrestored", back);
+};
 const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
 /* ---------- The glow: a bundle of light strands in 3D, behind the whole page ----------
@@ -1562,8 +1575,6 @@ const Glow = safe("glow", () => {
   const info = gl.getExtension("WEBGL_debug_renderer_info");
   const renderer = `${gl.getParameter(gl.RENDERER)} ${info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ""}`;
   if (/swiftshader|llvmpipe|softpipe|basic render/i.test(renderer)) return noGL();
-  // Phones can drop the graphics context (after a long time in the background, say); fall back to the CSS glow then
-  canvas.addEventListener("webglcontextlost", () => { loops.delete(tick); noGL(); });
   const small = Math.min(innerWidth, innerHeight) < 700;
   let pr = Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.5);
   const cam = [0, 0, 10], mv = new Float32Array(16);
@@ -1702,13 +1713,14 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   const sS = new Float32Array(NSP * 4), sK = new Float32Array(NSP * 2);
   for (let i = 0; i < NSP; i++) { sS.set(strand(), i * 4); sK[i * 2] = 0.035 + rnd() * 0.08; sK[i * 2 + 1] = rnd(); }
 
-  let progs;
-  try { progs = [glProgram(gl, COMMON + LINE_V, LINE_F), glProgram(gl, COMMON + HAZE_V, HAZE_F), glProgram(gl, COMMON + SPARK_V, SPARK_F)]; }
-  catch (e) { console.error("[glow]", e); return noGL(); }
-  const [pLine, pHaze, pSpark] = progs;
-  const vLine = glVAO(gl, pLine, { aT: [aT, 1], aS: [aS, 4] }, index);
-  const vHaze = glVAO(gl, pHaze, { aT: [hT, 1], aU: [hU, 1] }, new Uint16Array(hI));
-  const vSpark = glVAO(gl, pSpark, { aS: [sS, 4], aK: [sK, 2] });
+  let pLine, pHaze, pSpark, vLine, vHaze, vSpark;
+  const build = () => {
+    pLine = glProgram(gl, COMMON + LINE_V, LINE_F); pHaze = glProgram(gl, COMMON + HAZE_V, HAZE_F); pSpark = glProgram(gl, COMMON + SPARK_V, SPARK_F);
+    vLine = glVAO(gl, pLine, { aT: [aT, 1], aS: [aS, 4] }, index);
+    vHaze = glVAO(gl, pHaze, { aT: [hT, 1], aU: [hU, 1] }, new Uint16Array(hI));
+    vSpark = glVAO(gl, pSpark, { aS: [sS, 4], aK: [sK, 2] });
+  };
+  try { build(); } catch (e) { console.error("[glow]", e); return noGL(); }
   const HAZES = [[2.8, 0.045], [1.0, 0.07]], vals = {};
   let lineCount = index.length;
   // Two hazes, the strands, then the sparks, each added onto the cleared screen: the order and blending three.js used
@@ -1794,7 +1806,7 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
     }
   };
 
-  let mx = 0, my = 0, lastMove = -10, lastY = window.scrollY, boost = 0, dirty = true, sampled = 0, slowSum = 0;
+  let mx = 0, my = 0, lastMove = -10, lastY = window.scrollY, boost = 0, dirty = true, sampled = 0, slowSum = 0, slowRuns = 0;
   // Phones, and any device found to be slow, redraw the glow every other frame while nothing on the page moves. Time
   // still advances by the real time passed, so the ribbon keeps its speed; anything moving brings back every frame.
   let lite = small, level = 0, acc = 0, movedAt = 0;
@@ -1814,11 +1826,16 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   const tick = (dt, now) => {
     const y = SY;
     if (!MOTION && !dirty && y === lastY) return;
-    // Slow devices step down while the page runs: after the intro, each run of 90 frames that averages under 42 a
-    // second costs a level (see stepDown). It never steps back up, so the glow does not flicker between levels.
+    // Slow devices step down while the page runs (see stepDown). After the intro, one run of 90 frames under 42 a second
+    // brings the lighter glow. That one goes only after two runs in a row under 24: battery savers cap every page at 30,
+    // and a good computer can stall for a moment. It never steps back up, so the glow does not flicker between levels.
     if (MOTION && !root.classList.contains("is-intro")) {
       sampled++; slowSum += dt;
-      if (sampled === 90) { if (slowSum / 90 > 1 / 42) stepDown(); sampled = 0; slowSum = 0; }
+      if (sampled === 90) {
+        slowRuns = slowSum / 90 > 1 / (level ? 24 : 42) ? slowRuns + 1 : 0;
+        if (slowRuns > level) { slowRuns = 0; stepDown(); }
+        sampled = 0; slowSum = 0;
+      }
       if (level > 1) return;
     }
     if (y !== lastY) movedAt = now;
@@ -1881,6 +1898,9 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
   bg = hexRGB(MINT.bg);
   resize();
   loops.add(tick);
+  // The CSS glow stands in while the context is away. A device that already stepped down to it for good keeps it
+  glKeep(canvas, () => { loops.delete(tick); root.classList.add("no-gl"); canvas.style.visibility = "hidden"; },
+    () => { if (level > 1) return; build(); dirty = true; loops.add(tick); root.classList.remove("no-gl"); canvas.style.visibility = ""; });
 
   const ignite = (instant) => {
     U.uRevealC.value = 0.6;
@@ -1971,17 +1991,19 @@ void main() {
   const EF = "uniform vec3 uColor; uniform float uOpacity; void main() { gl_FragColor = vec4(uColor, uOpacity); }";
   const FV = "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
   const FF = "uniform vec3 uC; varying vec2 vUv; void main() { vec2 d = (vUv - 0.5) * vec2(1.0, 2.2); float g = exp(-dot(d, d) * 7.0) * 0.22; gl_FragColor = vec4(uC * g, g); }";
-  let pBody, pEdge, pFloor;
-  try { pBody = glProgram(gl, V, F); pEdge = glProgram(gl, EV, EF); pFloor = glProgram(gl, FV, FF); }
-  catch (e) { console.error("[pillars]", e); return null; }
-  const vBody = glVAO(gl, pBody, { position: [new Float32Array(boxP), 3], normal: [new Float32Array(boxN), 3] });
-  const vEdge = glVAO(gl, pEdge, { position: [new Float32Array(edgeP), 3] });
   // The floor glow: a 14 × 6 plane lying just under the pillars, facing up
   const fy = -0.002;
-  const vFloor = glVAO(gl, pFloor, {
-    position: [new Float32Array([-7, fy, 3, 7, fy, 3, 7, fy, -3, -7, fy, 3, 7, fy, -3, -7, fy, -3]), 3],
-    uv: [new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]), 2],
-  });
+  let pBody, pEdge, pFloor, vBody, vEdge, vFloor;
+  const build = () => {
+    pBody = glProgram(gl, V, F); pEdge = glProgram(gl, EV, EF); pFloor = glProgram(gl, FV, FF);
+    vBody = glVAO(gl, pBody, { position: [new Float32Array(boxP), 3], normal: [new Float32Array(boxN), 3] });
+    vEdge = glVAO(gl, pEdge, { position: [new Float32Array(edgeP), 3] });
+    vFloor = glVAO(gl, pFloor, {
+      position: [new Float32Array([-7, fy, 3, 7, fy, 3, 7, fy, -3, -7, fy, 3, 7, fy, -3, -7, fy, -3]), 3],
+      uv: [new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]), 2],
+    });
+  };
+  try { build(); } catch (e) { console.error("[pillars]", e); return null; }
   const bars = STEPS.map((s, i) => ({ x: X0 + i * GAP, up: false, sy: 0.0001, on: 0, opacity: 0.35, h: ((s.acc - 95.5) / 4.5) * 3.1 }));
 
   const roStep = $("#roStep"), roAcc = $("#roAcc"), roText = $("#roText"), roDelta = $("#roDelta"), tag = $("#ptag");
@@ -1993,6 +2015,7 @@ void main() {
   const size = () => { W = viz.clientWidth || 1; H = viz.clientHeight || 1; cv.width = Math.floor(W * pr); cv.height = Math.floor(H * pr); projM = M4.perspective(30, W / H, 0.1, 100); dirty = true; };
   new ResizeObserver(size).observe(viz);
   size();
+  glKeep(cv, () => {}, () => { build(); dirty = true; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; dirty = true; }).observe(viz);
   const clip = (x, y, z) => { const m = pv; return [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14], m[3] * x + m[7] * y + m[11] * z + m[15]]; };
   const proj = (x, y, z) => { const c = clip(x, y, z); return [((c[0] / c[3]) * 0.5 + 0.5) * W, (-(c[1] / c[3]) * 0.5 + 0.5) * H]; };
